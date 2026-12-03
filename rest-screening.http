@@ -1,0 +1,68 @@
+### PSA screening scenarios - run against an implemented PSS
+### Build the IG first (output/ holds the Parameters JSON). Compare each response with
+### output/Bundle-psa-N-response.json: RequestGroup.action.code is the expected outcome.
+
+@host = http://localhost:8080/fhir
+
+### S1 Man aged 55, average risk, no PSA on file -> expected A_OFFER_GEN
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-1-apply.json
+
+### S2 Man aged 54, father diagnosed before 60, last PSA in 2022 -> expected A_OFFER_HR
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-2-apply.json
+
+### S3 Man aged 45, average risk, no PSA on file -> expected A_NOT_INDICATED
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-3-apply.json
+
+### S4 Man aged 69, average risk, PSA in June 2025 -> expected A_DEFER_MON
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-4-apply.json
+
+### S5 Man aged 58, BRCA2 carrier, PSA in June 2025 -> expected A_DEFER_MON
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-5-apply.json
+
+### S6 Man aged 62 with prostate cancer -> expected NOT_TRIGGERED
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-6-apply.json
+
+### S7 Man aged 70, average risk, no PSA on file -> expected NOT_TRIGGERED
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-7-apply.json
+
+### S8 Woman aged 60 -> expected NOT_TRIGGERED
+POST {{host}}/PlanDefinition/GetRecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-8-apply.json
+
+### Same scenario, PSA recommendation only (unit test of one guideline)
+POST {{host}}/PlanDefinition/GetPSARecommendations/$apply HTTP/1.1
+Content-Type: application/fhir+json
+Accept: application/fhir+json
+
+< ./output/Parameters-psa-1-apply.json

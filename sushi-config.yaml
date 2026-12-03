@@ -221,6 +221,69 @@ groups:
       - Parameters/radiology-feedback
       - Bundle/alternative-request-bundle
 
+  Screening:
+    name: Examples - PSA screening
+    description: PSA screening test scenarios - for each one, the request ($apply input) and the expected response
+    resources:
+      - Patient/psa-1-patient
+      - Observation/psa-1-risk-factors
+      - Bundle/psa-1-request
+      - Parameters/psa-1-apply
+      - Bundle/psa-1-response
+      - RequestGroup/psa-1-response-group
+      - CommunicationRequest/psa-1-sdm
+      - ServiceRequest/psa-1-psa-test
+      - Patient/psa-2-patient
+      - Observation/psa-2-psa-result
+      - Observation/psa-2-risk-factors
+      - Bundle/psa-2-request
+      - Parameters/psa-2-apply
+      - Bundle/psa-2-response
+      - RequestGroup/psa-2-response-group
+      - ServiceRequest/psa-2-psa-test
+      - Patient/psa-3-patient
+      - Observation/psa-3-risk-factors
+      - Bundle/psa-3-request
+      - Parameters/psa-3-apply
+      - Bundle/psa-3-response
+      - RequestGroup/psa-3-response-group
+      - CommunicationRequest/psa-3-advice
+      - Patient/psa-4-patient
+      - Observation/psa-4-psa-result
+      - Observation/psa-4-risk-factors
+      - Bundle/psa-4-request
+      - Parameters/psa-4-apply
+      - Bundle/psa-4-response
+      - RequestGroup/psa-4-response-group
+      - CommunicationRequest/psa-4-advice
+      - Patient/psa-5-patient
+      - Observation/psa-5-psa-result
+      - Observation/psa-5-risk-factors
+      - Bundle/psa-5-request
+      - Parameters/psa-5-apply
+      - Bundle/psa-5-response
+      - RequestGroup/psa-5-response-group
+      - CommunicationRequest/psa-5-advice
+      - Patient/psa-6-patient
+      - Condition/psa-6-prostate-cancer
+      - Observation/psa-6-risk-factors
+      - Bundle/psa-6-request
+      - Parameters/psa-6-apply
+      - Bundle/psa-6-response
+      - RequestGroup/psa-6-response-group
+      - Patient/psa-7-patient
+      - Observation/psa-7-risk-factors
+      - Bundle/psa-7-request
+      - Parameters/psa-7-apply
+      - Bundle/psa-7-response
+      - RequestGroup/psa-7-response-group
+      - Patient/psa-8-patient
+      - Observation/psa-8-risk-factors
+      - Bundle/psa-8-request
+      - Parameters/psa-8-apply
+      - Bundle/psa-8-response
+      - RequestGroup/psa-8-response-group
+
 # The pages property corresponds to IG.definition.page. SUSHI can
 # auto-generate the page list, but if the author includes pages in
 # this file, it is assumed that the author will fully manage the
