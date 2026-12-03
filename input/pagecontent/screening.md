@@ -118,7 +118,7 @@ These changes are made in this version:
 
 These points are open, each in a GitHub issue:
 
-1. **What decides which guidelines run.** Whether the indication, the data, or the moment of the call (record opened, order) decides which guidelines PSS evaluates; screening advice during an order. [#154](https://github.com/hl7-be/pss/issues/154)
+1. **What a call to Get Recommendations is for.** In the initial scope, a call meant decision support for a prescription (radiology, antimicrobial). With screening, it is also made when the record is opened. PSS needs to know which: from the presence of an indication (fragile), from an explicit input such as the `userTaskContext` of `$apply`, from the moment of the call and the draft order in the data (as in CDS Hooks), or from separate entry points. Also: screening advice during a prescription. [#154](https://github.com/hl7-be/pss/issues/154)
 2. **Indication optional.** Confirm one Get Recommendations service with an optional indication. [#155](https://github.com/hl7-be/pss/issues/155)
 3. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years. [#156](https://github.com/hl7-be/pss/issues/156)
 4. **SUPPRESS outcomes.** Whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true. [#157](https://github.com/hl7-be/pss/issues/157)
