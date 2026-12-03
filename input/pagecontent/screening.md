@@ -116,13 +116,16 @@ These changes are made in this version:
 | [PSSResponse](StructureDefinition-PSSResponse.html): `indication` 0..1, `treatmentOptions` 0..*, `scoreRating` and `radiationExposure` 0..1, `evidenceSource` 0..* | A screening response has no indication, may have no advice, and its advice has no score or radiation exposure |
 {: .grid}
 
-These points are open:
+These points are open, each in a GitHub issue:
 
-1. **When the EHR calls.** Screening does not depend on an indication. The EHR could call PSS when a patient record is opened, as the CDS Hooks `patient-view` hook does, rather than only when ordering.
-2. **Data the request carries.** The `GetRecommendations` inputs filter Observations on vital signs. Screening also needs laboratory results (PSA), problem-list Conditions, and the GP's risk factor assessment. The request model has no element yet for the GP's risk factor assessment. For each guideline, the EHR needs to know which data to send.
-3. **Missing data.** The decision table treats an unknown sex or an unanswered risk question as out of scope. PSS could ask for the missing data with [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect), for example a Questionnaire on risk factors, instead of returning no advice.
-4. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years.
-5. **SUPPRESS outcomes.** Decide whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true.
-6. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. It would be a further recommendation.
-7. **Terminology.** The prostate tumour codes (SNOMED CT, ICPC-2), the PSA test codes (LOINC) and the risk factor codes are seeds. They need to be checked against the codes Belgian EHRs and laboratories send.
-8. **Feedback.** [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action. With several guidelines in one response, each action can receive its own feedback.
+1. **What decides which guidelines run.** Whether the indication, the data, or the moment of the call (record opened, order) decides which guidelines PSS evaluates; screening advice during an order. [#154](https://github.com/hl7-be/pss/issues/154)
+2. **Indication optional.** Confirm one Get Recommendations service with an optional indication. [#155](https://github.com/hl7-be/pss/issues/155)
+3. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years. [#156](https://github.com/hl7-be/pss/issues/156)
+4. **SUPPRESS outcomes.** Whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true. [#157](https://github.com/hl7-be/pss/issues/157)
+5. **Feedback.** Whether feedback is required for advice the GP did not ask for. [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action, so each guideline's advice can receive its own feedback. [#158](https://github.com/hl7-be/pss/issues/158)
+6. **Consent.** Whether the consent terms cover advice the prescriber did not ask for. [#159](https://github.com/hl7-be/pss/issues/159)
+7. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. [#160](https://github.com/hl7-be/pss/issues/160)
+8. **Request envelope.** `Parameters` with `subject` and `data`, or the request Bundle on its own. [#161](https://github.com/hl7-be/pss/issues/161)
+9. **Missing data.** How PSS asks for missing data, such as the risk factors: [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect) or the CPG `$questionnaire` operation. [#162](https://github.com/hl7-be/pss/issues/162)
+10. **CareSet.** Changes needed in the CareSet *PSS Clinical Biology*, including an element for the GP's risk factor assessment. [#163](https://github.com/hl7-be/pss/issues/163)
+11. **Terminology.** The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send. [#164](https://github.com/hl7-be/pss/issues/164)
