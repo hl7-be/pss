@@ -1,0 +1,110 @@
+PSS can advise on screening: it evaluates the screening guidelines that apply to a patient and returns their advice. The first screening guideline is PSA screening for prostate cancer. Other screening guidelines will be added in the same way.
+
+<div class="dragon">
+<p>Draft. The PSA decision logic comes from a draft decision table (tree version <code>3b30e706-32a0-4e08-9e71-8e6e1f349dce</code>, INT draft v1). Its outcome labels are shown as authored and are not clinical guidance. The codes and value sets for its inputs are seeds that have not been verified.</p>
+</div>
+
+### One endpoint for all guidelines
+
+Screening uses the existing [PSS-3 Get Recommendations](services.html#pss-3-get-recommendations) service. The EHR does not call a separate endpoint for each guideline. It calls `$apply` on `GetRecommendations`, and PSS evaluates every guideline that may apply.
+
+The PlanDefinitions follow the layering of the [Clinical Practice Guidelines IG (CPG)](https://hl7.org/fhir/uv/cpg/STU2/): a strategy groups recommendations, and each recommendation is its own PlanDefinition.
+
+| PlanDefinition | Role | Contains |
+|---|---|---|
+| [GetRecommendations](PlanDefinition-GetRecommendations.html) | Entry point of PSS-3 | the treatment options (radiology, antimicrobiology) and the screening strategy |
+| [GetScreeningRecommendations](PlanDefinition-GetScreeningRecommendations.html) | Strategy (`workflow-definition`) | one action for each screening recommendation |
+| [GetPSARecommendations](PlanDefinition-GetPSARecommendations.html) | Recommendation (`eca-rule`) | the data PSA screening needs, and the advice it can return |
+{: .grid}
+
+To add a screening guideline, add a recommendation PlanDefinition and reference it from a new action of `GetScreeningRecommendations`. The entry point and the exchange do not change.
+
+The PlanDefinitions are opaque: they declare inputs and outputs, but not the decision logic, which stays in PSS. Because each layer is a PlanDefinition, `$apply` works on any of them:
+
+* `PlanDefinition/GetRecommendations/$apply` runs all guidelines. This is what an EHR calls.
+* `PlanDefinition/GetScreeningRecommendations/$apply` runs all screening guidelines.
+* `PlanDefinition/GetPSARecommendations/$apply` runs PSA screening only. Use it to test one guideline on its own.
+
+<figure>
+  {% include pss-flow-screening.svg %}
+  <figcaption>Screening recommendations through GetRecommendations</figcaption>
+</figure>
+
+### Request: the data PSA screening needs
+
+The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. For PSA screening, it holds:
+
+| Decision table input | FHIR | Notes |
+|---|---|---|
+| Male value-set member? | `Patient.gender` = `male` | [PSSPatient](StructureDefinition-PSSPatient.html) |
+| Age in years (band) | `Patient.extension[relevantAge]` | Bands: under 45, 45-54, 55-69, 70 and over |
+| Prostate tumour code present? | `Condition.code` in [PSSProstateTumourVS](ValueSet-PSSProstateTumourVS.html) | Absent Condition means No |
+| PSA result status | `Observation.code` in [PSSPSATestVS](ValueSet-PSSPSATestVS.html), with `effective[x]` | Not on file, on file and recent, or on file and not recent |
+| Elevated risk code present? | `Observation.code` = `psa-risk-factors`, value in [PSSPSARiskFactorsVS](ValueSet-PSSPSARiskFactorsVS.html) | One Observation for each risk factor, or one with `no_pca_risk_factors` |
+| Reference date | `Bundle.timestamp` | Date against which "recent" is judged |
+{: .grid}
+
+A PSA result is *recent* when it is less than 2 years before the reference date. The decision table does not specify this cutoff; the 2 years come from its outcome label. The reference date makes a result reproducible, which matters for testing.
+
+### Response: the advice
+
+The response is the usual [PSSResponseBundle](StructureDefinition-PSSResponseBundle.html) with a [PSSResponseRequestGroup](StructureDefinition-PSSResponseRequestGroup.html):
+
+* `RequestGroup.instantiatesCanonical` lists the PlanDefinitions that PSS evaluated, including guidelines that gave no advice. A tester can see from it that PSA screening was evaluated.
+* `RequestGroup.action` has one action for each guideline that gives advice. Its `code` is the outcome code of the guideline, and its sub-actions point to the proposed requests.
+* When no guideline gives advice, the RequestGroup has no action.
+
+The outcome codes of PSA screening are in [PSSPSAScreeningOutcomes](CodeSystem-PSSPSAScreeningOutcomes.html):
+
+| Outcome code | Type | Advice | Returned as |
+|---|---|---|---|
+| `A_OFFER_GEN` | ACTION | Consider PSA after shared decision-making | CommunicationRequest (shared decision-making), then ServiceRequest (PSA test) |
+| `A_OFFER_HR` | ACTION | Increased risk: offer PSA (repeat every 2 years) | ServiceRequest (PSA test) repeated every 2 years |
+| `A_NOT_INDICATED` | SUPPRESS | Average risk, 45-54: not indicated | CommunicationRequest |
+| `A_DEFER_MON` | SUPPRESS | PSA in the last 2 years: PSA-MON-001 applies | CommunicationRequest |
+| `NOT_TRIGGERED` | Not triggered | Start trigger not satisfied | No action |
+{: .grid}
+
+### Test scenarios
+
+Each scenario has the `$apply` input parameters and the expected response. A system passes a scenario when its response has an action whose `code` is the expected outcome, or no PSA action for `NOT_TRIGGERED`. All scenarios use the reference date 2026-12-01. The rule numbers refer to the *Decision table* sheet of the draft table.
+
+The scenarios cover every outcome, the age band limits (45, 54, 55, 69, 70), and a recent PSA result taking precedence over elevated risk (S5). The file `rest-screening.http` in the repository posts each scenario to a running PSS.
+
+| # | Patient | Prostate tumour | PSA result | Risk factors | Expected outcome | Rule | Request | Expected response |
+|---|---|---|---|---|---|---|---|---|
+| S1 | Man, 55 | No | Not on file | None | `A_OFFER_GEN` | 36 | [apply](Parameters-psa-1-apply.html) | [response](Bundle-psa-1-response.html) |
+| S2 | Man, 54 | No | 2022-03-15 (not recent) | First-degree relative diagnosed before 60 | `A_OFFER_HR` | 19 | [apply](Parameters-psa-2-apply.html) | [response](Bundle-psa-2-response.html) |
+| S3 | Man, 45 | No | Not on file | None | `A_NOT_INDICATED` | 24 | [apply](Parameters-psa-3-apply.html) | [response](Bundle-psa-3-response.html) |
+| S4 | Man, 69 | No | 2025-06-10 (recent) | None | `A_DEFER_MON` | 34 | [apply](Parameters-psa-4-apply.html) | [response](Bundle-psa-4-response.html) |
+| S5 | Man, 58 | No | 2025-06-10 (recent) | BRCA2 carrier | `A_DEFER_MON` | 33 | [apply](Parameters-psa-5-apply.html) | [response](Bundle-psa-5-response.html) |
+| S6 | Man, 62 | Yes | Not on file | None | `NOT_TRIGGERED` | 30 | [apply](Parameters-psa-6-apply.html) | [response](Bundle-psa-6-response.html) |
+| S7 | Man, 70 | No | Not on file | None | `NOT_TRIGGERED` | 48 | [apply](Parameters-psa-7-apply.html) | [response](Bundle-psa-7-response.html) |
+| S8 | Woman, 60 | No | Not on file | None | `NOT_TRIGGERED` | 84 | [apply](Parameters-psa-8-apply.html) | [response](Bundle-psa-8-response.html) |
+{: .grid}
+
+### How PSS is extended for screening
+
+These changes are made in this version:
+
+| Change | Why |
+|---|---|
+| `GetRecommendations` has a second action that references the screening strategy | One endpoint runs treatment and screening guidelines |
+| New PlanDefinitions `GetScreeningRecommendations` and `GetPSARecommendations` | CPG layering: new guidelines are added without changing the entry point |
+| `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response carries one action for each guideline that gives advice, or none |
+| `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows which guidelines were evaluated, including those without advice |
+| New code systems and value sets for outcomes, risk factors, prostate tumour and PSA tests | Inputs and outcomes of the decision table |
+{: .grid}
+
+These points are open:
+
+1. **When the EHR calls.** Screening does not depend on an indication. The EHR could call PSS when a patient record is opened, as the CDS Hooks `patient-view` hook does, rather than only when ordering.
+2. **Request model.** The logical model [PSSRequest](StructureDefinition-PSSRequest.html) requires an `indication` (1..*), which screening does not have. It should become 0..*, or the model should cover a screening request.
+3. **Data the request carries.** The `GetRecommendations` inputs filter Observations on vital signs. Screening also needs laboratory results (PSA), problem-list Conditions, and the GP's risk factor assessment. For each guideline, the EHR needs to know which data to send.
+4. **Missing data.** The decision table treats an unknown sex or an unanswered risk question as out of scope. PSS could ask for the missing data with [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect), for example a Questionnaire on risk factors, instead of returning no advice.
+5. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years.
+6. **SUPPRESS outcomes.** Decide whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true.
+7. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. It would be a further recommendation.
+8. **Terminology.** The prostate tumour codes (SNOMED CT, ICPC-2), the PSA test codes (LOINC) and the risk factor codes are seeds. They need to be checked against the codes Belgian EHRs and laboratories send.
+9. **Feedback.** [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action. With several guidelines in one response, each action can receive its own feedback.
+10. **Canonical of GetRecommendations.** Its URL is still a CPG example URL (`http://fhir.org/guides/cqf/cpg/example/...`). It should move to the PSS canonical.

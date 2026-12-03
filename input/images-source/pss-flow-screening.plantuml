@@ -1,0 +1,32 @@
+@startuml
+!pragma teoz true
+Title PSS - screening recommendations
+hide footbox
+
+participant EPD
+participant "PSS\nGetRecommendations" as GR
+participant "GetScreeningRecommendations\n(strategy)" as SCR
+participant "GetPSARecommendations" as PSA
+participant "Future screening\nrecommendations" as NEXT
+
+group #fed PSS-3 - Get recommendations, including screening
+        EPD -> GR : \n**POST /PlanDefinition/GetRecommendations/$apply**\n Payload:\n        subject=PSSPatient\n        data=PSSRequestBundle
+        activate GR
+        GR -> SCR : evaluate screening strategy
+        activate SCR
+        SCR -> PSA : evaluate
+        PSA --> SCR : outcome (e.g. A_OFFER_GEN)
+        SCR -> NEXT : evaluate
+        NEXT --> SCR : outcome
+        deactivate SCR
+        GR -> EPD : Response\nPayload:\n        PSSResponseBundle\n        one RequestGroup action per guideline that gives advice
+        deactivate GR
+end
+|||
+group #edf Test one guideline on its own
+        EPD -> PSA : \n**POST /PlanDefinition/GetPSARecommendations/$apply**\n Payload:\n        subject=PSSPatient\n        data=PSSRequestBundle
+        activate PSA
+        PSA -> EPD : Response\nPayload:\n        PSSResponseBundle
+        deactivate PSA
+end
+@enduml
