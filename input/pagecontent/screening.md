@@ -93,6 +93,7 @@ These changes are made in this version:
 | New PlanDefinitions `GetScreeningRecommendations` and `GetPSARecommendations` | CPG layering: new guidelines are added without changing the entry point |
 | `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response carries one action for each guideline that gives advice, or none |
 | `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows which guidelines were evaluated, including those without advice |
+| `GetRecommendations` gets the PSS canonical `https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations` | Its URL was a CPG example placeholder; responses cite it in `instantiatesCanonical` |
 | New code systems and value sets for outcomes, risk factors, prostate tumour and PSA tests | Inputs and outcomes of the decision table |
 | [PSSRequest](StructureDefinition-PSSRequest.html): `indication` changes from 1..* to 0..*; new `activeMedications`, `priorResults` and `problemList`, as in the CareSet PSS Clinical Biology | A screening request has no indication, and needs earlier lab results and the problem list |
 | [PSSResponse](StructureDefinition-PSSResponse.html): `indication` 0..1, `treatmentOptions` 0..*, `scoreRating` and `radiationExposure` 0..1, `evidenceSource` 0..* | A screening response has no indication, may have no advice, and its advice has no score or radiation exposure |
@@ -108,4 +109,3 @@ These points are open:
 6. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. It would be a further recommendation.
 7. **Terminology.** The prostate tumour codes (SNOMED CT, ICPC-2), the PSA test codes (LOINC) and the risk factor codes are seeds. They need to be checked against the codes Belgian EHRs and laboratories send.
 8. **Feedback.** [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action. With several guidelines in one response, each action can receive its own feedback.
-9. **Canonical of GetRecommendations.** Its URL is still a CPG example URL (`http://fhir.org/guides/cqf/cpg/example/...`). It should move to the PSS canonical.

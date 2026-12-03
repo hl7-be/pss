@@ -3,7 +3,7 @@ InstanceOf: PlanDefinition
 Description: "Get recommendations for potential treatments based on patient information"
 
 Usage: #example
-* url = "http://fhir.org/guides/cqf/cpg/example/PlanDefinition/GetRecommendations"
+* url = "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations"
 * type = $plan-definition-type#eca-rule
 * status = #active
 * action
