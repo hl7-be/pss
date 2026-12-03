@@ -161,12 +161,12 @@ Usage: #example
 * groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
 * status = #active
 * intent = #proposal
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * action[0]
   * selectionBehavior = #at-most-one 
   * action[0]
     * textEquivalent = "Collect information"
-    * resource = Reference(30551ce1-5a28-4356-b684-11ef43a67755)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-11ef43a67755)
 
 
 Instance: 30551ce1-5a28-4356-b684-11ef43a67755
@@ -178,7 +178,7 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#collect-information "Collect information"
-* for = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * input[questionnaire]
   * type = $cpg-activity-type-cs#collect-information "Collect information"
   * valueCanonical = Canonical(30551ce1-5a28-4356-b684-2e639094ad4c)

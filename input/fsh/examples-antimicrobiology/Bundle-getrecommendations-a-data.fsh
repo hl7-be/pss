@@ -9,9 +9,9 @@ Usage: #example
 * entry[+].resource = 30551ce1-5a28-4356-b684-2e639094ad01
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad01"
 * entry[+].resource = 30551ce1-5a28-4356-b684-2e639094ad02
-* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ada2"
+* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad02"
 * entry[+].resource = 30551ce1-5a28-4356-b684-2e639094ad12
-* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad0b"
+* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad12"
 * entry[+].resource = 30551ce1-5a28-4356-b684-2e639094ac02
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ac02"
 
@@ -25,7 +25,7 @@ Usage: #example
 * status = #completed
 * authored = "2023-10-18T19:20:20.913Z"
 * questionnaire = Canonical(30551ce1-5a28-4356-b684-2e639094ad4c)
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
 * item[0]
   * linkId = "sp_excMand_knownPathogen_vag"

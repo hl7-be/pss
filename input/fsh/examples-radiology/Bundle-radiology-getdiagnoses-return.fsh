@@ -28,7 +28,8 @@ Usage: #example
 * entry[=].fullUrl = "urn:uuid:54aad964-ad8a-4985-8ff1-3b09d707ee1e"
 * entry[+].resource = b90ca57a-1ae5-4ff6-8dce-48488660ea65
 * entry[=].fullUrl = "urn:uuid:b90ca57a-1ae5-4ff6-8dce-48488660ea65"
-
+* entry[+].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48"
+* entry[=].resource = 30551ce1-5a28-4356-b684-3e639094ad48
 
 Instance: 30551ce1-5a28-4356-b684-3e639094ad08
 Title: "Radiology - S1 Get Diagnoses - Response - 1.1. RequestGroup with options"
@@ -39,24 +40,24 @@ Usage: #example
 * groupIdentifier.value = "test-500089-2025-50060793" // PSS ID
 * status = #active
 * intent = #proposal
-* subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * action[0]
   * selectionBehavior = #one-or-more
   * action[0]
     * textEquivalent = "Potential diagnosis of Ataxia, stroke suspected"
-    * resource = Reference(1cdd5aab-1d4d-4965-bbe1-c851698d07f0)
+    * resource = Reference(urn:uuid:1cdd5aab-1d4d-4965-bbe1-c851698d07f0)
   * action[+]
     * textEquivalent = "Potential diagnosis of Ataxia, infection suspected"
-    * resource = Reference(db2698ba-cd0b-4c08-b57c-868ab5b95af6)
+    * resource = Reference(urn:uuid:db2698ba-cd0b-4c08-b57c-868ab5b95af6)
     * action[+]
     * textEquivalent = "Potential diagnosis of Head trauma, ataxia"
-    * resource = Reference(30551ce1-5a28-4356-b684-3e639094ad11)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad11)
   * action[+]
     * textEquivalent = "Potential diagnosis of Ataxia, slowly progressive or long duration"
-    * resource = Reference(cfdfee5b-1db1-43fe-af72-4ea54b4e1a16)
+    * resource = Reference(urn:uuid:cfdfee5b-1db1-43fe-af72-4ea54b4e1a16)
   * action[+]
     * textEquivalent = "Potential diagnosis of Ataxia, post head trauma"
-    * resource = Reference(54aad964-ad8a-4985-8ff1-3b09d707ee1e)
+    * resource = Reference(urn:uuid:54aad964-ad8a-4985-8ff1-3b09d707ee1e)
 
 
 Instance: 1cdd5aab-1d4d-4965-bbe1-c851698d07f0
@@ -67,9 +68,9 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* for = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* input.valueReference = Reference(287e8fe2-3e83-44bd-92e7-962bc90b6d67)
+* input.valueReference = Reference(urn:uuid:287e8fe2-3e83-44bd-92e7-962bc90b6d67)
 
 Instance: 287e8fe2-3e83-44bd-92e7-962bc90b6d67
 Title: "Radiology - S1 Get Diagnoses - Response - 1.3. Diagnosis - Stroke"
@@ -81,7 +82,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#provisional
 * category = $condition-category#problem-list-item
 * code = PSSQSIConditions#3074220 "Ataxia, stroke suspected"
-* subject = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * onsetDateTime = "2025-03-03T13:24:10+01:00"
 
 
@@ -93,9 +94,9 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* for = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* input.valueReference = Reference(5f3aafb8-643c-4ed5-ad54-199939e7b2d1)
+* input.valueReference = Reference(urn:uuid:5f3aafb8-643c-4ed5-ad54-199939e7b2d1)
 
 Instance: 5f3aafb8-643c-4ed5-ad54-199939e7b2d1
 Title: "Radiology - S1 Get Diagnoses - Response - 1.5. Diagnosis - Infection"
@@ -107,7 +108,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#provisional
 * category = $condition-category#problem-list-item
 * code = PSSQSIConditions#3074221 "Ataxia, infection suspected"
-* subject = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * onsetDateTime = "2025-03-03T13:24:10+01:00"
 
 
@@ -119,9 +120,9 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* for = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* input.valueReference = Reference(30551ce1-5a28-4356-b684-4e639094ad11)
+* input.valueReference = Reference(urn:uuid:30551ce1-5a28-4356-b684-4e639094ad11)
 
 Instance: 30551ce1-5a28-4356-b684-4e639094ad11
 Title: "Radiology - S1 Get Diagnoses - Response - 1.7. Diagnosis - Head trauma"
@@ -133,7 +134,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#provisional
 * category = $condition-category#problem-list-item
 * code = PSSQSIConditions#5000246 "Head trauma, ataxia"
-* subject = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * onsetDateTime = "2025-03-03T13:24:10+01:00"
 
 
@@ -145,9 +146,9 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* for = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* input.valueReference = Reference(72d3ced6-5133-4042-931e-04284c9f4283)
+* input.valueReference = Reference(urn:uuid:72d3ced6-5133-4042-931e-04284c9f4283)
 
 Instance: 72d3ced6-5133-4042-931e-04284c9f4283
 Title: "Radiology - S1 Get Diagnoses - Response - 1.9. Diagnosis - Chronic or slow progression-ataxia"
@@ -159,7 +160,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#provisional
 * category = $condition-category#problem-list-item
 * code = PSSQSIConditions#3074219 "Ataxia, slowly progressive or long duration"
-* subject = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * onsetDateTime = "2025-03-03T13:24:10+01:00"
 
 
@@ -171,9 +172,9 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* for = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
-* input.valueReference = Reference(b90ca57a-1ae5-4ff6-8dce-48488660ea65)
+* input.valueReference = Reference(urn:uuid:b90ca57a-1ae5-4ff6-8dce-48488660ea65)
 
 Instance: b90ca57a-1ae5-4ff6-8dce-48488660ea65
 Title: "Radiology - S1 Get Diagnoses - Response - 1.11. Diagnosis - Post-trauma ataxia"
@@ -185,7 +186,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#provisional
 * category = $condition-category#problem-list-item
 * code = PSSQSIConditions#3074222 "Ataxia, post head trauma"
-* subject = Reference(Patient/30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * onsetDateTime = "2025-03-03T13:24:10+01:00"
 
 

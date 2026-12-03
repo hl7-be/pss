@@ -14,13 +14,13 @@ Usage: #example
 * type = #collection
 //select green recommendation
 * entry[+].resource = task-accepted-green-r
-* entry[=].fullUrl = "http://pss.example.org/fhir/Task/task-accepted-green-r"
+* entry[=].fullUrl = "urn:uuid:ba099ade-b738-57bc-b2fc-463d0ccfda4e"
 //select orange/red recommendation
 * entry[+].resource = task-accepted-orange-r
-* entry[=].fullUrl = "http://pss.example.org/fhir/Task/task-accepted-orange-r"
+* entry[=].fullUrl = "urn:uuid:e53eb9a7-7efa-5513-a02d-cea9543e037a"
 //select other recommendation
 * entry[+].resource = task-accepted-other-r
-* entry[=].fullUrl = "http://pss.example.org/fhir/Task/task-accepted-other-r"
+* entry[=].fullUrl = "urn:uuid:6e633052-36a4-5203-ae74-823cdc15699f"
 
 Instance: task-accepted-green-r
 Title: "Radiology - Select green recommendation"

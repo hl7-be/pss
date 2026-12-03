@@ -9,15 +9,15 @@ Usage: #example
 * timestamp = "2025-02-20T00:00:00Z"
 * type = #collection
 * entry[0].resource = getrecommendations-r-response-1
-* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad21"
+* entry[=].fullUrl = "urn:uuid:414d3807-6462-50b5-9ecd-32a3a2328fb8"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639094ad23
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad23"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639044ad77
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639044ad77"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639094ad22
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad22"
-
-
+* entry[+].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48"
+* entry[=].resource = 30551ce1-5a28-4356-b684-3e639094ad48
 
 Instance: getrecommendations-r-response-1
 InstanceOf: PSSResponseRequestGroup
@@ -28,7 +28,7 @@ Usage: #example
 * groupIdentifier.value = "test-500089-2025-50060793" // PSS ID
 * status = #active
 * intent = #proposal
-* subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * action[0]
   * selectionBehavior = #at-most-one 
   * documentation[+]
@@ -39,7 +39,7 @@ Usage: #example
 
   * action[0]
     * textEquivalent = "CT, head, wo iv contrast"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094ad23)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ad23)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #radiationexposure
       * extension[ratingValue].valueRatio
@@ -54,7 +54,7 @@ Usage: #example
 
   * action[+]
     * textEquivalent = "MR, head, wo iv contrast"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639044ad77)  
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639044ad77)  
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #radiationexposure
       * extension[ratingValue].valueRatio
@@ -69,7 +69,7 @@ Usage: #example
 
   * action[+]
     * textEquivalent = "CT, head, wo/w iv contrast"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094ad22)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ad22)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #radiationexposure
       * extension[ratingValue].valueRatio
@@ -91,7 +91,7 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * code = PSSQSIProcedures#114055 "CT, head, wo iv contrast"
-* subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad02"
 
 
@@ -104,7 +104,7 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * code = PSSQSIProcedures#114092 "MR, head, wo iv contrast"
-* subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad03"
 
 
@@ -117,7 +117,7 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * code = $PSSQSIProcedures#114054 "CT, head, wo/w iv contrast"
-* subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad04"
 
 

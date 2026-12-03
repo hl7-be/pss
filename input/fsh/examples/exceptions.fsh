@@ -48,7 +48,7 @@ Usage: #example
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "PSS non activé"
     * code = PSSExceptionCodes#guidance-unavailable
-    * resource = Reference(1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2)
+    * resource = Reference(urn:uuid:1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2)
 
 Instance: 1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2
 InstanceOf: PSSResponseCommunicationRequest
@@ -81,10 +81,8 @@ Usage: #example
 * entry[=].fullUrl = "urn:uuid:26491cef-c5c7-4c5f-b10b-839e938f6b3e"
 // * entry[+].resource = 30551ce1-5a28-4356-d684-2e639094ad48
 // * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-d684-2e639094ad48"
-
-
-
-
+* entry[+].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48"
+* entry[=].resource = 30551ce1-5a28-4356-b684-2e639094ad48
 
 Instance: 26491cef-c5c7-4c5f-b10b-839e938f6b3c
 InstanceOf: RequestGroup
@@ -106,7 +104,7 @@ Usage: #example
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "Vous n'avez pas (encore) donné votre consentement pour l'utilisation du système. Veuillez d'abord accepter les conditions d'utilisation."
     * code = PSSExceptionCodes#no-consent-found
-    * resource = Reference(26491cef-c5c7-4c5f-b10b-839e938f6b3d)
+    * resource = Reference(urn:uuid:26491cef-c5c7-4c5f-b10b-839e938f6b3d)
 
 
 Instance: 26491cef-c5c7-4c5f-b10b-839e938f6b3d
@@ -118,7 +116,7 @@ Usage: #example
 * status = #requested
 * intent = #proposal
 * code = $cpg-activity-type-cs#collect-information "Collect information"
-//* for = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+//* for = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * input[questionnaire]
   * type = $cpg-activity-type-cs#collect-information "Collect information"
   * valueCanonical = Canonical(26491cef-c5c7-4c5f-b10b-839e938f6b3e)

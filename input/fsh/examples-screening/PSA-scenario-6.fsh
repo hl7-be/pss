@@ -18,7 +18,7 @@ Usage: #example
 * verificationStatus = $condition-ver-status#confirmed
 * category = $condition-category#problem-list-item
 * code = $sct#399068003 "Malignant tumor of prostate"
-* subject = Reference(psa-6-patient)
+* subject = Reference(urn:uuid:09debbca-6c49-5a57-933b-55f088b713c8)
 * onsetDateTime = "2024-02-01"
 
 Instance: psa-6-risk-factors
@@ -27,7 +27,7 @@ Title: "PSA screening - S6 - Observation: risk factors - No prostate cancer risk
 Description: "PSA screening - scenario 6: Man aged 62 with prostate cancer - Observation: risk factors - No prostate cancer risk factors"
 Usage: #example
 
-* insert PSARiskFactors(6, no_pca_risk_factors)
+* insert PSARiskFactors(09debbca-6c49-5a57-933b-55f088b713c8, no_pca_risk_factors)
 
 Instance: psa-6-request
 InstanceOf: PSSRequestBundle
@@ -36,9 +36,9 @@ Description: "PSA screening - scenario 6: Man aged 62 with prostate cancer - Req
 Usage: #example
 
 * insert PSARequest
-* insert PSAEntry(Patient, psa-6-patient)
-* insert PSAEntry(Condition, psa-6-prostate-cancer)
-* insert PSAEntry(Observation, psa-6-risk-factors)
+* insert PSAEntry(psa-6-patient, 09debbca-6c49-5a57-933b-55f088b713c8)
+* insert PSAEntry(psa-6-prostate-cancer, 09b4e8a9-841b-5586-8774-a0eb0620991d)
+* insert PSAEntry(psa-6-risk-factors, eb84eab7-5f9c-52ec-8416-d23f864e4e74)
 
 Instance: psa-6-apply
 InstanceOf: Parameters
@@ -46,7 +46,7 @@ Title: "PSA screening - S6 - $apply input parameters"
 Description: "PSA screening - scenario 6: Man aged 62 with prostate cancer - $apply input parameters"
 Usage: #example
 
-* insert PSAApply(6)
+* insert PSAApply(6, 09debbca-6c49-5a57-933b-55f088b713c8)
 
 Instance: psa-6-response
 InstanceOf: PSSResponseBundle
@@ -54,7 +54,8 @@ Title: "PSA screening - S6 - Expected response Bundle (NOT_TRIGGERED)"
 Description: "PSA screening - scenario 6: Man aged 62 with prostate cancer - Expected response Bundle (NOT_TRIGGERED)"
 Usage: #example
 
-* insert PSAResponse(6)
+* insert PSAResponse(6, bace1e2b-e582-584a-a44a-7a4b7dbb02ab)
+* insert PSAEntry(psa-6-patient, 09debbca-6c49-5a57-933b-55f088b713c8)
 
 Instance: psa-6-response-group
 InstanceOf: PSSResponseRequestGroup
@@ -62,4 +63,4 @@ Title: "PSA screening - S6 - Expected RequestGroup (NOT_TRIGGERED)"
 Description: "PSA screening - scenario 6: Man aged 62 with prostate cancer - Expected RequestGroup (NOT_TRIGGERED)"
 Usage: #example
 
-* insert PSAResponseGroup(6)
+* insert PSAResponseGroup(6, 09debbca-6c49-5a57-933b-55f088b713c8)

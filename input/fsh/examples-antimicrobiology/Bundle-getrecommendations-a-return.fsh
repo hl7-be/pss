@@ -7,7 +7,7 @@ Usage: #example
 * timestamp = "2025-02-20T00:00:00Z"
 * type = #collection
 * entry[0].resource = getrecommendations-a-response-group
-* entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad21"
+* entry[=].fullUrl = "urn:uuid:12fc95d3-16b0-5e66-bcfe-28cb2d37eace"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639094dd22
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094dd22"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639094ac23
@@ -18,6 +18,8 @@ Usage: #example
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad26"
 * entry[+].resource = 30551ce1-5a28-4356-b684-1e639094ad29
 * entry[=].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-1e639094ad29"
+* entry[+].fullUrl = "urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48"
+* entry[=].resource = 30551ce1-5a28-4356-b684-2e639094ad48
 
 Instance: getrecommendations-a-response-group
 InstanceOf: PSSResponseRequestGroup
@@ -28,7 +30,7 @@ Usage: #example
 * id = "getrecommendations-a-response-group"
 * status = #active
 * intent = #proposal
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * action[0]
   * selectionBehavior = #at-most-one
   * documentation[+]
@@ -58,7 +60,7 @@ Usage: #example
     * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "Conseil général"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094dd22)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094dd22)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #overall
       * extension[ratingValue].valueRatio
@@ -73,7 +75,7 @@ Usage: #example
     * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "Métronidazole orale"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094ac23)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ac23)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #overall
       * extension[ratingValue].valueRatio
@@ -101,7 +103,7 @@ Usage: #example
       * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
         * extension[lang].valueCode = #fr-BE
         * extension[content].valueString = "Clindamycine ovule"
-      * resource = Reference(30551ce1-5a28-4356-b684-1e639094ad24)
+      * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ad24)
     * action[+]
       * textEquivalent = "Clindamycine vaginale crème"
       * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
@@ -115,7 +117,7 @@ Usage: #example
     * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "Fluconazole orale"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094ad26)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ad26)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #overall
       * extension[ratingValue].valueRatio
@@ -130,7 +132,7 @@ Usage: #example
     * textEquivalent.extension[http://hl7.org/fhir/StructureDefinition/translation]
       * extension[lang].valueCode = #fr-BE
       * extension[content].valueString = "Miconazole localement"
-    * resource = Reference(30551ce1-5a28-4356-b684-1e639094ad29)
+    * resource = Reference(urn:uuid:30551ce1-5a28-4356-b684-1e639094ad29)
     * extension[structured-rating][+]
       * extension[ratingType].valueCode = #overall
       * extension[ratingValue].valueRatio
@@ -152,7 +154,7 @@ Usage: #example
     * url = "http://hl7.org/fhir/StructureDefinition/rendering-markdown"
     * valueMarkdown = "Antibioticum behandeling enkel bij storende klachten of bij verhoogd risico op vroeggeboorte. Metronidazol en clindamycine worden in de SKP afgeraden in het eerste trimester. De klinische gegevens omtrent gebruik tijdens het eerste trimester van de zwangerschap zijn nochtans geruststellend en de meeste bronnen geven aan dat het kan gebruikt worden."
       * insert AddTranslation(fr-BE,Traitement antibiotique uniquement en cas de symptômes dérangeants ou de risque accru de naissance prématurée. Le RCP déconseille l'utilisation du métronidazole et de la clindamycine pendant le premier trimestre de la grossesse. Les données cliniques concernant leur utilisation pendant le premier trimestre de grossesse sont pourtant rassurantes et la plupart des sources acceptent leur utilisation en période de grossesse.)
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
 
 Instance: 30551ce1-5a28-4356-b684-1e639094ac23
@@ -164,7 +166,7 @@ Usage: #example
 * intent = #proposal
 * medicationCodeableConcept.coding[+] = $atc#J01XD01
 * medicationCodeableConcept.coding[+] = $VMPG#21436
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
 // this is WIP - note the codes and names - Metronidazole XD01, Nitrofurantoin XE01
 * dosageInstruction.text = "1000 mg per dag in 2 giften gedurende 7 dagen"
@@ -190,7 +192,7 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * medicationCodeableConcept.coding[+] = $atc#G01AA10
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
 * dosageInstruction.text = "ovule: 100 mg per dag in 1 gift gedurende 3 dagen OF vaginale crème: 2% 5 g per dag in 1 gift gedurende 7 dagen"
   * extension[http://hl7.org/fhir/StructureDefinition/translation]
@@ -239,7 +241,7 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * medicationCodeableConcept.text = "Fluconazol"
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
 
 Instance: 30551ce1-5a28-4356-b684-1e639094ad29
@@ -251,5 +253,5 @@ Usage: #example
 * status = #active
 * intent = #proposal
 * medicationCodeableConcept.text = "Miconazol"
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 

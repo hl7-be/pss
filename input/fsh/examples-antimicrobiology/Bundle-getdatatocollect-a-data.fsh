@@ -29,7 +29,7 @@ Usage: #example
   * text = "Encounter Diagnosis"
 * code = $sct#54586004 "Lower abdominal pain"
   * text = "Lower abdominal pain"
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * onsetDateTime = "2024-10-13"
 
 Instance: 30551ce1-5a28-4356-b684-2e639094ad02
@@ -38,7 +38,7 @@ Title: "Antimicrobiology - S2 Get data to collect - Request - 1.2. Known allergy
 Description: "Antimicrobiology - S2 Get data to collect - Request - 1.2. Known allergy - sulfonamide"
 Usage: #example
 * code = $sct#91939003 "Allergy to sulfonamide"
-* patient = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* patient = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * clinicalStatus = $allergy-clinical#active
 
 
@@ -48,7 +48,7 @@ Title: "Antimicrobiology - S2 Get data to collect - Request - 1.3. Considered tr
 Description: "Antimicrobiology - S2 Get data to collect - Request - 1.3. Considered treatment - clindamycin"
 Usage: #example
 //* code = $sct#28442001 "Allergy to sulfonamides"
-* subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
+* subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * status = #active
 * intent = #proposal
 * medicationCodeableConcept = $atc#G01AA10

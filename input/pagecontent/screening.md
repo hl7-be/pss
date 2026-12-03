@@ -32,7 +32,11 @@ The PlanDefinitions are opaque: they declare inputs and outputs, but not the dec
 
 ### Request: the data PSA screening needs
 
-The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. It contains at least one Patient (several are possible, for example a mother and her child); the `subject` parameter refers to the Patient the request is about. For PSA screening, it holds:
+The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. It contains at least one Patient (several are possible, for example a mother and her child); the `subject` parameter refers to the Patient the request is about.
+
+The resources in the Bundle have no address on a server, so each entry has a `urn:uuid` as `fullUrl`, and the resources refer to each other by that `urn:uuid`. The `subject` parameter is the `urn:uuid` of the Patient, for example `urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2`. The same applies to the response Bundle, which also contains the Patient its requests refer to.
+
+For PSA screening, the request Bundle holds:
 
 | Decision table input | FHIR | Notes |
 |---|---|---|
