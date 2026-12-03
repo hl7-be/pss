@@ -59,6 +59,15 @@ It also allows informing that the user selected something different, not one of 
 This is a simple request for a prior PSS ID. There are no searches possible via the FHIR interface.
 
 
+### PSS and the CPG $apply operation
+
+The services PSS-1 to PSS-3 use the [`$apply` operation of the Clinical Practice Guidelines IG (CPG)](https://hl7.org/fhir/uv/cpg/STU2/OperationDefinition-cpg-plandefinition-apply.html): the EHR sends a `Parameters` resource with `subject` (a reference to the Patient, as a string) and `data` (the [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html)). PSS differs from, or adds to, that operation in these points:
+
+* **PSS stores its results.** The result of CPG `$apply` is transient: the server does not keep the resources it returns. PSS keeps each response, identified by its PSS ID (`RequestGroup.groupIdentifier`), so that the response can be consulted later ([PSS-5](#pss-5-consult-prior-result)) and can receive feedback ([PSS-4](#pss-4-give-feedback)). The PSS ID, feedback and consultation are PSS additions: CPG does not define them.
+* **PSS returns one response Bundle.** CPG `$apply` returns a Bundle for each subject. A PSS request has one subject, so PSS returns one [PSSResponseBundle](StructureDefinition-PSSResponseBundle.html). The request Bundle may contain more than one Patient (for example a mother and her child); `subject` says which one the request is about.
+* **The requests in the response are options.** As in CPG, PSS returns its proposals within a RequestGroup, with the intent `proposal`; each request within it has the intent `option`.
+
+
 
 
 
