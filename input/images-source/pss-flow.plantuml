@@ -53,7 +53,7 @@ group #fed PSS-3 - Given some data (+ a procedure), request recommended procedur
 end
 ...
 group #efd PSS-4 - Give feedback
-        EPD -> PSS : \n**POST /PlanDefinition/$feedback**\n Payload:\n        pss-id={PSS_ID}\n        feedback-resource=Task or Bundle
+        EPD -> PSS : \n**POST /PlanDefinition/$feedback**\n Body (no Parameters):\n        Task or Bundle\n        PSS ID in Task.groupIdentifier
         note left of PSS
 |_ Task (FeedbackTask)
   or

@@ -37,6 +37,7 @@ InstanceOf: PSSResponseRequestGroup
 Title: "Generic response - PSS not activated- 10.1. RequestGroup"
 Description: "Generic response - PSS not activated- 10.1. RequestGroup"
 Usage: #example
+* groupIdentifier.value = "c174873b-e39a-4eba-aff4-72708dd6c34d" // PSS ID
 * id = "no-response-group"
 * status = #active
 * intent = #proposal

@@ -1,6 +1,9 @@
 Profile: FeedbackTask
 Parent: Task
 Description: "Task to collect feedback on PSS suggestions"
+* groupIdentifier 1..1 MS
+* groupIdentifier ^short = "PSS ID"
+* groupIdentifier ^comment = "The PSS ID of the response the feedback is about: the RequestGroup.groupIdentifier of that response."
 * focus 1.. MS
 * focus.identifier MS // for normal PS ID
 * focus.reference MS // used in case of new or modified orders

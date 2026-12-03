@@ -158,6 +158,7 @@ Usage: #example
 // * contained[+] = q-collect-current-meds
 // * contained[+] = q-collect-nitrites
 // * contained[+] = q-collect-leukocytes
+* groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
 * status = #active
 * intent = #proposal
 * subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)

@@ -36,6 +36,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.1. RequestGroup with o
 InstanceOf: RequestGroup
 Usage: #example
 // * id = "getdiagnoses-response"
+* groupIdentifier.value = "test-500089-2025-50060793" // PSS ID
 * status = #active
 * intent = #proposal
 * subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)

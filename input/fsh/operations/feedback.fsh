@@ -21,20 +21,18 @@ Usage: #definition
 * type = true
 * instance = true
 
-* parameter[0].name = #pss-id
+* comment = """
+The operation has a single input: the Task, or the Bundle. The client POSTs it directly as the body of the request, without a Parameters resource, as FHIR allows for an operation with exactly one input parameter of type Resource.
+
+The PSS ID is not a separate parameter: it is carried in `Task.groupIdentifier`, which holds the `RequestGroup.groupIdentifier` of the response the feedback is about.
+"""
+
+* parameter[0].name = #feedback-resource
 * parameter[=].use = #in
 * parameter[=].min = 1
 * parameter[=].max = "1"
-* parameter[=].documentation = "the PSS ID"
-* parameter[=].type = #string
-
-
-* parameter[+].name = #feedback-resource
-* parameter[=].use = #in
-* parameter[=].min = 1
-* parameter[=].max = "*"
 * parameter[=].documentation = """
-A Task, or a Bundle containing the Task as well as a new request when one exists, representing the decision on the PSS request. In case the decision is to override an original proposal, or go for a completely different proposal that is not among those provided by PSS, the client shall provide that order, anonymized, with intent=`proposal`, and with a new `id`.
+A Task, or a Bundle containing the Tasks as well as a new request when one exists, representing the decision on the PSS request. Each Task carries the PSS ID in `Task.groupIdentifier`. In case the decision is to override an original proposal, or go for a completely different proposal that is not among those provided by PSS, the client shall provide that order, anonymized, with intent=`proposal`, and with a new `id`.
 If the user doesn't accept any of the options provided by PSS, a feedback is still required to finish the PSS process. 
 
 A Task is always required, in either of the possible scenarios:

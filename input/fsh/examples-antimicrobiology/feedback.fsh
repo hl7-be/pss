@@ -1,23 +1,9 @@
-Instance: antimicrobial-feedback-green
-Title: "Antimicrobial feedback - green recommendation"
-Description: "Prescriber selects a green antimicrobial recommendation"
-InstanceOf: Parameters
-Usage: #example
-* id = "antimicrobial-feedback-green"
-
-// session identifier
-* parameter[+].name = "pss-id"
-* parameter[=].valueString = "0051510d-79e7-4bc6-a4f5-6b0654b23c03"
-
-// select green recommendation
-* parameter[+].name = "feedback-task"
-* parameter[=].resource = task-accepted-green-a
-
 Instance: task-accepted-green-a
 Title: "Antimicrobial - Select green recommendation"
 Description: "Prescriber selects a green antimicrobial recommendation"
 InstanceOf: FeedbackTask
 Usage: #example
+* groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
 * id = "task-accepted-green-a"
 * focus = Reference(30551ce1-5a28-4356-b684-1e639094ac23)  // e.g. antimicrobial MedicationRequest
 * focus.identifier.value = "J01XD01"                        // ATC
@@ -25,27 +11,13 @@ Usage: #example
 * intent = #option
 * lastModified = "2025-05-28T10:10:00+02:00"
 
-Instance: antimicrobial-feedback-orange
-Title: "Antimicrobial feedback - red recommendation"
-Description: "Prescriber selects an red antimicrobial recommendation with a reason"
-InstanceOf: Parameters
-Usage: #example
-* id = "antimicrobial-feedback-orange"
-
-// session identifier
-* parameter[+].name = "pss-id"
-* parameter[=].valueString = "0051510d-79e7-4bc6-a4f5-6b0654b23c03"
-
-// select orange/red recommendation
-* parameter[+].name = "feedback-task"
-* parameter[=].resource = task-accepted-orange-a
-
 Instance: task-accepted-orange-a
 Title: "Antimicrobial - Select orange recommendation"
 Description: "Prescriber selects an orange antimicrobial recommendation with a reason"
 InstanceOf: FeedbackTask
 Usage: #example
 //* id = "task-accepted-orange-a"
+* groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
 * focus = Reference(30551ce1-5a28-4356-b684-1e639094ad29)  // e.g. another antimicrobial MedicationRequest
 * status = #accepted
 * intent = #option
@@ -80,6 +52,7 @@ Title: "Antimicrobial - Use another option that is not in the recommendations"
 Description: "task indicating the use of another treatment that is not in the PSS recommendations"
 InstanceOf: Task
 Usage: #example
+* groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
 * id = "alternative-request-task"
 //* focus = Reference(30551ce1-5a28-4356-b684-1e639094ad29)  // e.g. another antimicrobial MedicationRequest
 * status = #accepted

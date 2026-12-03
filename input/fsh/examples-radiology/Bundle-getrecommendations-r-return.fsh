@@ -25,6 +25,7 @@ Title: "Radiology - S3 Get Recommendations - Response - 1.1. RequestGroup"
 Description: "Radiology - S3 Get Recommendations - Response - 1.1. RequestGroup"
 Usage: #example
 //* id = "getrecommendations-r-response-1"
+* groupIdentifier.value = "test-500089-2025-50060793" // PSS ID
 * status = #active
 * intent = #proposal
 * subject = Reference(30551ce1-5a28-4356-b684-3e639094ad48)

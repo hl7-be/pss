@@ -47,6 +47,7 @@ RuleSet: PSAResponseGroup(n)
 * instantiatesCanonical[0] = Canonical(GetRecommendations)
 * instantiatesCanonical[+] = Canonical(GetScreeningRecommendations)
 * instantiatesCanonical[+] = Canonical(GetPSARecommendations)
+* groupIdentifier.value = "psa-{n}-pss-id" // PSS ID
 * status = #active
 * intent = #proposal
 * subject = Reference(psa-{n}-patient)
