@@ -66,7 +66,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.2. Task to propose dia
 InstanceOf: Task
 Usage: #example
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
@@ -92,7 +92,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.4. Task to propose dia
 InstanceOf: Task
 Usage: #example
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
@@ -118,7 +118,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.6. Task to propose dia
 InstanceOf: Task
 Usage: #example
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
@@ -144,7 +144,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.8 Task to propose diag
 InstanceOf: Task
 Usage: #example
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
@@ -170,7 +170,7 @@ Description: "Radiology - S1 Get Diagnoses - Response - 1.10. Task to propose di
 InstanceOf: Task
 Usage: #example
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * input.type = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"

@@ -89,7 +89,7 @@ Description: "Radiology - S3 Get Recommendations - Response - 1.2 Scored procedu
 Usage: #example
 * meta.versionId = "v3"
 * status = #active
-* intent = #proposal
+* intent = #option
 * code = PSSQSIProcedures#114055 "CT, head, wo iv contrast"
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad02"
@@ -102,7 +102,7 @@ Description: "Radiology - S3 Get Recommendations - Response - 1.4 Scored procedu
 Usage: #example
 * meta.versionId = "v3"
 * status = #active
-* intent = #proposal
+* intent = #option
 * code = PSSQSIProcedures#114092 "MR, head, wo iv contrast"
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad03"
@@ -115,7 +115,7 @@ Description: "Radiology - S3 Get Recommendations - Response - 1.3 Scored procedu
 Usage: #example
 * meta.versionId = "v3"
 * status = #active
-* intent = #proposal
+* intent = #option
 * code = $PSSQSIProcedures#114054 "CT, head, wo/w iv contrast"
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-3e639094ad48)
 * identifier.value = "urn:uuid:30551ce1-5a28-4356-b684-3e639123ad04"

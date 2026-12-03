@@ -176,7 +176,7 @@ InstanceOf: PSSQuestionnaireTask
 Usage: #example
 //* meta.profile = "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-questionnairetask"
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#collect-information "Collect information"
 * for = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 * input[questionnaire]

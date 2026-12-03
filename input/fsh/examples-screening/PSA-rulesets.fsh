@@ -56,7 +56,7 @@ RuleSet: PSAResponseGroup(n, patient)
 
 RuleSet: PSATestProposal(patient)
 * status = #active
-* intent = #proposal
+* intent = #option
 * code = $loinc#2857-1 "Prostate specific Ag [Mass/volume] in Serum or Plasma"
 * subject = Reference(urn:uuid:{patient})
 * instantiatesCanonical = Canonical(GetPSARecommendations)

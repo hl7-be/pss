@@ -9,7 +9,7 @@ RuleSet: SctCopyright
 
 RuleSet: proposeDiagnosisTask(patient,diagnosisId)
 * status = #requested
-* intent = #proposal
+* intent = #option
 * code = $cpg-activity-type-cs#propose-diagnosis "Propose a diagnosis"
 * for = Reference({patient})
 * input

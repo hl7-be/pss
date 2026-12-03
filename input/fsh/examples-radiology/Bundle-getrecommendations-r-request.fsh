@@ -37,7 +37,6 @@ Usage: #example
 * meta.versionId = "v2"
 // How to say "This was proposed by the professional"
 * id = "pss-ct-head-wo-iv-contrast"
-* meta.profile = "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"
 * status = #active
 * intent = #proposal
 * code.coding[0] = $PSSQSIProcedures#114055 "CT, head, wo iv contrast"

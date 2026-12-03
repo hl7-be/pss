@@ -163,7 +163,7 @@ Title: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.2. option 2 -
 Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.2. option 2 - metronidazol"
 Usage: #example
 * status = #active
-* intent = #proposal
+* intent = #option
 * medicationCodeableConcept.coding[+] = $atc#J01XD01
 * medicationCodeableConcept.coding[+] = $VMPG#21436
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
@@ -190,7 +190,7 @@ Title: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.1
 Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.1 - Clindamycine ovule"
 Usage: #example
 * status = #active
-* intent = #proposal
+* intent = #option
 * medicationCodeableConcept.coding[+] = $atc#G01AA10
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
@@ -214,7 +214,7 @@ Title: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.2
 Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.2 - Clindamycine vaginale crème"
 Usage: #example
 * status = #active
-* intent = #proposal
+* intent = #option
 * medicationCodeableConcept.coding[+] = $atc#G01AA10
 * subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
 
@@ -239,7 +239,7 @@ Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.4. opti
 Usage: #example
 * meta.profile = Canonical(PSSResponseMedicationRequest)
 * status = #active
-* intent = #proposal
+* intent = #option
 * medicationCodeableConcept.text = "Fluconazol"
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 
@@ -251,7 +251,7 @@ Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1.5. opti
 Usage: #example
 * meta.profile = Canonical(PSSResponseMedicationRequest)
 * status = #active
-* intent = #proposal
+* intent = #option
 * medicationCodeableConcept.text = "Miconazol"
 * subject = Reference(urn:uuid:30551ce1-5a28-4356-b684-2e639094ad48)
 

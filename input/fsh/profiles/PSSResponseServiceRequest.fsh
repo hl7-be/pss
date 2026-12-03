@@ -4,7 +4,8 @@ Title: "PSS Response Service Request"
 Description: "The PSS Response Service Request is used when the PSS system returns a ServiceRequest"
 * subject 1..1
 * subject only Reference(PSSPatient)
-* intent = #proposal
+* intent = #option
+* intent ^comment = "PSS returns this request within the PSS RequestGroup. A request within a RequestGroup has the intent option; the RequestGroup itself has the intent proposal."
 // * extension contains
 //   // http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-rating named cpg-rating 0..1 and
 //   // PSSCodedRating named coded-rating 0..1 and

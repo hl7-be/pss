@@ -24,7 +24,7 @@ Usage: #example
 //* performer = 
 
 Instance: ct-head-wo-iv-contrast
-InstanceOf: PSSResponseServiceRequest
+InstanceOf: ServiceRequest
 Title: "Radiology - S1 Get Diagnoses - Request - 1.3 Original suggestion - CT head wo IV contrast"
 Description: "Radiology - S1 Get Recommendations - Request - 1.3 Original suggestion - CT head wo IV contrast"
 Usage: #example

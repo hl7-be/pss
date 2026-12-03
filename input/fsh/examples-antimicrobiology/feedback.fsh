@@ -30,7 +30,7 @@ Usage: #example
 
 
 Instance: alternative-request
-InstanceOf: PSSResponseMedicationRequest
+InstanceOf: PSSMedicationRequest
 Title: "Antimicrobial - Another option that is not in the recommendations"
 Description: "The alternative treatment that is not in the PSS recommendations"
 Usage: #example
@@ -38,9 +38,6 @@ Usage: #example
 * intent = #proposal
 * medicationCodeableConcept = $atc#G01AC05 "Dequalinium"
 * subject = Reference(30551ce1-5a28-4356-b684-2e639094ad48)
-
-* status = #draft
-* intent = #proposal
 
 
 
