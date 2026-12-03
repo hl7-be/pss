@@ -41,7 +41,7 @@ Id: PSSFeedbackModel
 Title: "PSS Feedback"
 Description: "Feedback containing the acceptance of the PSS results."
 
-* pssID 1..1 string  "The PSS ID from the response (RequestGroup.groupIdentifier)"
+* pssID 1..1 string  "The PSS ID from the response (RequestGroup.identifier and RequestGroup.groupIdentifier)"
 * outcomeTimeStamp 1..1 dateTime "The time when the feedback is given"
 * outcome 1..1 code "accepted, rejected, overridden"
 * suggestionOutcome 0..* BackboneElement "List of suggestions provided by PSS for which feedback is given"

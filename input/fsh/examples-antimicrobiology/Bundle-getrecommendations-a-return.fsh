@@ -27,6 +27,7 @@ Title: "Antimicrobiology - S3 Get Recommendations - Response - 1.1. RequestGroup
 Description: "Antimicrobiology - S3 Get Recommendations - Response - 1.1. RequestGroup"
 Usage: #example
 * groupIdentifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID
+* identifier.value = "0051510d-79e7-4bc6-a4f5-6b0654b23c03" // PSS ID, also in groupIdentifier
 * id = "getrecommendations-a-response-group"
 * status = #active
 * intent = #proposal
