@@ -94,17 +94,18 @@ These changes are made in this version:
 | `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response carries one action for each guideline that gives advice, or none |
 | `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows which guidelines were evaluated, including those without advice |
 | New code systems and value sets for outcomes, risk factors, prostate tumour and PSA tests | Inputs and outcomes of the decision table |
+| [PSSRequest](StructureDefinition-PSSRequest.html): `indication` changes from 1..* to 0..*; new `activeMedications`, `priorResults` and `problemList`, as in the CareSet PSS Clinical Biology | A screening request has no indication, and needs earlier lab results and the problem list |
+| [PSSResponse](StructureDefinition-PSSResponse.html): `indication` 0..1, `treatmentOptions` 0..*, `scoreRating` and `radiationExposure` 0..1, `evidenceSource` 0..* | A screening response has no indication, may have no advice, and its advice has no score or radiation exposure |
 {: .grid}
 
 These points are open:
 
 1. **When the EHR calls.** Screening does not depend on an indication. The EHR could call PSS when a patient record is opened, as the CDS Hooks `patient-view` hook does, rather than only when ordering.
-2. **Request model.** The logical model [PSSRequest](StructureDefinition-PSSRequest.html) requires an `indication` (1..*), which screening does not have. It should become 0..*, or the model should cover a screening request.
-3. **Data the request carries.** The `GetRecommendations` inputs filter Observations on vital signs. Screening also needs laboratory results (PSA), problem-list Conditions, and the GP's risk factor assessment. For each guideline, the EHR needs to know which data to send.
-4. **Missing data.** The decision table treats an unknown sex or an unanswered risk question as out of scope. PSS could ask for the missing data with [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect), for example a Questionnaire on risk factors, instead of returning no advice.
-5. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years.
-6. **SUPPRESS outcomes.** Decide whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true.
-7. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. It would be a further recommendation.
-8. **Terminology.** The prostate tumour codes (SNOMED CT, ICPC-2), the PSA test codes (LOINC) and the risk factor codes are seeds. They need to be checked against the codes Belgian EHRs and laboratories send.
-9. **Feedback.** [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action. With several guidelines in one response, each action can receive its own feedback.
-10. **Canonical of GetRecommendations.** Its URL is still a CPG example URL (`http://fhir.org/guides/cqf/cpg/example/...`). It should move to the PSS canonical.
+2. **Data the request carries.** The `GetRecommendations` inputs filter Observations on vital signs. Screening also needs laboratory results (PSA), problem-list Conditions, and the GP's risk factor assessment. The request model has no element yet for the GP's risk factor assessment. For each guideline, the EHR needs to know which data to send.
+3. **Missing data.** The decision table treats an unknown sex or an unanswered risk question as out of scope. PSS could ask for the missing data with [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect), for example a Questionnaire on risk factors, instead of returning no advice.
+4. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years.
+5. **SUPPRESS outcomes.** Decide whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true.
+6. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. It would be a further recommendation.
+7. **Terminology.** The prostate tumour codes (SNOMED CT, ICPC-2), the PSA test codes (LOINC) and the risk factor codes are seeds. They need to be checked against the codes Belgian EHRs and laboratories send.
+8. **Feedback.** [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action. With several guidelines in one response, each action can receive its own feedback.
+9. **Canonical of GetRecommendations.** Its URL is still a CPG example URL (`http://fhir.org/guides/cqf/cpg/example/...`). It should move to the PSS canonical.
