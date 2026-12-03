@@ -45,3 +45,10 @@ Usage: #example
   * output[+]
     * type = #MedicationRequest
     * profile = Canonical(PSSResponseMedicationRequest)
+* action[+]
+  * title = "Screening recommendations"
+  * description = "Evaluate every screening recommendation that PSS supports, and return the advice of each one that applies to the patient. The screening recommendations are grouped in GetScreeningRecommendations."
+  * code.coding[0]
+    * system = "http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-common-process-cs"
+    * code = #guideline-based-care
+  * definitionCanonical = Canonical(GetScreeningRecommendations)
