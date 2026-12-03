@@ -32,7 +32,7 @@ The PlanDefinitions are opaque: they declare inputs and outputs, but not the dec
 
 ### Request: the data PSA screening needs
 
-The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. For PSA screening, it holds:
+The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. It contains at least one Patient (several are possible, for example a mother and her child); the `subject` parameter refers to the Patient the request is about. For PSA screening, it holds:
 
 | Decision table input | FHIR | Notes |
 |---|---|---|
