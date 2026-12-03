@@ -2,7 +2,7 @@ Instance: GetDiagnoses
 InstanceOf: PlanDefinition
 Description: "Get Diagnoses Data"
 Usage: #example
-* url = "http://fhir.org/guides/cqf/cpg/example/PlanDefinition/GetDiagnoses"
+* url = "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetDiagnoses"
 * type = $plan-definition-type#eca-rule
 * status = #active
 * action

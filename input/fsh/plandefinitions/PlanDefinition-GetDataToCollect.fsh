@@ -8,7 +8,7 @@ InstanceOf: PlanDefinition
 Description: "Get Data to Collect"
 
 Usage: #example
-* url = "http://fhir.org/guides/cqf/cpg/example/PlanDefinition/GetDataToCollect"
+* url = "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetDataToCollect"
 * type = $plan-definition-type#eca-rule
 * status = #active
 * action.title = "Determine additional information required"

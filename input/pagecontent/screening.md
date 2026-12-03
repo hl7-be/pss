@@ -93,7 +93,7 @@ These changes are made in this version:
 | New PlanDefinitions `GetScreeningRecommendations` and `GetPSARecommendations` | CPG layering: new guidelines are added without changing the entry point |
 | `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response carries one action for each guideline that gives advice, or none |
 | `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows which guidelines were evaluated, including those without advice |
-| `GetRecommendations` gets the PSS canonical `https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations` | Its URL was a CPG example placeholder; responses cite it in `instantiatesCanonical` |
+| `GetRecommendations`, `GetDiagnoses` and `GetDataToCollect` get PSS canonicals (`https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/...`) | Their URLs were CPG example placeholders; responses cite them in `instantiatesCanonical` |
 | New code systems and value sets for outcomes, risk factors, prostate tumour and PSA tests | Inputs and outcomes of the decision table |
 | [PSSRequest](StructureDefinition-PSSRequest.html): `indication` changes from 1..* to 0..*; new `activeMedications`, `priorResults` and `problemList`, as in the CareSet PSS Clinical Biology | A screening request has no indication, and needs earlier lab results and the problem list |
 | [PSSResponse](StructureDefinition-PSSResponse.html): `indication` 0..1, `treatmentOptions` 0..*, `scoreRating` and `radiationExposure` 0..1, `evidenceSource` 0..* | A screening response has no indication, may have no advice, and its advice has no score or radiation exposure |
