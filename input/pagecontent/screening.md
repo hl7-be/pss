@@ -30,6 +30,19 @@ The PlanDefinitions are opaque: they declare inputs and outputs, but not the dec
   <figcaption>Screening recommendations through GetRecommendations</figcaption>
 </figure>
 
+### A patient session
+
+The EHR calls `GetRecommendations` when the GP opens a patient record, with the data it has and without an indication. The single call asks PSS "is there anything to do for this patient?". PSS evaluates all guidelines and returns everything that applies, including advice the GP did not ask for, such as "offer a PSA test".
+
+When a guideline lacks data to decide, PSS asks a question. The EHR adds the answer to the data and calls `GetRecommendations` again. When the GP acts on the advice, the EHR sends feedback with the PSS ID.
+
+An EHR could also call `GetPSARecommendations` directly ("does this patient need PSA screening?"). This is not the intended use: the EHR would have to know every guideline and add a call for each new one. Calling one guideline directly is useful for testing.
+
+<figure>
+  {% include pss-flow-patient-session.svg %}
+  <figcaption>A patient session: one request for "anything to do"</figcaption>
+</figure>
+
 ### Request: the data PSA screening needs
 
 The request is the usual [PSSRequestBundle](StructureDefinition-PSSRequestBundle.html), passed as the `data` parameter of `$apply`. It contains at least one Patient (several are possible, for example a mother and her child); the `subject` parameter refers to the Patient the request is about.
