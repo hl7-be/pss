@@ -129,3 +129,4 @@ These points are open, each in a GitHub issue:
 9. **Missing data.** How PSS asks for missing data, such as the risk factors: [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect) or the CPG `$questionnaire` operation. [#162](https://github.com/hl7-be/pss/issues/162)
 10. **CareSet.** Changes needed in the CareSet *PSS Clinical Biology*, including an element for the GP's risk factor assessment. [#163](https://github.com/hl7-be/pss/issues/163)
 11. **Terminology.** The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send. [#164](https://github.com/hl7-be/pss/issues/164)
+12. **Request or plan.** Whether PSS proposes a request for a PSA test, or a plan over time (a CarePlan) for advice that is a schedule, such as `A_OFFER_HR` (every 2 years). [#165](https://github.com/hl7-be/pss/issues/165)
