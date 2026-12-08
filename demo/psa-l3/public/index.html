@@ -23,6 +23,7 @@
 <main>
   <section class="card" id="input">
     <h2>Patient data the EHR sends</h2>
+    <p class="muted small-note">Sent in the <code>$apply</code> call (<code>data</code>); nothing about the patient is stored on the server.</p>
     <div class="presets" id="presets"></div>
 
     <form id="form">
@@ -77,7 +78,7 @@
         <div class="lane">EHR<small>this page</small></div>
         <div class="lane">PSS<small>PlanDefinition $apply</small></div>
         <div class="lane">CQL engine<small>Library PSAScreeningLogic</small></div>
-        <div class="lane">FHIR data<small>Patient, Condition, Observation</small></div>
+        <div class="lane">Knowledge artifacts<small>PlanDefinition, Library, ActivityDefinition, Questionnaire</small></div>
         <div class="server">HAPI FHIR server</div>
       </div>
       <div id="steps" class="steps"><p class="muted empty">Ask PSS for advice to see the exchange.</p></div>

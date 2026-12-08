@@ -56,6 +56,8 @@ The logic was run on HAPI FHIR 8.10 with clinical reasoning:
 * all 96 rules of the decision table give the outcome of the table, each with a synthetic patient, through `$apply`;
 * a patient without a risk factor assessment gets the questionnaire, and after the answer, the advice.
 
+As in PSS, the patient's data travels in the `$apply` call: the `data` parameter holds the Bundle, and `useServerData` is false, so the server uses only what the EHR sends and stores nothing about the patient. The answer to the questionnaire is turned into Observations with `$extract`, which the EHR adds to the data of the next call.
+
 The demo in the folder `demo/psa-l3` of the repository runs this: a HAPI FHIR server and a test page, started with Docker Compose. See its README.
 
 ### Differences from the PSS response
@@ -64,4 +66,5 @@ The response of a generic `$apply` is not yet a [PSSResponseBundle](StructureDef
 
 * it has no PSS ID: PSS adds the identifier and stores the response;
 * the requests have the intent of the ActivityDefinition (`proposal`), where PSS uses `option` for requests within a RequestGroup;
-* HAPI does not copy the timing of the ActivityDefinition: the ServiceRequest of `A_OFFER_HR` does not say "every 2 years".
+* HAPI does not copy the timing of the ActivityDefinition: the ServiceRequest of `A_OFFER_HR` does not say "every 2 years";
+* HAPI does not resolve a `subject` given as a `urn:uuid`, as in the [test scenarios](screening.html#test-scenarios): the demo refers to the Patient as `Patient/[id]`.

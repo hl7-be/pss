@@ -21,7 +21,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let outcomes = {};     // code -> { display, definition, type }
 let table = [];        // rows of the L2 decision table
-let current = null;    // { pid, input }
+let current = null;    // { pid, input, data }: data is the Bundle sent in $apply
+const knowledge = {};  // the CQL and PlanDefinition, shown in the sequence
 
 // ---------- FHIR calls, with a visible log ----------
 
@@ -48,10 +49,11 @@ function logCall(method, path, code, ms, request, response, note) {
 }
 
 // ---------- Sequence diagram ----------
-// Lanes: EHR (this page), PSS ($apply), CQL engine, FHIR data. PSS, CQL engine and data are all
-// in the HAPI server; the steps inside it are drawn dashed, with the values from Library/$evaluate.
+// Lanes: EHR (this page), PSS ($apply), CQL engine, knowledge artifacts. The EHR sends the patient's data
+// in the $apply call (data parameter): nothing about the patient is stored on the server. The steps inside
+// the server are drawn dashed, with the values from Library/$evaluate.
 
-const LANES = { ehr: 0, pss: 1, cql: 2, data: 3 };
+const LANES = { ehr: 0, pss: 1, cql: 2, kb: 3 };
 const OUTCOME_EXPRESSIONS = ['RISK_ASSESSMENT_NEEDED', 'A_DEFER_MON', 'A_OFFER_HR', 'A_NOT_INDICATED', 'A_OFFER_GEN'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const delay = () => ($('#slow').checked ? 1500 : 700);
@@ -105,7 +107,7 @@ function showPayload(s, row) {
   row.classList.add('sel');
   const p = $('#payload');
   p.hidden = false;
-  const names = ['EHR', 'PSS', 'CQL engine', 'FHIR data'];
+  const names = ['EHR', 'PSS', 'CQL engine', 'Knowledge artifacts'];
   p.querySelector('.payload-title').innerHTML = `<b>${names[LANES[s.from]]} → ${names[LANES[s.to]]}</b> · ${esc(s.label)}`;
   p.querySelector('pre').textContent = typeof s.payload === 'string' ? s.payload : JSON.stringify(s.payload, null, 2);
 }
@@ -126,32 +128,33 @@ async function exchange(from, to, label, method, path, body, replyLabel, note) {
   return json;
 }
 
-async function applyFlow(pid) {
-  const params = applyParameters(pid);
-  await step('ehr', 'pss', 'POST PlanDefinition/PSAScreeningRecommendation/$apply', params);
+async function applyFlow() {
+  const params = applyParameters();
+  const n = current.data.entry.length;
+  await step('ehr', 'pss', `POST PlanDefinition/PSAScreeningRecommendation/$apply · subject + data (${n} resources)`, params);
   const [applied, evaluated] = await Promise.all([
     fhir('POST', '/PlanDefinition/PSAScreeningRecommendation/$r5.apply', params, 'apply the guideline'),
     fhir('POST', '/Library/PSAScreeningLogic/$evaluate', params, 'trace: evaluate every CQL expression'),
   ]);
   const byName = {};
-  const retrieved = [];
-  for (const p of evaluated.parameter) {
-    byName[p.name] ??= p;
-    if (p.resource && ['Patient', 'PSA Results', 'Risk Assessments', 'Prostate Tumour Diagnoses'].includes(p.name)) retrieved.push(p.resource);
-  }
-  await step('pss', 'cql', 'evaluate the applicability conditions', {
-    library: 'PSAScreeningLogic', parameters: { 'Reference Date': current.input.refDate }, expressions: OUTCOME_EXPRESSIONS,
+  for (const p of evaluated.parameter) byName[p.name] ??= p;
+  await step('pss', 'kb', 'read PlanDefinition PSAScreeningRecommendation + Library PSAScreeningLogic', [
+    `${PSS}/PlanDefinition/PSAScreeningRecommendation`, `${PSS}/Library/PSAScreeningLogic`].join('\n'), { internal: true });
+  await step('kb', 'pss', `PlanDefinition (${OUTCOME_EXPRESSIONS.length} actions) + CQL`, knowledge.cql || knowledge.planDefinition, { internal: true, reply: true });
+  await step('pss', 'cql', `evaluate the conditions on the data of the request`, {
+    expressions: OUTCOME_EXPRESSIONS, parameters: { 'Reference Date': current.input.refDate },
+    data: current.data.entry.map((e) => `${e.resource.resourceType}/${e.resource.id}`),
   }, { internal: true });
-  await step('cql', 'data', 'retrieve Patient, Condition, Observation', [
-    '[Patient]', '[Condition: "Malignant tumor of prostate"]', '[Condition: "Malignant neoplasm prostate"]',
-    '[Observation: "PSA in Serum or Plasma"]', '[Observation: "PSA risk factors"]',
-  ].join('\n'), { internal: true });
-  await step('data', 'cql', `${retrieved.length} resource(s)`, retrieved, { internal: true, reply: true });
   const results = Object.fromEntries(OUTCOME_EXPRESSIONS.map((e) => [e, value(byName[e])]));
   const hit = OUTCOME_EXPRESSIONS.filter((e) => results[e] === 'true');
   await step('cql', 'pss', hit.length ? `${hit.join(', ')} = true` : 'all conditions false', results, { internal: true, reply: true });
   const bundle = applied.parameter[0].resource;
   const [group, ...rest] = bundle.entry.map((e) => e.resource);
+  const definitions = rest.flatMap((r) => r.instantiatesCanonical || (r.resourceType === 'Questionnaire' ? [r.url] : []));
+  if (definitions.length) {
+    await step('pss', 'kb', `read ${definitions.map((d) => d.split('/').slice(-2).join('/')).join(', ')}`, definitions.join('\n'), { internal: true });
+    await step('kb', 'pss', `definition → ${rest.map((r) => r.resourceType).join(' + ')}`, rest, { internal: true, reply: true });
+  }
   const what = rest.map((r) => r.resourceType).join(' + ');
   await step('pss', 'ehr', `RequestGroup ${outcomeOf(group)}${what ? ' + ' + what : ' (no action)'}`, bundle, { reply: true });
   return { bundle, evaluated };
@@ -218,29 +221,30 @@ async function ask(e) {
   e?.preventDefault();
   const input = readForm();
   const pid = `ui-${Date.now().toString(36)}`;
-  current = { pid, input };
+  const data = {
+    resourceType: 'Bundle', type: 'collection', timestamp: `${input.refDate}T09:00:00+01:00`,
+    entry: resourcesFor(pid, input).map((r) => ({ fullUrl: `${r.resourceType}/${r.id}`, resource: r })),
+  };
+  current = { pid, input, data };
   busy(true);
   seqReset();
-  try {
-    const rs = resourcesFor(pid, input);
-    const entry = rs.map((r) => ({ resource: r, request: { method: 'PUT', url: `${r.resourceType}/${r.id}` } }));
-    await exchange('ehr', 'data', `PUT ${rs.map((r) => r.resourceType).join(', ')} (transaction)`, 'POST', '',
-      { resourceType: 'Bundle', type: 'transaction', entry }, (j) => `${j.entry.length} × ${j.entry[0].response.status}`, 'store the patient data');
-    await applyAndShow();
-  } catch (err) { showError(err); } finally { busy(false); }
+  try { await applyAndShow(); } catch (err) { showError(err); } finally { busy(false); }
 }
 
-function applyParameters(pid) {
+// The data travels in the call; useServerData=false: PSS uses only what the EHR sends.
+function applyParameters() {
   return {
     resourceType: 'Parameters', parameter: [
-      { name: 'subject', valueString: `Patient/${pid}` },
+      { name: 'subject', valueString: `Patient/${current.pid}` },
+      { name: 'data', resource: current.data },
+      { name: 'useServerData', valueBoolean: false },
       { name: 'parameters', resource: { resourceType: 'Parameters', parameter: [{ name: 'Reference Date', valueDate: current.input.refDate }] } },
     ],
   };
 }
 
 async function applyAndShow(round = 1) {
-  const { bundle, evaluated } = await applyFlow(current.pid);
+  const { bundle, evaluated } = await applyFlow();
   showAdvice(bundle, round);
   showTrace(evaluated);
   $('#replay').disabled = false;
@@ -282,7 +286,7 @@ function questionnaireForm(q) {
   return `<form id="qform" class="questionnaire"><h3>${esc(q.title)}</h3><p>${esc(item.text)}</p>
     ${item.answerOption.map((a) => `<label><input type="checkbox" value="${esc(a.valueCoding.code)}"> ${esc(a.valueCoding.display)}</label>`).join('')}
     <button class="primary">Send the answer to PSS</button>
-    <p class="muted">The answer is stored as a QuestionnaireResponse, turned into Observations with <code>$extract</code>, and PSS is asked again.</p></form>`;
+    <p class="muted">The EHR turns the QuestionnaireResponse into Observations with <code>$extract</code>, adds them to the data, and asks PSS again. Nothing is stored on the server.</p></form>`;
 }
 
 async function answer(e, q) {
@@ -299,13 +303,15 @@ async function answer(e, q) {
     };
     $('#replay').disabled = true;
     await note('The GP answers the questionnaire');
-    await exchange('ehr', 'data', 'PUT QuestionnaireResponse', 'PUT', `/QuestionnaireResponse/${qr.id}`, qr,
-      (j) => `${j.resourceType}/${j.id}`, 'store the GP\'s answer');
-    const extracted = await exchange('ehr', 'pss', 'POST QuestionnaireResponse/$extract', 'POST', `/QuestionnaireResponse/${qr.id}/$extract`,
-      { resourceType: 'Parameters', parameter: [] }, (j) => `${j.entry.length} Observation(s) psa-risk-factors`, 'SDC extraction');
-    await exchange('ehr', 'data', 'POST the extracted Observations (transaction)', 'POST', '', extracted,
-      (j) => `${j.entry.length} × ${j.entry[0].response.status}`, 'store the extracted Observations');
-    await note('Ask PSS again');
+    const extracted = await exchange('ehr', 'pss', 'POST QuestionnaireResponse/$extract · the answer', 'POST', '/QuestionnaireResponse/$extract',
+      { resourceType: 'Parameters', parameter: [{ name: 'questionnaire-response', resource: qr }] },
+      (j) => `${j.entry.length} Observation(s) psa-risk-factors`, 'SDC extraction (nothing stored)');
+    extracted.entry.forEach((e, n) => {
+      const o = e.resource;
+      o.id = `${pid}-answer-${n}`;
+      current.data.entry.push({ fullUrl: `Observation/${o.id}`, resource: o });
+    });
+    await note(`The EHR adds the ${extracted.entry.length} Observation(s) to the data and asks PSS again`);
     current.input.risk = codes.filter((c) => c !== 'no_pca_risk_factors');
     await applyAndShow(2);
   } catch (err) { showError(err); } finally { busy(false); }
@@ -369,7 +375,12 @@ async function refreshStatus() {
   return s;
 }
 
+async function loadKnowledge() {
+  knowledge.cql = await (await fetch('/api/cql')).text();
+}
+
 async function loadOutcomes() {
+  await loadKnowledge();
   const cs = await fhir('GET', '/CodeSystem/PSSPSAScreeningOutcomes', null, 'outcome labels');
   for (const c of cs.concept) outcomes[c.code] = {
     display: c.display, definition: c.definition,

@@ -34,12 +34,17 @@ Stop with `docker compose -f demo/psa-l3/docker-compose.yml down`.
 - Pick a scenario (S1 to S8 are the IG test scenarios; S9 has no risk factor assessment), or enter
   the patient's data: sex, age, prostate tumour, last PSA result, the GP's risk factor assessment
   and the reference date.
-- **Ask PSS for advice** stores the data on HAPI and calls `$r5.apply` on the PlanDefinition.
-  The page shows the outcome and the requests in the RequestGroup.
+- **Ask PSS for advice** calls `$r5.apply` on the PlanDefinition, with the patient's data in the
+  call (`data`, with `useServerData` = false), as the EHR sends it to PSS. Nothing about the
+  patient is stored on the server: it holds only the knowledge artifacts. The page shows the
+  outcome and the requests in the RequestGroup.
 - **Why: decision trace** shows the value of each CQL expression (`Library/$evaluate`) and the
   rule of the L2 decision table that the input matches, with a check that both agree.
 - When the risk factor assessment is missing, PSS returns the questionnaire. Answer it: the page
-  stores a QuestionnaireResponse, extracts the Observations with `$extract`, and asks PSS again.
+  turns the QuestionnaireResponse into Observations with `$extract`, adds them to the data, and
+  asks PSS again.
+- **What happens** animates the exchange as a sequence diagram: EHR, PSS, CQL engine, knowledge
+  artifacts. Click a message to see its payload; **Replay** runs it again.
 - **FHIR exchange** lists every call with its request and response.
 
 ## Automated check

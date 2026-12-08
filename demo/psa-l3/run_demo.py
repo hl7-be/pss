@@ -7,10 +7,12 @@ Run from the repository root, after `sushi .` and with the server of docker-comp
 1. Loads the L3 artifacts: the CQL Library (from input/cql), the computable PlanDefinition,
    its ActivityDefinitions, the Questionnaire and the code systems.
 2. Runs the IG test scenarios S1-S8 with PlanDefinition/$r5.apply and compares the outcome.
+   As in PSS, the patient's data travels in the call (data, useServerData=false): nothing is stored.
 3. Checks the logic against all 96 rows of the L2 decision table (decision-table.csv):
    one synthetic patient per row, evaluated end to end with $r5.apply.
 4. Shows the questionnaire loop: a patient without a risk factor assessment gets the
-   questionnaire; the answer is extracted ($extract) and a new $apply gives the advice.
+   questionnaire; the answer is turned into Observations ($extract), which are added to the data
+   of a new $apply that gives the advice.
 """
 import argparse
 import base64
@@ -66,15 +68,17 @@ def load_artifacts():
     print(f"Loaded the Library PSAScreeningLogic and {len(names)} other artifacts")
 
 
-def transaction(resources):
-    entries = [{"resource": r, "request": {"method": "PUT", "url": f"{r['resourceType']}/{r['id']}"}}
-               for r in resources]
-    call("POST", "", {"resourceType": "Bundle", "type": "transaction", "entry": entries})
+def data_bundle(resources):
+    return {"resourceType": "Bundle", "type": "collection", "timestamp": f"{REFERENCE_DATE}T09:00:00+01:00",
+            "entry": [{"fullUrl": f"{r['resourceType']}/{r['id']}", "resource": r} for r in resources]}
 
 
-def apply(patient_id):
+def apply(patient_id, resources):
+    """$apply with the patient's data in the call (data), as the EHR sends it: nothing is stored."""
     parameters = {"resourceType": "Parameters", "parameter": [
         {"name": "subject", "valueString": f"Patient/{patient_id}"},
+        {"name": "data", "resource": data_bundle(resources)},
+        {"name": "useServerData", "valueBoolean": False},
         {"name": "parameters", "resource": {"resourceType": "Parameters", "parameter": [
             {"name": "Reference Date", "valueDate": REFERENCE_DATE}]}}]}
     result = call("POST", "/PlanDefinition/PSAScreeningRecommendation/$r5.apply", parameters)
@@ -114,23 +118,24 @@ SCENARIOS = {1: "A_OFFER_GEN", 2: "A_OFFER_HR", 3: "A_NOT_INDICATED", 4: "A_DEFE
              5: "A_DEFER_MON", 6: "NOT_TRIGGERED", 7: "NOT_TRIGGERED", 8: "NOT_TRIGGERED"}
 
 
-def load_scenario(n):
+def scenario_data(n):
+    """The request Bundle of the scenario. HAPI does not resolve a subject given as urn:uuid,
+    so the urn:uuid references become ResourceType/id."""
     bundle = generated(f"Bundle-psa-{n}-request")
     text = json.dumps(bundle)
     for entry in bundle["entry"]:
         r = entry["resource"]
         text = text.replace(entry["fullUrl"], f"{r['resourceType']}/{r['id']}")
     resources = [e["resource"] for e in json.loads(text)["entry"]]
-    transaction(resources)
-    return next(r["id"] for r in resources if r["resourceType"] == "Patient")
+    return next(r["id"] for r in resources if r["resourceType"] == "Patient"), resources
 
 
 def run_scenarios():
     print("\n== IG test scenarios (PlanDefinition/PSAScreeningRecommendation/$r5.apply) ==")
     failures = 0
     for n, expected in SCENARIOS.items():
-        patient = load_scenario(n)
-        bundle, group = apply(patient)
+        patient, resources = scenario_data(n)
+        bundle, group = apply(patient, resources)
         got = outcome_of(group)
         ok = got == expected
         failures += not ok
@@ -173,15 +178,10 @@ def run_decision_table():
     print("\n== L2 decision table: 96 rules, one synthetic patient each ==")
     with open(os.path.join(os.path.dirname(__file__), "decision-table.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    patients, resources = [], []
-    for row in rows:
-        pid, rs = table_patient(row)
-        patients.append((row, pid))
-        resources += rs
-    transaction(resources)
     failures, counts = 0, {}
-    for row, pid in patients:
-        got = outcome_of(apply(pid)[1])
+    for row in rows:
+        pid, resources = table_patient(row)
+        got = outcome_of(apply(pid, resources)[1])
         counts[got] = counts.get(got, 0) + 1
         if got != row["outcome"]:
             failures += 1
@@ -196,25 +196,25 @@ def run_decision_table():
 def run_questionnaire_loop():
     print("\n== Missing data: the risk factor questionnaire ==")
     pid = "psa-9-patient"
-    put({"resourceType": "Patient", "id": pid, "gender": "male",
-         "extension": [{"url": f"{PSS}/StructureDefinition/PSSRelevantAge",
-                        "valueAge": {"value": 60, "unit": "years", "system": "http://unitsofmeasure.org", "code": "a"}}]})
-    for stale in ("Observation?subject=Patient/psa-9-patient", "QuestionnaireResponse?subject=Patient/psa-9-patient"):
-        call("DELETE", "/" + stale)
-    bundle, group = apply(pid)
+    resources = [{"resourceType": "Patient", "id": pid, "gender": "male",
+                  "extension": [{"url": f"{PSS}/StructureDefinition/PSSRelevantAge",
+                                 "valueAge": {"value": 60, "unit": "years", "system": "http://unitsofmeasure.org", "code": "a"}}]}]
+    bundle, group = apply(pid, resources)
     print(f"S9  man aged 60, no PSA, risk factors not recorded -> {outcome_of(group)}: {describe(bundle)}")
-    answer = {"resourceType": "QuestionnaireResponse", "id": "psa-9-risk-factors",
+    answer = {"resourceType": "QuestionnaireResponse",
               "questionnaire": f"{PSS}/Questionnaire/PSAScreeningRiskFactors", "status": "completed",
               "subject": {"reference": f"Patient/{pid}"}, "authored": f"{REFERENCE_DATE}T09:05:00+01:00",
               "item": [{"linkId": "psa-risk-factors", "answer": [
                   {"valueCoding": {"system": SCREENING, "code": "fdr_pca_dx_lt60"}}]}]}
-    put(answer)
-    print("    GP answers: first-degree relative diagnosed before 60 (QuestionnaireResponse/psa-9-risk-factors)")
-    extracted = call("POST", "/QuestionnaireResponse/psa-9-risk-factors/$extract",
-                     {"resourceType": "Parameters", "parameter": []})
-    call("POST", "", extracted)
-    print(f"    $extract -> {len(extracted['entry'])} Observation(s) psa-risk-factors, stored on the server")
-    bundle, group = apply(pid)
+    print("    GP answers: first-degree relative diagnosed before 60")
+    extracted = call("POST", "/QuestionnaireResponse/$extract", {"resourceType": "Parameters", "parameter": [
+        {"name": "questionnaire-response", "resource": answer}]})
+    for n, entry in enumerate(extracted["entry"]):
+        observation = entry["resource"]
+        observation["id"] = f"{pid}-answer-{n}"
+        resources.append(observation)
+    print(f"    $extract -> {len(extracted['entry'])} Observation(s) psa-risk-factors, added to the data")
+    bundle, group = apply(pid, resources)
     got = outcome_of(group)
     print(f"    $apply again -> {got}: {describe(bundle)}")
     return 0 if got == "A_OFFER_HR" else 1
