@@ -1,0 +1,97 @@
+rule,male,age_band,prostate_tumour,psa_result,elevated_risk,outcome,outcome_type,label,path
+1,Yes,<45,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+2,Yes,<45,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+3,Yes,<45,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+4,Yes,<45,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+5,Yes,<45,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+6,Yes,<45,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+7,Yes,<45,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+8,Yes,<45,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+9,Yes,<45,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+10,Yes,<45,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+11,Yes,<45,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+12,Yes,<45,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+13,Yes,45-54,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+14,Yes,45-54,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+15,Yes,45-54,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+16,Yes,45-54,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+17,Yes,45-54,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+18,Yes,45-54,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+19,Yes,45-54,No,On file (not recent),Yes,A_OFFER_HR,ACTION,Increased risk: offer PSA (repeat every 2 years),N1 > N2 > N3
+20,Yes,45-54,No,On file (not recent),No,A_NOT_INDICATED,SUPPRESS,"Average risk, 45-54: not indicated",N1 > N2 > N3 > N4
+21,Yes,45-54,No,On file (recent),Yes,A_DEFER_MON,SUPPRESS,PSA in the last 2 years: PSA-MON-001 applies,N1 > N2
+22,Yes,45-54,No,On file (recent),No,A_DEFER_MON,SUPPRESS,PSA in the last 2 years: PSA-MON-001 applies,N1 > N2
+23,Yes,45-54,No,Not on file,Yes,A_OFFER_HR,ACTION,Increased risk: offer PSA (repeat every 2 years),N1 > N2 > N3
+24,Yes,45-54,No,Not on file,No,A_NOT_INDICATED,SUPPRESS,"Average risk, 45-54: not indicated",N1 > N2 > N3 > N4
+25,Yes,55-69,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+26,Yes,55-69,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+27,Yes,55-69,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+28,Yes,55-69,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+29,Yes,55-69,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+30,Yes,55-69,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+31,Yes,55-69,No,On file (not recent),Yes,A_OFFER_HR,ACTION,Increased risk: offer PSA (repeat every 2 years),N1 > N2 > N3
+32,Yes,55-69,No,On file (not recent),No,A_OFFER_GEN,ACTION,Consider PSA after shared decision-making,N1 > N2 > N3 > N4
+33,Yes,55-69,No,On file (recent),Yes,A_DEFER_MON,SUPPRESS,PSA in the last 2 years: PSA-MON-001 applies,N1 > N2
+34,Yes,55-69,No,On file (recent),No,A_DEFER_MON,SUPPRESS,PSA in the last 2 years: PSA-MON-001 applies,N1 > N2
+35,Yes,55-69,No,Not on file,Yes,A_OFFER_HR,ACTION,Increased risk: offer PSA (repeat every 2 years),N1 > N2 > N3
+36,Yes,55-69,No,Not on file,No,A_OFFER_GEN,ACTION,Consider PSA after shared decision-making,N1 > N2 > N3 > N4
+37,Yes,>=70,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+38,Yes,>=70,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+39,Yes,>=70,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+40,Yes,>=70,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+41,Yes,>=70,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+42,Yes,>=70,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+43,Yes,>=70,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+44,Yes,>=70,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+45,Yes,>=70,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+46,Yes,>=70,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+47,Yes,>=70,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+48,Yes,>=70,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+49,No,<45,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+50,No,<45,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+51,No,<45,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+52,No,<45,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+53,No,<45,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+54,No,<45,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+55,No,<45,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+56,No,<45,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+57,No,<45,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+58,No,<45,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+59,No,<45,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+60,No,<45,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+61,No,45-54,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+62,No,45-54,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+63,No,45-54,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+64,No,45-54,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+65,No,45-54,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+66,No,45-54,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+67,No,45-54,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+68,No,45-54,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+69,No,45-54,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+70,No,45-54,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+71,No,45-54,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+72,No,45-54,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+73,No,55-69,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+74,No,55-69,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+75,No,55-69,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+76,No,55-69,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+77,No,55-69,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+78,No,55-69,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+79,No,55-69,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+80,No,55-69,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+81,No,55-69,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+82,No,55-69,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+83,No,55-69,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+84,No,55-69,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+85,No,>=70,Yes,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+86,No,>=70,Yes,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+87,No,>=70,Yes,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+88,No,>=70,Yes,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+89,No,>=70,Yes,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+90,No,>=70,Yes,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+91,No,>=70,No,On file (not recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+92,No,>=70,No,On file (not recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+93,No,>=70,No,On file (recent),Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+94,No,>=70,No,On file (recent),No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+95,No,>=70,No,Not on file,Yes,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1
+96,No,>=70,No,Not on file,No,NOT_TRIGGERED,Not triggered,Start trigger not satisfied,N1

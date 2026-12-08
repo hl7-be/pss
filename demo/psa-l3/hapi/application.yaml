@@ -1,0 +1,11 @@
+# Overrides on top of the HAPI JPA starter defaults.
+hapi:
+  fhir:
+    fhir_version: R4
+    cr:
+      enabled: true                        # clinical reasoning: $apply, $r5.apply, Library/$evaluate, $extract
+    reuse_cached_search_results_millis: 0  # CQL retrieves must see data written a moment before
+    allow_cascading_deletes: true
+    allow_multiple_delete: true
+    enforce_referential_integrity_on_write: false
+    server_address: http://localhost:8096/fhir

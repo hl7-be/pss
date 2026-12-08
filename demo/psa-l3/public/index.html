@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSS · PSA screening – computable guideline demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>PSS · PSA screening</h1>
+    <p class="sub">Computable guideline (SMART Guidelines L3) running on HAPI FHIR: CQL + PlanDefinition <code>$apply</code>. Draft logic, not clinical guidance.</p>
+  </div>
+  <div class="tools">
+    <span id="status" class="pill">Starting…</span>
+    <button id="reload" class="ghost" title="Load the CQL and the artifacts from the IG build again">Reload guideline</button>
+    <a class="ghost button" href="/api/cql" target="_blank">CQL</a>
+    <a class="ghost button" href="http://localhost:8096/" target="_blank">HAPI</a>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="input">
+    <h2>Patient data the EHR sends</h2>
+    <div class="presets" id="presets"></div>
+
+    <form id="form">
+      <fieldset>
+        <legend>Patient</legend>
+        <label class="inline"><input type="radio" name="gender" value="male" checked> Man</label>
+        <label class="inline"><input type="radio" name="gender" value="female"> Woman</label>
+        <label class="field">Age (PSSRelevantAge) <input type="number" name="age" min="0" max="120" value="55"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Problem list</legend>
+        <label class="inline"><input type="checkbox" name="tumour"> Malignant tumour of prostate <small>(SNOMED CT 399068003)</small></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Last PSA result <small>(LOINC 2857-1)</small></legend>
+        <label class="inline"><input type="radio" name="psa" value="none" checked> Not on file</label>
+        <label class="inline"><input type="radio" name="psa" value="date"> On
+          <input type="date" name="psaDate" value="2025-06-10"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>GP's risk factor assessment</legend>
+        <label class="inline"><input type="radio" name="risk" value="none-recorded"> Not recorded</label>
+        <label class="inline"><input type="radio" name="risk" value="recorded" checked> Recorded:</label>
+        <div class="factors">
+          <label><input type="checkbox" name="factor" value="brca2_carrier"> BRCA2 carrier</label>
+          <label><input type="checkbox" name="factor" value="fdr_pca_dx_lt60"> First-degree relative diagnosed before 60</label>
+          <label><input type="checkbox" name="factor" value="other_pca_risk_factors"> Other risk factors</label>
+          <small>None ticked = "no prostate cancer risk factors"</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Request</legend>
+        <label class="field">Reference date <small>(Bundle.timestamp)</small> <input type="date" name="refDate" value="2026-12-01"></label>
+      </fieldset>
+
+      <button type="submit" id="ask" class="primary">Ask PSS for advice</button>
+    </form>
+  </section>
+
+  <section class="col">
+    <section class="card" id="sequence">
+      <div class="seq-head">
+        <h2>What happens</h2>
+        <div><button type="button" id="replay" class="small" disabled>Replay</button>
+          <label class="inline small"><input type="checkbox" id="slow"> Slow</label></div>
+      </div>
+      <div class="lanes">
+        <div class="lane">EHR<small>this page</small></div>
+        <div class="lane">PSS<small>PlanDefinition $apply</small></div>
+        <div class="lane">CQL engine<small>Library PSAScreeningLogic</small></div>
+        <div class="lane">FHIR data<small>Patient, Condition, Observation</small></div>
+        <div class="server">HAPI FHIR server</div>
+      </div>
+      <div id="steps" class="steps"><p class="muted empty">Ask PSS for advice to see the exchange.</p></div>
+      <div id="payload" class="payload" hidden><div class="payload-title"></div><pre></pre></div>
+    </section>
+
+    <section class="card" id="advice">
+      <h2>Advice</h2>
+      <p class="muted">Choose a scenario or enter patient data, then ask PSS.</p>
+    </section>
+
+    <section class="card" id="trace">
+      <h2>Why: decision trace</h2>
+      <p class="muted">The CQL expressions of <code>PSAScreeningLogic</code> for this patient, and the matching rule of the L2 decision table.</p>
+    </section>
+
+    <section class="card" id="log">
+      <h2>FHIR exchange</h2>
+      <ol id="calls"></ol>
+    </section>
+  </section>
+</main>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

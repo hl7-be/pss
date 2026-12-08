@@ -1,0 +1,30 @@
+# PSS - PSA screening as a computable guideline (SMART Guidelines L3)
+# From the repository root: run `sushi .` once, then
+#   docker compose -f demo/psa-l3/docker-compose.yml up -d --build
+#   app   http://localhost:4200        the test page
+#   fhir  http://localhost:8096/fhir   HAPI FHIR R4 with clinical reasoning ($apply, $evaluate, $extract)
+name: pss-psa-demo
+services:
+  fhir:
+    image: hapiproject/hapi:latest
+    ports:
+      - "127.0.0.1:8096:8080"
+    environment:
+      SPRING_CONFIG_ADDITIONAL_LOCATION: "file:/app/config/"
+    volumes:
+      - ./hapi/application.yaml:/app/config/application.yaml:ro
+  app:
+    build: .
+    depends_on: [fhir]              # the app loads the guideline once the FHIR server answers
+    init: true
+    ports:
+      - "127.0.0.1:4200:4200"
+    environment:
+      HOST: 0.0.0.0                 # inside the container; published on 127.0.0.1 only
+      FHIR_BASE: http://fhir:8080/fhir
+      IG_DIR: /app/ig
+      CQL_DIR: /app/cql
+    volumes:
+      - ../../fsh-generated/resources:/app/ig:ro   # the IG artifacts, as SUSHI builds them
+      - ../../input/cql:/app/cql:ro                # the CQL: edit, then "Reload guideline"
+      - ./public:/app/public:ro                    # edits to the page need a reload, not a rebuild
