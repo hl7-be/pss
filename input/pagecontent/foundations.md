@@ -1,20 +1,14 @@
-PSS builds on three international standards. Each one covers a different part of the path from a clinical guideline to advice in the EHR:
+PSS builds on two HL7 standards. Each one covers a different part of the path from a clinical guideline to advice in the EHR:
 
 | Standard | What PSS takes from it |
 |---|---|
-| [WHO SMART Guidelines](https://www.who.int/teams/digital-health-and-innovation/smart-guidelines) | The path from a narrative guideline to software: the guideline (L1), its decision tables and data (L2), and machine-readable FHIR artifacts (L3) |
 | [HL7 Clinical Practice Guidelines (CPG)](https://hl7.org/fhir/uv/cpg/STU2/) | The FHIR artifacts: PlanDefinitions for guidelines, the `$apply` operation, and a RequestGroup with the proposals |
 | [CDS Hooks](https://cds-hooks.hl7.org/2.0/) | The interaction: the EHR calls at a moment in its workflow, receives advice as cards with suggestions, and reports what the user did with it |
 {: .grid}
 
-### From guideline to PSS
+### Guidelines in PSS
 
-PSS follows the layers of the SMART Guidelines:
-
-* **L1: the guideline.** The narrative recommendation, for example on PSA screening for prostate cancer.
-* **L2: decision tables and data.** The guideline as decision tables (inputs, rules and outcomes) and the data elements they need. The PSA screening decision table is an example: each rule leads to an outcome code such as `A_OFFER_HR`.
-* **L3: FHIR artifacts.** Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic.
-* **L4: the executable system.** PSS runs the decision logic. EHRs call it as a service and do not run the logic themselves.
+Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic. PSS runs the decision logic, for example a decision table whose rules lead to outcome codes such as `A_OFFER_HR`. EHRs call PSS as a service and do not run the logic themselves.
 
 ### The exchange
 
@@ -34,26 +28,26 @@ See [PSS and the CPG $apply operation](services.html#pss-and-the-cpg-apply-opera
 
 ### Terms in PSS and in the standards
 
-PSS uses FHIR resources for the whole exchange. CDS Hooks uses its own JSON objects, but base FHIR defines how a CDS Hooks response maps to a RequestGroup ([CDS on FHIR](https://hl7.org/fhir/R4/clinicalreasoning-cds-on-fhir.html)). That mapping lets each PSS term be matched to the terms of the three standards:
+PSS uses FHIR resources for the whole exchange. CDS Hooks uses its own JSON objects, but base FHIR defines how a CDS Hooks response maps to a RequestGroup ([CDS on FHIR](https://hl7.org/fhir/R4/clinicalreasoning-cds-on-fhir.html)). That mapping lets each PSS term be matched to the terms of both standards:
 
-| PSS | CDS Hooks | CPG / FHIR Clinical Reasoning | WHO SMART Guidelines |
-|---|---|---|---|
-| Service (for example PSS-3 Get Recommendations) | CDS Service | Entry-point PlanDefinition (`workflow-definition`), called with `$apply` | L3 artifact built from the L2 decision-support logic |
-| Guideline (for example PSA screening) | The logic behind the cards of a service | Recommendation PlanDefinition (`eca-rule`) | L1 recommendation; L2 decision table |
-| Decision rule and its outcome code (for example `A_OFFER_HR`) | — | Applicability condition and action (not published: PSS PlanDefinitions are opaque) | Row of a decision table: inputs and output |
-| Moment of the call (record opened, prescription) | Hook (`patient-view`, `order-select`, `order-sign`) | `PlanDefinition.action.trigger` (named event); `userTaskContext` of `$apply` | Trigger in the business process |
-| Request data ([PSSRequestBundle](StructureDefinition-PSSRequestBundle.html)) | `context` and `prefetch` | `data` of `$apply`, with `subject` | Core data elements (data dictionary) |
-| PSS ID (`RequestGroup.identifier` and `groupIdentifier`, assigned by PSS) | `hookInstance` (assigned by the EHR, one for each call) | `RequestGroup.identifier` | — |
-| Response ([PSSResponseBundle](StructureDefinition-PSSResponseBundle.html) with RequestGroup) | Response with `cards` | RequestGroup (RequestOrchestration in R5), with an optional GuidanceResponse | — |
-| Advice of one guideline: a `RequestGroup.action`, with the outcome code in `code` | **Card** (`summary`, `detail`, `indicator`, `source`) | `action.title`, `description`, `priority`, `relatedArtifact` | Output of the decision table: the guidance shown to the health worker |
-| Proposed request (ServiceRequest or MedicationRequest, intent `option`) | **Suggestion**, with an action that creates a resource | `action.action`, with a `resource` | — |
-| Message to the user (for example "not indicated") | Card with indicator `info` and no suggestions | Action with a CommunicationRequest | — |
-| Evidence source | `card.source`, `links` | `relatedArtifact`; the `cpg-rationale` extension | Reference to the L1 guideline |
-| Question for missing data ([Get Data to Collect](services.html#pss-2-get-data-to-collect): Task and Questionnaire) | Usually a link to a SMART app | `$questionnaire` (CPG 3.0.0 ballot); `cpg-questionnairetask` | Data elements and forms |
-| Feedback: accepted, rejected, or something else chosen | `feedback` with outcome `accepted` or `overridden`, and `overrideReason` | — | — |
-| Feedback refers to the PSS ID (`Task.groupIdentifier`) and the request (`Task.focus`) | `card` uuid and `acceptedSuggestions` ids | — | — |
-| Advice not acted on | *Ignored*: no feedback is sent | — | — |
-| Statistics (consent to be included in statistics) | Analytics from feedback | Computable metric (`cpg-computablemetric`) | Programme indicators |
+| PSS | CDS Hooks | CPG / FHIR Clinical Reasoning |
+|---|---|---|
+| Service (for example PSS-3 Get Recommendations) | CDS Service | Entry-point PlanDefinition (`workflow-definition`), called with `$apply` |
+| Guideline (for example PSA screening) | The logic behind the cards of a service | Recommendation PlanDefinition (`eca-rule`) |
+| Decision rule and its outcome code (for example `A_OFFER_HR`) | — | Applicability condition and action (not published: PSS PlanDefinitions are opaque) |
+| Moment of the call (record opened, prescription) | Hook (`patient-view`, `order-select`, `order-sign`) | `PlanDefinition.action.trigger` (named event); `userTaskContext` of `$apply` |
+| Request data ([PSSRequestBundle](StructureDefinition-PSSRequestBundle.html)) | `context` and `prefetch` | `data` of `$apply`, with `subject` |
+| PSS ID (`RequestGroup.identifier` and `groupIdentifier`, assigned by PSS) | `hookInstance` (assigned by the EHR, one for each call) | `RequestGroup.identifier` |
+| Response ([PSSResponseBundle](StructureDefinition-PSSResponseBundle.html) with RequestGroup) | Response with `cards` | RequestGroup (RequestOrchestration in R5), with an optional GuidanceResponse |
+| Advice of one guideline: a `RequestGroup.action`, with the outcome code in `code` | **Card** (`summary`, `detail`, `indicator`, `source`) | `action.title`, `description`, `priority`, `relatedArtifact` |
+| Proposed request (ServiceRequest or MedicationRequest, intent `option`) | **Suggestion**, with an action that creates a resource | `action.action`, with a `resource` |
+| Message to the user (for example "not indicated") | Card with indicator `info` and no suggestions | Action with a CommunicationRequest |
+| Evidence source | `card.source`, `links` | `relatedArtifact`; the `cpg-rationale` extension |
+| Question for missing data ([Get Data to Collect](services.html#pss-2-get-data-to-collect): Task and Questionnaire) | Usually a link to a SMART app | `$questionnaire` (CPG 3.0.0 ballot); `cpg-questionnairetask` |
+| Feedback: accepted, rejected, or something else chosen | `feedback` with outcome `accepted` or `overridden`, and `overrideReason` | — |
+| Feedback refers to the PSS ID (`Task.groupIdentifier`) and the request (`Task.focus`) | `card` uuid and `acceptedSuggestions` ids | — |
+| Advice not acted on | *Ignored*: no feedback is sent | — |
+| Statistics (consent to be included in statistics) | Analytics from feedback | Computable metric (`cpg-computablemetric`) |
 {: .grid}
 
 ### What PSS adds
