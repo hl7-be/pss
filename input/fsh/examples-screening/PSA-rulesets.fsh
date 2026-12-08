@@ -45,7 +45,7 @@ RuleSet: PSAResponse(n, group)
 * insert PSAEntry(psa-{n}-response-group, {group})
 
 RuleSet: PSAResponseGroup(n, patient)
-* instantiatesCanonical = Canonical(GetPSARecommendations)
+* instantiatesCanonical = Canonical(GetPSAScreeningRecommendation)
 * groupIdentifier.value = "psa-{n}-pss-id" // PSS ID
 * identifier.value = "psa-{n}-pss-id" // PSS ID, also in groupIdentifier
 * status = #active
@@ -58,7 +58,7 @@ RuleSet: PSATestProposal(patient)
 * intent = #option
 * code = $loinc#2857-1 "Prostate specific Ag [Mass/volume] in Serum or Plasma"
 * subject = Reference(urn:uuid:{patient})
-* instantiatesCanonical = Canonical(GetPSARecommendations)
+* instantiatesCanonical = Canonical(GetPSAScreeningRecommendation)
 
 RuleSet: PSAMessage(patient)
 * status = #active

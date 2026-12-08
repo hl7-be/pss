@@ -1,11 +1,11 @@
-Instance: GetPSARecommendations
+Instance: GetPSAScreeningRecommendation
 InstanceOf: PlanDefinition
-Title: "Get PSA Screening Recommendations"
+Title: "Get PSA Screening Recommendation"
 Description: "Recommendation on prostate-specific antigen (PSA) screening. The decision logic is held by PSS and is not published here: this PlanDefinition declares the data PSS needs and the kinds of advice it can return. The possible outcomes are the codes of PSSPSAScreeningOutcomes."
 Usage: #example
-* url = "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations"
-* name = "GetPSARecommendations"
-* title = "Get PSA Screening Recommendations"
+* url = "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation"
+* name = "GetPSAScreeningRecommendation"
+* title = "Get PSA Screening Recommendation"
 * type = $plan-definition-type#eca-rule
 * status = #draft
 * experimental = true

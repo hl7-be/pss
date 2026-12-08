@@ -6,7 +6,7 @@ PSS can advise on screening. This version is a proof of concept with one screeni
 
 ### Calling PSA screening
 
-The EHR calls `$apply` on [GetPSARecommendations](PlanDefinition-GetPSARecommendations.html) to ask "does this patient need PSA screening?". The PlanDefinition is opaque: it declares the data PSA screening needs and the advice it can return, but not the decision logic, which stays in PSS.
+The EHR calls `$apply` on [GetPSAScreeningRecommendation](PlanDefinition-GetPSAScreeningRecommendation.html) to ask "does this patient need PSA screening?". The PlanDefinition is opaque: it declares the data PSA screening needs and the advice it can return, but not the decision logic, which stays in PSS.
 
 Screening does not go through [PSS-3 Get Recommendations](services.html#pss-3-get-recommendations), which is unchanged.
 
@@ -39,7 +39,7 @@ A PSA result is *recent* when it is less than 2 years before the reference date.
 
 The response is the usual [PSSResponseBundle](StructureDefinition-PSSResponseBundle.html) with a [PSSResponseRequestGroup](StructureDefinition-PSSResponseRequestGroup.html):
 
-* `RequestGroup.instantiatesCanonical` is `GetPSARecommendations`, also when there is no advice. A tester can see from it that PSA screening was evaluated.
+* `RequestGroup.instantiatesCanonical` is `GetPSAScreeningRecommendation`, also when there is no advice. A tester can see from it that PSA screening was evaluated.
 * When PSA screening gives advice, `RequestGroup.action` has one action. Its `code` is the outcome code, and its sub-actions point to the proposed requests.
 * When there is no advice (`NOT_TRIGGERED`), the RequestGroup has no action.
 
@@ -78,7 +78,7 @@ These changes are made in this version:
 
 | Change | Why |
 |---|---|
-| New PlanDefinition `GetPSARecommendations` | The service the EHR calls for PSA screening |
+| New PlanDefinition `GetPSAScreeningRecommendation` | The service the EHR calls for PSA screening |
 | `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response without advice has no action |
 | `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows that PSA screening was evaluated, also when there is no advice |
 | `GetRecommendations`, `GetDiagnoses` and `GetDataToCollect` get PSS canonicals (`https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/...`) | Their URLs were CPG example placeholders; responses cite them in `instantiatesCanonical` |

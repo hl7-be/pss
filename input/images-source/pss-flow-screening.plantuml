@@ -4,10 +4,10 @@ Title PSS - PSA screening (proof of concept)
 hide footbox
 
 participant EPD
-participant "PSS\nGetPSARecommendations" as PSA
+participant "PSS\nGetPSAScreeningRecommendation" as PSA
 
 group #fed PSA screening
-        EPD -> PSA : \n**POST /PlanDefinition/GetPSARecommendations/$apply**\n Payload:\n        subject=PSSPatient\n        data=PSSRequestBundle
+        EPD -> PSA : \n**POST /PlanDefinition/GetPSAScreeningRecommendation/$apply**\n Payload:\n        subject=PSSPatient\n        data=PSSRequestBundle
         activate PSA
         PSA -> EPD : Response\nPayload:\n        PSSResponseBundle\n        RequestGroup with the advice (e.g. A_OFFER_GEN), or no action
         deactivate PSA

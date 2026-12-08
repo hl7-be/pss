@@ -1,6 +1,6 @@
 CodeSystem: PSSPSAScreeningOutcomes
 Title: "PSS PSA Screening Outcomes"
-Description: "Outcomes of the PSA screening recommendation (GetPSARecommendations), as defined in the draft PSA routing decision table. The property outcomeType tells whether an outcome is advice to act (ACTION), advice not to act now (SUPPRESS) or a case where the recommendation does not apply (NOT_TRIGGERED). Draft labels, shown as authored; not clinical guidance."
+Description: "Outcomes of the PSA screening recommendation (GetPSAScreeningRecommendation), as defined in the draft PSA routing decision table. The property outcomeType tells whether an outcome is advice to act (ACTION), advice not to act now (SUPPRESS) or a case where the recommendation does not apply (NOT_TRIGGERED). Draft labels, shown as authored; not clinical guidance."
 * ^status = #draft
 * ^experimental = true
 * ^caseSensitive = true
