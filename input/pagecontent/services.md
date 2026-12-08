@@ -48,7 +48,7 @@ This service asks for Data to be collected. The response is in the form of a Bun
 ### PSS-3 Get Recommendations
 This service asks for possible matching actions. The response is a Bundle with a RequestGroup containing the different options in form of Requests.
 
-The same service also evaluates the screening guidelines that apply to the patient, such as PSA screening. See [Screening](screening.html).
+PSA screening is a proof of concept with its own PlanDefinition, which the EHR calls directly: see [Screening](screening.html).
 
 
 ### PSS-4 Give feedback 

@@ -45,9 +45,7 @@ RuleSet: PSAResponse(n, group)
 * insert PSAEntry(psa-{n}-response-group, {group})
 
 RuleSet: PSAResponseGroup(n, patient)
-* instantiatesCanonical[0] = Canonical(GetRecommendations)
-* instantiatesCanonical[+] = Canonical(GetScreeningRecommendations)
-* instantiatesCanonical[+] = Canonical(GetPSARecommendations)
+* instantiatesCanonical = Canonical(GetPSARecommendations)
 * groupIdentifier.value = "psa-{n}-pss-id" // PSS ID
 * identifier.value = "psa-{n}-pss-id" // PSS ID, also in groupIdentifier
 * status = #active

@@ -10,14 +10,7 @@ PSS builds on two HL7 standards. Each one covers a different part of the path fr
 
 Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic. PSS runs the decision logic, for example a decision table whose rules lead to outcome codes such as `A_OFFER_HR`. EHRs call PSS as a service and do not run the logic themselves.
 
-The PlanDefinitions are layered as in CPG. The EHR calls the services. The services evaluate the guidelines: a strategy groups related guidelines, such as all screening guidelines, and each guideline is its own PlanDefinition. A new guideline is added under its strategy, without a change to the service the EHR calls. See [Screening](screening.html) for the screening guidelines.
-
-<figure>
-  {% include pss-plandefinitions.svg %}
-  <figcaption>The PSS PlanDefinitions</figcaption>
-</figure>
-
-The treatment options of Get Recommendations (radiology, antimicrobiology) are an action within `GetRecommendations`, not separate PlanDefinitions.
+The PSA screening proof of concept has one PlanDefinition, which the EHR calls directly: see [Screening](screening.html).
 
 ### The exchange
 
@@ -67,7 +60,4 @@ Some parts of PSS have no counterpart in these standards:
 * **Feedback.** CPG has no feedback operation. PSS feedback follows the model of CDS Hooks feedback, as FHIR resources (a Task). It adds a way to report an alternative the prescriber chose instead of the proposals.
 * **Feedback required.** In CDS Hooks, feedback is optional and advice the user does not act on produces none. PSS requires feedback for each exchange. Whether this also applies to advice the user did not ask for, such as screening, is open ([#158](https://github.com/hl7-be/pss/issues/158)).
 
-These points are open in the alignment:
-
-* how PSS knows what a call is for, for example with the `userTaskContext` of `$apply` ([#154](https://github.com/hl7-be/pss/issues/154));
-* how PSS asks for missing data: Get Data to Collect or the CPG `$questionnaire` operation ([#162](https://github.com/hl7-be/pss/issues/162)).
+How PSS asks for missing data, with Get Data to Collect or the CPG `$questionnaire` operation, is open ([#162](https://github.com/hl7-be/pss/issues/162)).

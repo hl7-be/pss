@@ -1,46 +1,18 @@
-PSS can advise on screening: it evaluates the screening guidelines that apply to a patient and returns their advice. The first screening guideline is PSA screening for prostate cancer. Other screening guidelines will be added in the same way.
+PSS can advise on screening. This version is a proof of concept with one screening guideline, PSA screening for prostate cancer, which the EHR calls directly through its own PlanDefinition.
 
 <div class="dragon">
 <p>Draft. The PSA decision logic comes from a draft decision table (tree version <code>3b30e706-32a0-4e08-9e71-8e6e1f349dce</code>, INT draft v1). Its outcome labels are shown as authored and are not clinical guidance. The codes and value sets for its inputs are seeds that have not been verified.</p>
 </div>
 
-### One endpoint for all guidelines
+### Calling PSA screening
 
-Screening uses the existing [PSS-3 Get Recommendations](services.html#pss-3-get-recommendations) service. The EHR does not call a separate endpoint for each guideline. It calls `$apply` on `GetRecommendations`, and PSS evaluates every guideline that may apply.
+The EHR calls `$apply` on [GetPSARecommendations](PlanDefinition-GetPSARecommendations.html) to ask "does this patient need PSA screening?". The PlanDefinition is opaque: it declares the data PSA screening needs and the advice it can return, but not the decision logic, which stays in PSS.
 
-The PlanDefinitions follow the layering of the [Clinical Practice Guidelines IG (CPG)](https://hl7.org/fhir/uv/cpg/STU2/): a strategy groups recommendations, and each recommendation is its own PlanDefinition.
-
-| PlanDefinition | Role | Contains |
-|---|---|---|
-| [GetRecommendations](PlanDefinition-GetRecommendations.html) | Entry point of PSS-3 | the treatment options (radiology, antimicrobiology) and the screening strategy |
-| [GetScreeningRecommendations](PlanDefinition-GetScreeningRecommendations.html) | Strategy (`workflow-definition`) | one action for each screening recommendation |
-| [GetPSARecommendations](PlanDefinition-GetPSARecommendations.html) | Recommendation (`eca-rule`) | the data PSA screening needs, and the advice it can return |
-{: .grid}
-
-To add a screening guideline, add a recommendation PlanDefinition and reference it from a new action of `GetScreeningRecommendations`. The entry point and the exchange do not change.
-
-The PlanDefinitions are opaque: they declare inputs and outputs, but not the decision logic, which stays in PSS. Because each layer is a PlanDefinition, `$apply` works on any of them:
-
-* `PlanDefinition/GetRecommendations/$apply` runs all guidelines. This is what an EHR calls.
-* `PlanDefinition/GetScreeningRecommendations/$apply` runs all screening guidelines.
-* `PlanDefinition/GetPSARecommendations/$apply` runs PSA screening only. Use it to test one guideline on its own.
+Screening does not go through [PSS-3 Get Recommendations](services.html#pss-3-get-recommendations), which is unchanged.
 
 <figure>
   {% include pss-flow-screening.svg %}
-  <figcaption>Screening recommendations through GetRecommendations</figcaption>
-</figure>
-
-### A patient session
-
-The EHR calls `GetRecommendations` when the GP opens a patient record, with the data it has and without an indication. The single call asks PSS "is there anything to do for this patient?". PSS evaluates all guidelines and returns everything that applies, including advice the GP did not ask for, such as "offer a PSA test".
-
-When a guideline lacks data to decide, PSS asks a question. The EHR adds the answer to the data and calls `GetRecommendations` again. When the GP acts on the advice, the EHR sends feedback with the PSS ID.
-
-An EHR could also call `GetPSARecommendations` directly ("does this patient need PSA screening?"). This is not the intended use: the EHR would have to know every guideline and add a call for each new one. Calling one guideline directly is useful for testing.
-
-<figure>
-  {% include pss-flow-patient-session.svg %}
-  <figcaption>A patient session: one request for "anything to do"</figcaption>
+  <figcaption>PSA screening</figcaption>
 </figure>
 
 ### Request: the data PSA screening needs
@@ -67,9 +39,9 @@ A PSA result is *recent* when it is less than 2 years before the reference date.
 
 The response is the usual [PSSResponseBundle](StructureDefinition-PSSResponseBundle.html) with a [PSSResponseRequestGroup](StructureDefinition-PSSResponseRequestGroup.html):
 
-* `RequestGroup.instantiatesCanonical` lists the PlanDefinitions that PSS evaluated, including guidelines that gave no advice. A tester can see from it that PSA screening was evaluated.
-* `RequestGroup.action` has one action for each guideline that gives advice. Its `code` is the outcome code of the guideline, and its sub-actions point to the proposed requests.
-* When no guideline gives advice, the RequestGroup has no action.
+* `RequestGroup.instantiatesCanonical` is `GetPSARecommendations`, also when there is no advice. A tester can see from it that PSA screening was evaluated.
+* When PSA screening gives advice, `RequestGroup.action` has one action. Its `code` is the outcome code, and its sub-actions point to the proposed requests.
+* When there is no advice (`NOT_TRIGGERED`), the RequestGroup has no action.
 
 The outcome codes of PSA screening are in [PSSPSAScreeningOutcomes](CodeSystem-PSSPSAScreeningOutcomes.html):
 
@@ -106,10 +78,9 @@ These changes are made in this version:
 
 | Change | Why |
 |---|---|
-| `GetRecommendations` has a second action that references the screening strategy | One endpoint runs treatment and screening guidelines |
-| New PlanDefinitions `GetScreeningRecommendations` and `GetPSARecommendations` | CPG layering: new guidelines are added without changing the entry point |
-| `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response carries one action for each guideline that gives advice, or none |
-| `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows which guidelines were evaluated, including those without advice |
+| New PlanDefinition `GetPSARecommendations` | The service the EHR calls for PSA screening |
+| `PSSResponseRequestGroup.action` changes from 1..1 to 0..* | A response without advice has no action |
+| `PSSResponseRequestGroup.instantiatesCanonical` is must support | Shows that PSA screening was evaluated, also when there is no advice |
 | `GetRecommendations`, `GetDiagnoses` and `GetDataToCollect` get PSS canonicals (`https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/...`) | Their URLs were CPG example placeholders; responses cite them in `instantiatesCanonical` |
 | New code systems and value sets for outcomes, risk factors, prostate tumour and PSA tests | Inputs and outcomes of the decision table |
 | [PSSRequest](StructureDefinition-PSSRequest.html): `indication` changes from 1..* to 0..*; new `activeMedications`, `priorResults` and `problemList`, as in the CareSet PSS Clinical Biology | A screening request has no indication, and needs earlier lab results and the problem list |
@@ -118,15 +89,15 @@ These changes are made in this version:
 
 These points are open, each in a GitHub issue:
 
-1. **What a call to Get Recommendations is for.** In the initial scope, a call meant decision support for a prescription (radiology, antimicrobial). With screening, it is also made when the record is opened. PSS needs to know which: from the presence of an indication (fragile), from an explicit input such as the `userTaskContext` of `$apply`, from the moment of the call and the draft order in the data (as in CDS Hooks), or from separate entry points. Proposed: the EHR sends the task the user is performing (record opened, ordering imaging, prescribing an antimicrobial) in `userTaskContext`, and PSS decides which guidelines apply to it. Also: screening advice during a prescription. [#154](https://github.com/hl7-be/pss/issues/154)
-2. **Indication optional.** Confirm one Get Recommendations service with an optional indication. [#155](https://github.com/hl7-be/pss/issues/155)
-3. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years. [#156](https://github.com/hl7-be/pss/issues/156)
-4. **SUPPRESS outcomes.** Whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true. [#157](https://github.com/hl7-be/pss/issues/157)
-5. **Feedback.** Whether feedback is required for advice the GP did not ask for. [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action, so each guideline's advice can receive its own feedback. [#158](https://github.com/hl7-be/pss/issues/158)
-6. **Consent.** Whether the consent terms cover advice the prescriber did not ask for. [#159](https://github.com/hl7-be/pss/issues/159)
-7. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. [#160](https://github.com/hl7-be/pss/issues/160)
-8. **Request envelope.** `Parameters` with `subject` and `data`, or the request Bundle on its own. [#161](https://github.com/hl7-be/pss/issues/161)
-9. **Missing data.** How PSS asks for missing data, such as the risk factors: [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect) or the CPG `$questionnaire` operation. [#162](https://github.com/hl7-be/pss/issues/162)
-10. **CareSet.** Changes needed in the CareSet *PSS Clinical Biology*, including an element for the GP's risk factor assessment. [#163](https://github.com/hl7-be/pss/issues/163)
-11. **Terminology.** The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send. [#164](https://github.com/hl7-be/pss/issues/164)
-12. **Request or plan.** Whether PSS proposes a request for a PSA test, or a plan over time (a CarePlan) for advice that is a schedule, such as `A_OFFER_HR` (every 2 years). [#165](https://github.com/hl7-be/pss/issues/165)
+1. **Reference date and recency cutoff.** Confirm that `Bundle.timestamp` is the reference date, and that "recent" means less than 2 years. [#156](https://github.com/hl7-be/pss/issues/156)
+2. **SUPPRESS outcomes.** Whether `A_NOT_INDICATED` and `A_DEFER_MON` are shown to the GP or only recorded. `A_NOT_INDICATED` could also be a ServiceRequest with `doNotPerform` = true. [#157](https://github.com/hl7-be/pss/issues/157)
+3. **Feedback.** Whether feedback is required for screening advice. [PSS-4 Give feedback](services.html#pss-4-give-feedback) works per action, so each guideline's advice can receive its own feedback. [#158](https://github.com/hl7-be/pss/issues/158)
+4. **Consent.** Whether the consent terms cover screening advice. [#159](https://github.com/hl7-be/pss/issues/159)
+5. **PSA-MON-001.** `A_DEFER_MON` refers to a monitoring rule that is not yet defined. [#160](https://github.com/hl7-be/pss/issues/160)
+6. **Request envelope.** `Parameters` with `subject` and `data`, or the request Bundle on its own. [#161](https://github.com/hl7-be/pss/issues/161)
+7. **Missing data.** How PSS asks for missing data, such as the risk factors: [PSS-2 Get Data to Collect](services.html#pss-2-get-data-to-collect) or the CPG `$questionnaire` operation. [#162](https://github.com/hl7-be/pss/issues/162)
+8. **CareSet.** Changes needed in the CareSet *PSS Clinical Biology*, including an element for the GP's risk factor assessment. [#163](https://github.com/hl7-be/pss/issues/163)
+9. **Terminology.** The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send. [#164](https://github.com/hl7-be/pss/issues/164)
+10. **Request or plan.** Whether PSS proposes a request for a PSA test, or a plan over time (a CarePlan) for advice that is a schedule, such as `A_OFFER_HR` (every 2 years). [#165](https://github.com/hl7-be/pss/issues/165)
+
+How screening would fit into Get Recommendations, when PSS has more guidelines, is outside this proof of concept ([#154](https://github.com/hl7-be/pss/issues/154), [#155](https://github.com/hl7-be/pss/issues/155)).

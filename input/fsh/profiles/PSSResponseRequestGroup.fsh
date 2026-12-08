@@ -14,7 +14,7 @@ Description: "All PSS responses contain a PSS RequestGroup conformant to this pr
 * instantiatesCanonical MS
 * instantiatesCanonical ^comment = "The PlanDefinitions that PSS evaluated for this response: the PlanDefinition that was applied and each recommendation it evaluated."
 * action 0..*
-* action ^comment = "One action for each guideline that returns advice. When several guidelines are evaluated in one request (for example all screening recommendations), each one that applies has its own action. When no guideline applies, the RequestGroup has no action."
+* action ^comment = "One action for each guideline that returns advice. When no guideline applies, the RequestGroup has no action."
   * action
     * extension contains
       PSSStructuredRating named structured-rating 0..*
