@@ -1,6 +1,8 @@
 
 These are the services identified for PSS:
 
+The services build on the CPG, CDS Hooks and WHO SMART Guidelines standards: see [Foundations](foundations.html).
+
 
 
 
