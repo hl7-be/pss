@@ -10,6 +10,11 @@ The EHR calls `$apply` on [GetPSAScreeningRecommendation](PlanDefinition-GetPSAS
 
 Screening does not go through [PSS-3 Get Recommendations](services.html#pss-3-get-recommendations), which is unchanged.
 
+<div class="stu-note">
+<p><b>Current scope and target.</b> In this proof of concept, each recommendation is called on its own: the EHR decides to call PSA screening. This is not the target. The affirmed target is that PSS knows which recommendation trees to trigger for a patient. Physicians do not know which recommendations to trigger, and finding that out is the purpose of the recommendations themselves and of the CPG layering of strategies and recommendations.</p>
+<p>This target is not yet documented in this guide. That this guide describes the radiology, antimicrobiology and screening flows on different pages does not mean that PSS knows how to behave differently in each: PSS only knows what the request tells it. To reach the target, the request needs a payload or a context that steers the choice of recommendations, for example the task the user is performing (<a href="https://github.com/hl7-be/pss/issues/154">#154</a>, <a href="https://github.com/hl7-be/pss/issues/155">#155</a>).</p>
+</div>
+
 <figure>
   {% include pss-flow-screening.svg %}
   <figcaption>PSA screening</figcaption>
@@ -99,5 +104,3 @@ These points are open, each in a GitHub issue:
 8. **CareSet.** Changes needed in the CareSet *PSS Clinical Biology*, including an element for the GP's risk factor assessment. [#163](https://github.com/hl7-be/pss/issues/163)
 9. **Terminology.** The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send. [#164](https://github.com/hl7-be/pss/issues/164)
 10. **Request or plan.** Whether PSS proposes a request for a PSA test, or a plan over time (a CarePlan) for advice that is a schedule, such as `A_OFFER_HR` (every 2 years). [#165](https://github.com/hl7-be/pss/issues/165)
-
-How screening would fit into Get Recommendations, when PSS has more guidelines, is outside this proof of concept ([#154](https://github.com/hl7-be/pss/issues/154), [#155](https://github.com/hl7-be/pss/issues/155)).
