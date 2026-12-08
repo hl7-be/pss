@@ -219,6 +219,19 @@ groups:
       - Bundle/radiology-feedback
       - Bundle/alternative-request-bundle
 
+  ScreeningL3:
+    name: PSA screening - computable guideline (L3)
+    description: PSA screening as a computable guideline (SMART Guidelines L3) - the CQL library, the computable PlanDefinition, the activities it proposes and the risk factor questionnaire
+    resources:
+      - Library/PSAScreeningLogic
+      - PlanDefinition/PSAScreeningRecommendation
+      - ActivityDefinition/PSATest
+      - ActivityDefinition/PSATestEvery2Years
+      - ActivityDefinition/PSASharedDecisionMaking
+      - ActivityDefinition/PSAMessageNotIndicated
+      - ActivityDefinition/PSAMessageDeferMonitoring
+      - Questionnaire/PSAScreeningRiskFactors
+
   Screening:
     name: Examples - PSA screening
     description: PSA screening test scenarios - for each one, the request ($apply input) and the expected response
@@ -295,6 +308,8 @@ pages:
     title: "Overview"
     screening.md:
       title: "Screening"
+      screening-l3.md:
+        title: "PSA screening as a computable guideline"
   services.md:
     title: "Overview of PSS services"
     radiology.md:
@@ -326,6 +341,7 @@ parameters:
   apply-version: 'true'
   path-expansion-params: ../../Parameters-terminology-expansion.json
   path-history: https://www.ehealth.fgov.be/standards/fhir/pss/history.html
+  path-binary: input/cql
 
 
 
