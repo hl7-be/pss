@@ -10,6 +10,15 @@ PSS builds on two HL7 standards. Each one covers a different part of the path fr
 
 Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic. PSS runs the decision logic, for example a decision table whose rules lead to outcome codes such as `A_OFFER_HR`. EHRs call PSS as a service and do not run the logic themselves.
 
+The PlanDefinitions are layered as in CPG. The EHR calls the services. The services evaluate the guidelines: a strategy groups related guidelines, such as all screening guidelines, and each guideline is its own PlanDefinition. A new guideline is added under its strategy, without a change to the service the EHR calls. See [Screening](screening.html) for the screening guidelines.
+
+<figure>
+  {% include pss-plandefinitions.svg %}
+  <figcaption>The PSS PlanDefinitions</figcaption>
+</figure>
+
+The treatment options of Get Recommendations (radiology, antimicrobiology) are an action within `GetRecommendations`, not separate PlanDefinitions.
+
 ### The exchange
 
 The exchange follows CPG, in the interaction pattern of CDS Hooks:

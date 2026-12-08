@@ -1,7 +1,7 @@
 
 These are the services identified for PSS:
 
-The services build on the HL7 CPG and CDS Hooks standards: see [Foundations](foundations.html).
+The services build on the HL7 CPG and CDS Hooks standards: see [Overview](overview.html).
 
 
 
