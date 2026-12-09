@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PlanDefinition xmlns="http://hl7.org/fhir">
+  <id value="GetDiagnoses"/>
+  <language value="en"/>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml">
+  <table class="narrative-table">
+    <tbody>
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="metadata"> </a>Metadata</th>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Version</th>
+
+
+
+<td class="content-container">1.1.0</td>
+
+
+</tr>
+
+
+
+
+
+
+
+  
+<tr>
+
+
+<th scope="row" class="row-header">Identifier</th>
+
+
+
+<td class="content-container">urn:oid:2.16.840.1.113883.2.51.22.2.34.2</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Jurisdiction</th>
+
+
+
+<td class="content-container">
+    Belgium
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward (Publisher)</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">Message Structure eHealth</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://terminology.hl7.org/7.5.0/CodeSystem-plan-definition-type.html">http://terminology.hl7.org/CodeSystem/plan-definition-type</a>#eca-rule
+
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Determine potential diagnoses given relevant patient information</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">Given input data, including age, gender, and symptoms, determine potential diagnoses</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Input Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Patient
+    <br/>
+   
+   
+    <em>Must Support Elements</em>: birthDate, gender
+    <br/>
+   
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Input Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+   
+   
+    <em>Must Support Elements</em>: category, code, value
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: category</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://terminology.hl7.org/7.5.0/CodeSystem-observation-category.html#observation-category-vital-signs">Observation Category Codes: vital-signs</a> (Vital Signs)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Input Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Condition
+    <br/>
+   
+   
+    <em>Must Support Elements</em>: category, code, clinicalStatus, verificationStatus, onset
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: category</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://terminology.hl7.org/7.5.0/CodeSystem-condition-category.html#condition-category-encounter-diagnosis">Condition Category Codes: encounter-diagnosis</a> (Encounter Diagnosis), 
+      
+    
+      
+      <a href="http://terminology.hl7.org/7.5.0/CodeSystem-condition-category.html#condition-category-problem-list-item">Condition Category Codes: problem-list-item</a> (Problem List Item)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+
+<tr>
+  <th scope="row" class="row-header">Output Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Task
+    <br/>
+   
+   
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Output Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Condition
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/uv/cpg/STU2/StructureDefinition-cpg-condition.html">CPG Condition</a>
+    <br/>        
+  
+   
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: category</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://terminology.hl7.org/7.5.0/CodeSystem-condition-category.html#condition-category-problem-list-item">Condition Category Codes: problem-list-item</a> (Problem List Item)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th colspan="2" scope="row" class="row-header">Generated using version 0.5.6 of the sample-content-ig Liquid templates</th>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+  </text>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetDiagnoses"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.34.2"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <type>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/plan-definition-type"/>
+      <code value="eca-rule"/>
+    </coding>
+  </type>
+  <status value="active"/>
+  <date value="2026-12-08T15:40:54+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <action>
+    <title value="Determine potential diagnoses given relevant patient information"/>
+    <description value="Given input data, including age, gender, and symptoms, determine potential diagnoses"/>
+    <input>
+      <type value="Patient"/>
+      <mustSupport value="birthDate"/>
+      <mustSupport value="gender"/>
+    </input>
+    <input>
+      <type value="Observation"/>
+      <mustSupport value="category"/>
+      <mustSupport value="code"/>
+      <mustSupport value="value"/>
+      <codeFilter>
+        <path value="category"/>
+        <code>
+          <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+          <code value="vital-signs"/>
+        </code>
+      </codeFilter>
+    </input>
+    <input>
+      <type value="Condition"/>
+      <mustSupport value="category"/>
+      <mustSupport value="code"/>
+      <mustSupport value="clinicalStatus"/>
+      <mustSupport value="verificationStatus"/>
+      <mustSupport value="onset"/>
+      <codeFilter>
+        <path value="category"/>
+        <code>
+          <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+          <code value="encounter-diagnosis"/>
+        </code>
+        <code>
+          <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+          <code value="problem-list-item"/>
+        </code>
+      </codeFilter>
+    </input>
+    <output>
+      <type value="Task"/>
+    </output>
+    <output>
+      <type value="Condition"/>
+      <profile value="http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-condition"/>
+      <codeFilter>
+        <path value="category"/>
+        <code>
+          <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+          <code value="problem-list-item"/>
+        </code>
+      </codeFilter>
+    </output>
+  </action>
+</PlanDefinition>

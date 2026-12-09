@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ServiceRequest xmlns="http://hl7.org/fhir">
+  <id value="psa-1-psa-test"/>
+  <meta>
+    <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ServiceRequest psa-1-psa-test</b></p><a name="psa-1-psa-test"> </a><a name="hcpsa-1-psa-test"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseServiceRequest.html">PSS Response Service Request</a></p></div><p><b>instantiatesCanonical</b>: <a href="PlanDefinition-GetPSAScreeningRecommendation.html">Get PSA Screening Recommendation</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Option</p><p><b>code</b>: <span title="Codes:{http://loinc.org 2857-1}">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href="Bundle-psa-1-request.html#urn-uuid-75dea8ef-d167-53f0-860b-fa5e17f7f2e2"> Male, DoB Unknown</a></p></div>
+  </text>
+  <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation"/>
+  <status value="active"/>
+  <intent value="option"/>
+  <code>
+    <coding>
+      <system value="http://loinc.org"/>
+      <code value="2857-1"/>
+      <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+    </coding>
+  </code>
+  <subject>
+    <reference value="urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"/>
+  </subject>
+</ServiceRequest>

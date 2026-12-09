@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ActivityDefinition xmlns="http://hl7.org/fhir">
+  <id value="PSASharedDecisionMaking"/>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml">
+  <table class="narrative-table">
+    <tbody>
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="metadata"> </a>Metadata</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA testing: shared decision-making</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Version</th>
+
+
+
+<td class="content-container">1.1.0</td>
+
+
+</tr>
+
+
+
+
+
+
+
+  
+<tr>
+
+
+<th scope="row" class="row-header">Identifier</th>
+
+
+
+<td class="content-container">urn:oid:2.16.840.1.113883.2.51.22.2.11.3</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Status</th>
+
+
+
+<td class="content-container">Draft</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Experimental</th>
+
+
+
+<td class="content-container">true</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Jurisdiction</th>
+
+
+
+<td class="content-container">
+    Belgium
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward (Publisher)</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">Message Structure eHealth</td>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container"><div><p>Message to the GP: discuss the benefits and harms of PSA testing with the patient before offering a test.</p>
+</div></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Resource Kind</th>
+
+
+
+<td class="content-container">CommunicationRequest</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">Discuss the benefits and harms of PSA testing with the patient (shared decision-making) before offering a test.
+</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Intent</th>
+
+
+
+<td class="content-container">Proposal</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th colspan="2" scope="row" class="row-header">Generated using version 0.5.6 of the sample-content-ig Liquid templates</th>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+  </text>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSASharedDecisionMaking"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.11.3"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <name value="PSASharedDecisionMaking"/>
+  <title value="PSA testing: shared decision-making"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-09T06:59:50+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="Message to the GP: discuss the benefits and harms of PSA testing with the patient before offering a test."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <kind value="CommunicationRequest"/>
+  <code>
+    <text value="Discuss the benefits and harms of PSA testing with the patient (shared decision-making) before offering a test."/>
+  </code>
+  <intent value="proposal"/>
+</ActivityDefinition>

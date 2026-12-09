@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="psa-2-response"/>
+  <meta>
+    <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+  </meta>
+  <language value="en"/>
+  <identifier>
+    <value value="psa-2-response"/>
+  </identifier>
+  <type value="collection"/>
+  <timestamp value="2026-12-01T09:00:01+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:2312c565-6b9f-5455-8735-6949a9be4439"/>
+    <resource>
+      <RequestGroup>
+        <id value="psa-2-response-group"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="RequestGroup_psa-2-response-group"> </a><p class="res-header-id"><b>Generated Narrative: RequestGroup psa-2-response-group</b></p><a name="psa-2-response-group"> </a><a name="hcpsa-2-response-group"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseRequestGroup.html">PSS Response Request Group</a></p></div><p><b>identifier</b>: psa-2-pss-id</p><p><b>instantiatesCanonical</b>: <a href="PlanDefinition-GetPSAScreeningRecommendation.html">Get PSA Screening Recommendation</a></p><p><b>groupIdentifier</b>: psa-2-pss-id</p><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>subject</b>: <a href="Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba"> Male, DoB Unknown</a></p><p><b>authoredOn</b>: 2026-12-01 09:00:01+0100</p><blockquote><p><b>action</b></p><p><b>title</b>: PSA screening</p><p><b>description</b>: Increased risk: offer PSA (repeat every 2 years)</p><p><b>code</b>: <span title="Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes A_OFFER_HR}">Increased risk: offer PSA (repeat every 2 years)</span></p><h3>Actions</h3><table class="grid"><tr><td style="display: none">-</td><td><b>TextEquivalent</b></td><td><b>Resource</b></td></tr><tr><td style="display: none">*</td><td>Offer a PSA test, to be repeated every 2 years</td><td><a href="Bundle-psa-2-response.html#urn-uuid-710aa180-17af-56b6-974f-d4dc7fa74b79">ServiceRequest Prostate specific Ag [Mass/volume] in Serum or Plasma</a></td></tr></table></blockquote></div>
+        </text>
+        <identifier>
+          <value value="psa-2-pss-id"/>
+        </identifier>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation"/>
+        <groupIdentifier>
+          <value value="psa-2-pss-id"/>
+        </groupIdentifier>
+        <status value="active"/>
+        <intent value="proposal"/>
+        <subject>
+          <reference value="urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba"/>
+        </subject>
+        <authoredOn value="2026-12-01T09:00:01+01:00"/>
+        <action>
+          <title value="PSA screening"/>
+          <description value="Increased risk: offer PSA (repeat every 2 years)"/>
+          <code>
+            <coding>
+              <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+              <code value="A_OFFER_HR"/>
+              <display value="Increased risk: offer PSA (repeat every 2 years)"/>
+            </coding>
+          </code>
+          <action>
+            <textEquivalent value="Offer a PSA test, to be repeated every 2 years"/>
+            <resource>
+              <reference value="urn:uuid:710aa180-17af-56b6-974f-d4dc7fa74b79"/>
+            </resource>
+          </action>
+        </action>
+      </RequestGroup>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba"/>
+    <resource>
+      <Patient>
+        <id value="psa-2-patient"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Patient_psa-2-patient"> </a><p class="res-header-id"><b>Generated Narrative: Patient psa-2-patient</b></p><a name="psa-2-patient"> </a><a name="hcpsa-2-patient"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSPatient.html">PSS anonymised Patient</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;"> Male, DoB Unknown</p><hr/><table class="grid"><tr><td style="background-color: #f3f5da" title="Record is active">Active:</td><td>true</td><td style="background-color: #f3f5da" title="Known status of Patient">Deceased:</td><td colspan="3">false</td></tr><tr><td style="background-color: #f3f5da" title="The approximate, relevant age of the patient at the time of the search."><a href="StructureDefinition-PSSRelevantAge.html">PSS Relevant Patient Age</a></td><td colspan="3">54 years<span style="background: LightGoldenRodYellow"> (Details: UCUM  codea = 'a')</span></td></tr></table></div>
+        </text>
+        <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge">
+          <valueAge>
+            <value value="54"/>
+            <unit value="years"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="a"/>
+          </valueAge>
+        </extension>
+        <active value="true"/>
+        <name>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="masked"/>
+          </extension>
+        </name>
+        <gender value="male"/>
+        <deceasedBoolean value="false"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:710aa180-17af-56b6-974f-d4dc7fa74b79"/>
+    <resource>
+      <ServiceRequest>
+        <id value="psa-2-psa-test"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="ServiceRequest_psa-2-psa-test"> </a><p class="res-header-id"><b>Generated Narrative: ServiceRequest psa-2-psa-test</b></p><a name="psa-2-psa-test"> </a><a name="hcpsa-2-psa-test"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseServiceRequest.html">PSS Response Service Request</a></p></div><p><b>instantiatesCanonical</b>: <a href="PlanDefinition-GetPSAScreeningRecommendation.html">Get PSA Screening Recommendation</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Option</p><p><b>code</b>: <span title="Codes:{http://loinc.org 2857-1}">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href="Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba"> Male, DoB Unknown</a></p><p><b>occurrence</b>: Once per 2 years</p></div>
+        </text>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation"/>
+        <status value="active"/>
+        <intent value="option"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="2857-1"/>
+            <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba"/>
+        </subject>
+        <occurrenceTiming>
+          <repeat>
+            <frequency value="1"/>
+            <period value="2"/>
+            <periodUnit value="a"/>
+          </repeat>
+        </occurrenceTiming>
+      </ServiceRequest>
+    </resource>
+  </entry>
+</Bundle>

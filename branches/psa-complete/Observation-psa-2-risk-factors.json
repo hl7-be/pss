@@ -1,0 +1,31 @@
+{
+  "resourceType" : "Observation",
+  "id" : "psa-2-risk-factors",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Observation psa-2-risk-factors</b></p><a name=\"psa-2-risk-factors\"> </a><a name=\"hcpsa-2-risk-factors\"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}\">Survey</span></p><p><b>code</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes psa-risk-factors}\">Prostate cancer risk factors (GP assessment)</span></p><p><b>subject</b>: <a href=\"Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba\"> Male, DoB Unknown</a></p><p><b>effective</b>: 2026-12-01</p><p><b>value</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes fdr_pca_dx_lt60}\">First-degree relative with prostate cancer diagnosed before 60</span></p></div>"
+  },
+  "status" : "final",
+  "category" : [{
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+      "code" : "survey"
+    }]
+  }],
+  "code" : {
+    "coding" : [{
+      "system" : "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes",
+      "code" : "psa-risk-factors"
+    }]
+  },
+  "subject" : {
+    "reference" : "urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba"
+  },
+  "effectiveDateTime" : "2026-12-01",
+  "valueCodeableConcept" : {
+    "coding" : [{
+      "system" : "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes",
+      "code" : "fdr_pca_dx_lt60"
+    }]
+  }
+}

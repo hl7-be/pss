@@ -1,0 +1,149 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/psa-2-request> a fhir:Bundle ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "psa-2-request"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Bundle.type [ fhir:value "collection"] ;
+  fhir:Bundle.timestamp [ fhir:value "2026-12-01T09:00:00+01:00"^^xsd:dateTime] ;
+  fhir:Bundle.entry [
+     fhir:index -1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba>
+  ], [
+     fhir:index -1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:0cdbdf6e-8bae-5806-b98b-cc37725f30ec" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:0cdbdf6e-8bae-5806-b98b-cc37725f30ec>
+  ], [
+     fhir:index -1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:c7a71b68-71cd-53c3-b643-7a2a8a65302f" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:c7a71b68-71cd-53c3-b643-7a2a8a65302f>
+  ] .
+
+<urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba> a fhir:Patient ;
+  fhir:Resource.id [ fhir:value "psa-2-patient"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Patient_psa-2-patient\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Patient psa-2-patient</b></p><a name=\"psa-2-patient\"> </a><a name=\"hcpsa-2-patient\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSPatient.html\">PSS anonymised Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\"> Male, DoB Unknown</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Record is active\">Active:</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Known status of Patient\">Deceased:</td><td colspan=\"3\">false</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The approximate, relevant age of the patient at the time of the search.\"><a href=\"StructureDefinition-PSSRelevantAge.html\">PSS Relevant Patient Age</a></td><td colspan=\"3\">54 years<span style=\"background: LightGoldenRodYellow\"> (Details: UCUM  codea = 'a')</span></td></tr></table></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge" ] ;
+     fhir:Extension.valueAge [
+       fhir:Quantity.value [ fhir:value "54"^^xsd:decimal ] ;
+       fhir:Quantity.unit [ fhir:value "years" ] ;
+       fhir:Quantity.system [ fhir:value "http://unitsofmeasure.org" ] ;
+       fhir:Quantity.code [ fhir:value "a" ]
+     ]
+  ] ;
+  fhir:Patient.active [ fhir:value "true"^^xsd:boolean] ;
+  fhir:Patient.name [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/data-absent-reason" ] ;
+       fhir:Extension.valueCode [ fhir:value "masked" ]
+     ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "male"] ;
+  fhir:Patient.deceasedBoolean [ fhir:value "false"^^xsd:boolean] .
+
+<urn:uuid:0cdbdf6e-8bae-5806-b98b-cc37725f30ec> a fhir:Observation ;
+  fhir:Resource.id [ fhir:value "psa-2-psa-result"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_psa-2-psa-result\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation psa-2-psa-result</b></p><a name=\"psa-2-psa-result\"> </a><a name=\"hcpsa-2-psa-result\"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category laboratory}\">Laboratory</span></p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 2857-1}\">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href=\"Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba\"> Male, DoB Unknown</a></p><p><b>effective</b>: 2022-03-15</p><p><b>value</b>: 1.1 ng/mL<span style=\"background: LightGoldenRodYellow\"> (Details: UCUM  codeng/mL = 'ng/mL')</span></p></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "laboratory" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       a loinc:2857-1 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "2857-1" ] ;
+       fhir:Coding.display [ fhir:value "Prostate specific Ag [Mass/volume] in Serum or Plasma" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2022-03-15"^^xsd:date] ;
+  fhir:Observation.valueQuantity [
+     fhir:Quantity.value [ fhir:value "1.1"^^xsd:decimal ] ;
+     fhir:Quantity.unit [ fhir:value "ng/mL" ] ;
+     fhir:Quantity.system [ fhir:value "http://unitsofmeasure.org" ] ;
+     fhir:Quantity.code [ fhir:value "ng/mL" ]
+  ] .
+
+<urn:uuid:c7a71b68-71cd-53c3-b643-7a2a8a65302f> a fhir:Observation ;
+  fhir:Resource.id [ fhir:value "psa-2-risk-factors"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_psa-2-risk-factors\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation psa-2-risk-factors</b></p><a name=\"psa-2-risk-factors\"> </a><a name=\"hcpsa-2-risk-factors\"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}\">Survey</span></p><p><b>code</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes psa-risk-factors}\">Prostate cancer risk factors (GP assessment)</span></p><p><b>subject</b>: <a href=\"Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba\"> Male, DoB Unknown</a></p><p><b>effective</b>: 2026-12-01</p><p><b>value</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes fdr_pca_dx_lt60}\">First-degree relative with prostate cancer diagnosed before 60</span></p></div>"
+  ] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "survey" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes" ] ;
+       fhir:Coding.code [ fhir:value "psa-risk-factors" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2026-12-01"^^xsd:date] ;
+  fhir:Observation.valueCodeableConcept [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes" ] ;
+       fhir:Coding.code [ fhir:value "fdr_pca_dx_lt60" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/psa-2-request.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

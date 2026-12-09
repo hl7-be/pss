@@ -1,0 +1,43 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Task/task-accepted-green-a> a fhir:Task ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "task-accepted-green-a"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Task task-accepted-green-a</b></p><a name=\"task-accepted-green-a\"> </a><a name=\"hctask-accepted-green-a\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-FeedbackTask.html\">PSS Feedback Task</a></p></div><p><b>groupIdentifier</b>: 0051510d-79e7-4bc6-a4f5-6b0654b23c03</p><p><b>status</b>: Accepted</p><p><b>intent</b>: option</p><p><b>focus</b>: <a href=\"MedicationRequest-30551ce1-5a28-4356-b684-1e639094ac23.html\">MedicationRequest: status = active; intent = option; medication[x] = metronidazole</a></p><p><b>lastModified</b>: 2025-05-28 10:10:00+0200</p></div>"
+  ] ;
+  fhir:Task.groupIdentifier [
+     fhir:Identifier.value [ fhir:value "0051510d-79e7-4bc6-a4f5-6b0654b23c03" ]
+  ] ;
+  fhir:Task.status [ fhir:value "accepted"] ;
+  fhir:Task.intent [ fhir:value "option"] ;
+  fhir:Task.focus [
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/MedicationRequest/30551ce1-5a28-4356-b684-1e639094ac23> ;
+     fhir:Reference.reference [ fhir:value "MedicationRequest/30551ce1-5a28-4356-b684-1e639094ac23" ] ;
+     fhir:Reference.identifier [
+       fhir:Identifier.value [ fhir:value "J01XD01" ]
+     ]
+  ] ;
+  fhir:Task.lastModified [ fhir:value "2025-05-28T10:10:00+02:00"^^xsd:dateTime] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Task/task-accepted-green-a.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,161 @@
+{
+  "resourceType" : "Questionnaire",
+  "id" : "30551ce1-5a28-4356-b684-2e639094ad4c",
+  "meta" : {
+    "profile" : ["https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated"
+  },
+  "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.51.22.2.35.1"
+  }],
+  "version" : "1.1.0",
+  "status" : "active",
+  "date" : "2026-12-09T06:59:50+00:00",
+  "publisher" : "eHealth Platform",
+  "contact" : [{
+    "name" : "eHealth Platform",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.ehealth.fgov.be/standards/fhir/"
+    },
+    {
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net"
+    }]
+  },
+  {
+    "name" : "Message Structure eHealth",
+    "telecom" : [{
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net",
+      "use" : "work"
+    }]
+  }],
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "BE",
+      "display" : "Belgium"
+    }]
+  }],
+  "item" : [{
+    "linkId" : "sp_excMand_knownPathogen_vag",
+    "text" : "Oorzakelijke kiem vulvo-vaginitis",
+    "type" : "choice",
+    "required" : true,
+    "repeats" : false,
+    "answerOption" : [{
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CandidaCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_candida_vag",
+        "display" : "Candida vaginitis"
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/TrichomonasCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_trichomonas_vag",
+        "display" : "Trichomonas vaginalis"
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/BacterialCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_bacterial_vag",
+        "display" : "Bacteriële vaginose"
+      }
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+      "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PregnancyCodes"
+    }],
+    "linkId" : "pv_pregnant",
+    "text" : "Zwangerschap",
+    "type" : "boolean"
+  },
+  {
+    "linkId" : "sp_exc_causalPathogen_ure",
+    "text" : "Oorzakelijke kiem Urethritis",
+    "type" : "choice",
+    "repeats" : false,
+    "answerOption" : [{
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/ChlamydiaCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_causalPatChlamydia_ure",
+        "display" : "Chlamydia"
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/GonokokCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_causalPatGonokok_ure",
+        "display" : "Gonokok"
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/MycoplasmaCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_causalPatMycoplasma_ure",
+        "display" : "Mycoplasma genitalium"
+      }
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OtherCodes"
+      }],
+      "valueCoding" : {
+        "code" : "pv_causalPatOther_ure",
+        "display" : "Andere"
+      }
+    }]
+  },
+  {
+    "linkId" : "sp_riskPatient_ast",
+    "text" : "Risicopatiënt",
+    "type" : "boolean",
+    "item" : [{
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CompromisedImmuneSystemCodes"
+      }],
+      "linkId" : "pv_compromisedImmuneSystem",
+      "text" : "Gecompromitteerd immuunsysteem",
+      "type" : "boolean"
+    },
+    {
+      "extension" : [{
+        "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet",
+        "valueCanonical" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OncologyPatientCodes"
+      }],
+      "linkId" : "pv_oncologyPatient",
+      "text" : "Oncologische patiënt",
+      "type" : "boolean"
+    }]
+  }]
+}

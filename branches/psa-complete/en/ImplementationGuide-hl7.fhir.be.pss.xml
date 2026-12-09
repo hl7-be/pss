@@ -1,0 +1,2672 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ImplementationGuide xmlns="http://hl7.org/fhir">
+  <id value="hl7.fhir.be.pss"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en"><p class="res-header-id"><b>Generated Narrative: ImplementationGuide hl7.fhir.be.pss</b></p><a name="hl7.fhir.be.pss"> </a><a name="hchl7.fhir.be.pss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><h2>PrescriptionSearchSupport</h2><p>The official URL for this implementation guide is: </p><pre>https://www.ehealth.fgov.be/standards/fhir/pss/ImplementationGuide/hl7.fhir.be.pss</pre><div><p>Example IG exercises many of the fields in a SUSHI configuration.</p>
+</div></div>
+  </text>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.identifier">
+    <valueIdentifier>
+      <system value="urn:ietf:rfc:3986"/>
+      <value value="urn:oid:2.16.840.1.113883.2.51.22.2"/>
+    </valueIdentifier>
+  </extension>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/ImplementationGuide/hl7.fhir.be.pss"/>
+  <version value="1.1.0"/>
+  <name value="PrescriptionSearchSupport"/>
+  <title value="Prescription Search Support"/>
+  <status value="active"/>
+  <date value="2026-02-27"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="Example IG exercises many of the fields in a SUSHI configuration."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <packageId value="hl7.fhir.be.pss"/>
+  <license value="CC0-1.0"/>
+  <fhirVersion value="4.0.1"/>
+  <dependsOn id="hl7tx">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on HL7 Terminology"/>
+    </extension>
+    <uri value="http://terminology.hl7.org/ImplementationGuide/hl7.terminology"/>
+    <packageId value="hl7.terminology.r4"/>
+    <version value="7.5.0"/>
+  </dependsOn>
+  <dependsOn id="hl7ext">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on the HL7 Extension Pack"/>
+    </extension>
+    <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
+    <packageId value="hl7.fhir.uv.extensions.r4"/>
+    <version value="5.4.1"/>
+  </dependsOn>
+  <dependsOn id="cpg">
+    <uri value="http://hl7.org/fhir/uv/cpg/ImplementationGuide/hl7.fhir.uv.cpg"/>
+    <packageId value="hl7.fhir.uv.cpg"/>
+    <version value="2.0.0"/>
+  </dependsOn>
+  <definition>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/expansion-parameters">
+      <valueReference>
+        <reference value="Parameters/expansion-parameters"/>
+      </valueReference>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency">
+      <valueCode value="hl7.fhir.uv.tools.r4#1.3.1"/>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="copyrightyear"/>
+      </extension>
+      <extension url="value">
+        <valueString value="2021+"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="releaselabel"/>
+      </extension>
+      <extension url="value">
+        <valueString value="STU1"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="pin-canonicals"/>
+      </extension>
+      <extension url="value">
+        <valueString value="pin-multiples"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="auto-oid-root"/>
+      </extension>
+      <extension url="value">
+        <valueString value="2.16.840.1.113883.2.51.22.2"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="shownav"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-contact"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-jurisdiction"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-publisher"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-version"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-expansion-params"/>
+      </extension>
+      <extension url="value">
+        <valueString value="../../Parameters-terminology-expansion.json"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-history"/>
+      </extension>
+      <extension url="value">
+        <valueString value="https://www.ehealth.fgov.be/standards/fhir/pss/history.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-binary"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/cql"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="autoload-resources"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid-template"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid-template"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-image-source"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/images-source"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-image-source"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template/images-source"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-qa"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/qa"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-temp"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/pages"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-output"/>
+      </extension>
+      <extension url="value">
+        <valueString value="output"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-suppressed-warnings"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/ignoreWarnings.txt"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-html"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-md"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page-md.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-context"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-copyright"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-license"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-wg"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="active-tables"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="fmm-definition"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://hl7.org/fhir/versions.html#maturity"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="propagate-status"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="excludelogbinaryformat"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="tabbed-snapshots"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="i18n-default-lang"/>
+      </extension>
+      <extension url="value">
+        <valueString value="en"/>
+      </extension>
+    </extension>
+    <grouping id="LogicalModels">
+      <name value="Logical Models"/>
+      <description value="Data Models representing the data structures and requirements for interoperability."/>
+    </grouping>
+    <grouping id="PlanDefinitions">
+      <name value="PlanDefinitions (services)"/>
+      <description value="PlanDefinitions defining the service endpoints for using the PSS. These have the inputs and outputs represented by the profiles"/>
+    </grouping>
+    <grouping id="Profiles">
+      <name value="Resource Profiles"/>
+      <description value="These define constraints on FHIR resources for systems conforming to this implementation guide"/>
+    </grouping>
+    <grouping id="Extensions">
+      <name value="Extensions"/>
+      <description value="These define additional elements that can be exchanged with the respective FHIR resources"/>
+    </grouping>
+    <grouping id="Feedback">
+      <name value="Feedback"/>
+      <description value="Feedback resources for the PSS services"/>
+    </grouping>
+    <grouping id="Common-resources">
+      <name value="Common examples"/>
+      <description value="Common examples - valid to multiple PSS services"/>
+    </grouping>
+    <grouping id="Antimicrobiology">
+      <name value="Examples - Antimicrobiology"/>
+      <description value="Antimicrobiology PSS resource examples"/>
+    </grouping>
+    <grouping id="Radiology">
+      <name value="Examples - Radiology"/>
+      <description value="Radiology PSS resource examples"/>
+    </grouping>
+    <grouping id="ScreeningL3">
+      <name value="PSA screening - computable guideline (L3)"/>
+      <description value="PSA screening as a computable guideline (SMART Guidelines L3) - the CQL library, the computable PlanDefinition, the activities it proposes and the risk factor questionnaire"/>
+    </grouping>
+    <grouping id="Screening">
+      <name value="Examples - PSA screening"/>
+      <description value="PSA screening test scenarios - for each one, the request ($apply input) and the expected response"/>
+    </grouping>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/30551ce1-5a28-4356-b684-2e639094ad48"/>
+      </reference>
+      <name value="30551ce1-5a28-4356-b684-2e639094ad48"/>
+      <description value="Example anonymised patient A"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/30551ce1-5a28-4356-b684-3e639094ad48"/>
+      </reference>
+      <name value="Anonymised Patient R"/>
+      <description value="Example anonymised patient R"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/AnswerOptionAdditionalCode"/>
+      </reference>
+      <name value="AnswerOption Additional Code"/>
+      <description value="An additional code for an option in a choice question"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Extensions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/alternative-request"/>
+      </reference>
+      <name value="Antimicrobial - Another option that is not in the recommendations"/>
+      <description value="The alternative treatment that is not in the PSS recommendations"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSMedicationRequest"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-green-a"/>
+      </reference>
+      <name value="Antimicrobial - Select green recommendation"/>
+      <description value="Prescriber selects a green antimicrobial recommendation"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-orange-a"/>
+      </reference>
+      <name value="Antimicrobial - Select orange recommendation"/>
+      <description value="Prescriber selects an orange antimicrobial recommendation with a reason"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/alternative-request-task"/>
+      </reference>
+      <name value="Antimicrobial - Use another option that is not in the recommendations"/>
+      <description value="task indicating the use of another treatment that is not in the PSS recommendations"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/26491cef-c5c7-4c5f-b10b-839e938f6b3d"/>
+      </reference>
+      <name value="Antimicrobiology - No permission to use system - 11.1. Task"/>
+      <description value="Antimicrobiology - No permission to use system - 11.1. Task"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSQuestionnaireTask"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2"/>
+      </reference>
+      <name value="Antimicrobiology - PSS not activated- Response"/>
+      <description value="Antimicrobiology - PSS not activated- Response"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getdatatocollect-a-data"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Request - 1. - Bundle"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Request - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/30551ce1-5a28-4356-b684-2e639094ad01"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Request - 1.1. Diagnostic hypothesis - vulvovaginitis"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Request - 1.1. Diagnostic hypothesis - vulvovaginitis"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="AllergyIntolerance"/>
+      </extension>
+      <reference>
+        <reference value="AllergyIntolerance/30551ce1-5a28-4356-b684-2e639094ad02"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Request - 1.2. Known allergy - sulfonamide"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Request - 1.2. Known allergy - sulfonamide"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-2e639094ad12"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Request - 1.3. Considered treatment - clindamycin"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Request - 1.3. Considered treatment - clindamycin"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSMedicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getdatatocollect-a-response"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Response - 1. Bundle"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Response - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/getdatatocollect-a-response-group"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Response - 1.1. RequestGroup"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Response - 1.1. RequestGroup"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/30551ce1-5a28-4356-b684-11ef43a67755"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Response - 1.2. Task for collecting information"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Response - 1.2. Task for collecting information"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSQuestionnaireTask"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c"/>
+      </reference>
+      <name value="Antimicrobiology - S2 Get data to collect - Response - 1.3. Questionnaire"/>
+      <description value="Antimicrobiology - S2 Get data to collect - Response - 1.3. Questionnaire"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getrecommendations-a-data"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Request- 1. Bundle"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Request- 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
+        <reference value="QuestionnaireResponse/30551ce1-5a28-4356-b684-2e639094ac02"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Request- 1.1. QuestionnaireResponse"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Request- 1.1. QuestionnaireResponse"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getrecommendations-a-response"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1. Bundle"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/getrecommendations-a-response-group"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1. RequestGroup"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1. RequestGroup"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/30551ce1-5a28-4356-b684-1e639094dd22"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.1. option 1 - Generic Antibiotic Advice"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.1. option 1 - Generic Antibiotic Advice"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-1e639094ac23"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.2. option 2 - metronidazol"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.2. option 2 - metronidazol"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseMedicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad24"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.1 - Clindamycine ovule"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.1 - Clindamycine ovule"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseMedicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad25"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.2 - Clindamycine vaginale crème"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.3. option 3.2 - Clindamycine vaginale crème"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseMedicationRequest"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad26"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.4. option 4 - fluconazol"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.4. option 4 - fluconazol"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseMedicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad29"/>
+      </reference>
+      <name value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.5. option 5 - miconazol"/>
+      <description value="Antimicrobiology - S3 Get Recommendations - Response - 1.1.5. option 5 - miconazol"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseMedicationRequest"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/BacterialCodes"/>
+      </reference>
+      <name value="Bacterial Codes"/>
+      <description value="Bacterial Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/CandidaCodes"/>
+      </reference>
+      <name value="Candida Codes"/>
+      <description value="Candida Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/ChlamydiaCodes"/>
+      </reference>
+      <name value="Chlamydia Codes"/>
+      <description value="Chlamydia Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/CodeValueSet"/>
+      </reference>
+      <name value="Code ValueSet"/>
+      <description value="A ValueSet used when a question / item can correspond not just to a single code but to a set of concepts"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Extensions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSRatingTypes"/>
+      </reference>
+      <name value="CodeSystem: Types of rating provided by the PSS system"/>
+      <description value="CodeSystem: Types of rating provided by the PSS system"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/CompromisedImmuneSystemCodes"/>
+      </reference>
+      <name value="CompromisedImmuneSystem Codes"/>
+      <description value="CompromisedImmuneSystem Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
+        <reference value="QuestionnaireResponse/qr-consent-example"/>
+      </reference>
+      <name value="Example of consent/statistics preference"/>
+      <description value="Example of how to provide consent and statistics preference in PSS."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/alternative-request-bundle"/>
+      </reference>
+      <name value="Feedback - alternative"/>
+      <description value="Example of feedback - alternative option."/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/no-response-response"/>
+      </reference>
+      <name value="Generic response - Guidance unavailable"/>
+      <description value="Generic response - PSS not activated- 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/26491cef-c5c7-4c5f-b10b-839e938f6b3c"/>
+      </reference>
+      <name value="Generic response - No permission to use system"/>
+      <description value="Antimicrobiology - No permission to use system - 11.1. RequestGroup"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/any-service-no-consent-response-response"/>
+      </reference>
+      <name value="Generic response - No permission to use system - 11. Bundle"/>
+      <description value="Antimicrobiology - No permission to use system - 11. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/no-response-group"/>
+      </reference>
+      <name value="Generic response - PSS not activated- 10.1. RequestGroup"/>
+      <description value="Generic response - PSS not activated- 10.1. RequestGroup"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/GetPSARecommendations"/>
+      </reference>
+      <name value="Get PSA Screening Recommendations"/>
+      <description value="Recommendation on prostate-specific antigen (PSA) screening. The decision logic is held by PSS and is not published here: this PlanDefinition declares the data PSS needs and the kinds of advice it can return. The possible outcomes are the codes of PSSPSAScreeningOutcomes."/>
+      <exampleBoolean value="true"/>
+      <groupingId value="PlanDefinitions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/GetScreeningRecommendations"/>
+      </reference>
+      <name value="Get Screening Recommendations"/>
+      <description value="Strategy that groups the screening recommendations evaluated by PSS. Applying it evaluates each screening recommendation and returns the advice of those that apply to the patient. A new screening guideline is added as a new action of this PlanDefinition; the GetRecommendations entry point does not change."/>
+      <exampleBoolean value="true"/>
+      <groupingId value="PlanDefinitions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/GetDataToCollect"/>
+      </reference>
+      <name value="GetDataToCollect"/>
+      <description value="Get Data to Collect"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="PlanDefinitions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/GetDiagnoses"/>
+      </reference>
+      <name value="GetDiagnoses"/>
+      <description value="Get Diagnoses Data"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="PlanDefinitions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/GetRecommendations"/>
+      </reference>
+      <name value="GetRecommendations"/>
+      <description value="Get recommendations for potential treatments based on patient information"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="PlanDefinitions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/GonokokCodes"/>
+      </reference>
+      <name value="Gonokok Codes"/>
+      <description value="Gonokok Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/MycoplasmaCodes"/>
+      </reference>
+      <name value="Mycoplasma Codes"/>
+      <description value="Mycoplasma Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/OncologyPatientCodes"/>
+      </reference>
+      <name value="OncologyPatient Codes"/>
+      <description value="OncologyPatient Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/OtherCodes"/>
+      </reference>
+      <name value="Other Codes"/>
+      <description value="Other Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PregnancyCodes"/>
+      </reference>
+      <name value="Pregnancy Codes"/>
+      <description value="Pregnancy Codes - used for EHRs to consider pregnancy status"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Antimicrobiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/PSAScreeningRiskFactors"/>
+      </reference>
+      <name value="Prostate cancer risk factors (GP assessment)"/>
+      <description value="The GP's assessment of prostate cancer risk factors, needed to decide on PSA screening. Each answer is extracted as an Observation with code psa-risk-factors (SDC observation-based extraction)."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ActivityDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ActivityDefinition/PSAMessageDeferMonitoring"/>
+      </reference>
+      <name value="PSA in the last 2 years"/>
+      <description value="Message to the GP: a PSA result from the last 2 years is on file, so no new screening test; the monitoring rule PSA-MON-001 applies."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-1-apply"/>
+      </reference>
+      <name value="PSA screening - S1 - $apply input parameters"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/psa-1-sdm"/>
+      </reference>
+      <name value="PSA screening - S1 - Expected CommunicationRequest: shared decision-making"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Expected CommunicationRequest: shared decision-making"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-1-response-group"/>
+      </reference>
+      <name value="PSA screening - S1 - Expected RequestGroup (A_OFFER_GEN)"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Expected RequestGroup (A_OFFER_GEN)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-1-response"/>
+      </reference>
+      <name value="PSA screening - S1 - Expected response Bundle (A_OFFER_GEN)"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Expected response Bundle (A_OFFER_GEN)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/psa-1-psa-test"/>
+      </reference>
+      <name value="PSA screening - S1 - Expected ServiceRequest: PSA test"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Expected ServiceRequest: PSA test"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-1-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S1 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-1-patient"/>
+      </reference>
+      <name value="PSA screening - S1 - Patient"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-1-request"/>
+      </reference>
+      <name value="PSA screening - S1 - Request Bundle"/>
+      <description value="PSA screening - scenario 1: Man aged 55, average risk, no PSA on file - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-2-apply"/>
+      </reference>
+      <name value="PSA screening - S2 - $apply input parameters"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-2-response-group"/>
+      </reference>
+      <name value="PSA screening - S2 - Expected RequestGroup (A_OFFER_HR)"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Expected RequestGroup (A_OFFER_HR)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-2-response"/>
+      </reference>
+      <name value="PSA screening - S2 - Expected response Bundle (A_OFFER_HR)"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Expected response Bundle (A_OFFER_HR)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/psa-2-psa-test"/>
+      </reference>
+      <name value="PSA screening - S2 - Expected ServiceRequest: PSA test"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Expected ServiceRequest: PSA test"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-2-psa-result"/>
+      </reference>
+      <name value="PSA screening - S2 - Observation: PSA result of 2022-03-15"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Observation: PSA result of 2022-03-15"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-2-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S2 - Observation: risk factors - First-degree relative with prostate cancer diagnosed before 60"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Observation: risk factors - First-degree relative with prostate cancer diagnosed before 60"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-2-patient"/>
+      </reference>
+      <name value="PSA screening - S2 - Patient"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-2-request"/>
+      </reference>
+      <name value="PSA screening - S2 - Request Bundle"/>
+      <description value="PSA screening - scenario 2: Man aged 54, father diagnosed before 60, last PSA in 2022 - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-3-apply"/>
+      </reference>
+      <name value="PSA screening - S3 - $apply input parameters"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/psa-3-advice"/>
+      </reference>
+      <name value="PSA screening - S3 - Expected CommunicationRequest: Average risk, 45-54: not indicated"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Expected CommunicationRequest: Average risk, 45-54: not indicated"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-3-response-group"/>
+      </reference>
+      <name value="PSA screening - S3 - Expected RequestGroup (A_NOT_INDICATED)"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Expected RequestGroup (A_NOT_INDICATED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-3-response"/>
+      </reference>
+      <name value="PSA screening - S3 - Expected response Bundle (A_NOT_INDICATED)"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Expected response Bundle (A_NOT_INDICATED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-3-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S3 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-3-patient"/>
+      </reference>
+      <name value="PSA screening - S3 - Patient"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-3-request"/>
+      </reference>
+      <name value="PSA screening - S3 - Request Bundle"/>
+      <description value="PSA screening - scenario 3: Man aged 45, average risk, no PSA on file - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-4-apply"/>
+      </reference>
+      <name value="PSA screening - S4 - $apply input parameters"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/psa-4-advice"/>
+      </reference>
+      <name value="PSA screening - S4 - Expected CommunicationRequest: PSA in the last 2 years: PSA-MON-001 applies"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Expected CommunicationRequest: PSA in the last 2 years: PSA-MON-001 applies"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-4-response-group"/>
+      </reference>
+      <name value="PSA screening - S4 - Expected RequestGroup (A_DEFER_MON)"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Expected RequestGroup (A_DEFER_MON)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-4-response"/>
+      </reference>
+      <name value="PSA screening - S4 - Expected response Bundle (A_DEFER_MON)"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Expected response Bundle (A_DEFER_MON)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-4-psa-result"/>
+      </reference>
+      <name value="PSA screening - S4 - Observation: PSA result of 2025-06-10"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Observation: PSA result of 2025-06-10"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-4-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S4 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-4-patient"/>
+      </reference>
+      <name value="PSA screening - S4 - Patient"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-4-request"/>
+      </reference>
+      <name value="PSA screening - S4 - Request Bundle"/>
+      <description value="PSA screening - scenario 4: Man aged 69, average risk, PSA in June 2025 - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-5-apply"/>
+      </reference>
+      <name value="PSA screening - S5 - $apply input parameters"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CommunicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="CommunicationRequest/psa-5-advice"/>
+      </reference>
+      <name value="PSA screening - S5 - Expected CommunicationRequest: PSA in the last 2 years: PSA-MON-001 applies"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Expected CommunicationRequest: PSA in the last 2 years: PSA-MON-001 applies"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-5-response-group"/>
+      </reference>
+      <name value="PSA screening - S5 - Expected RequestGroup (A_DEFER_MON)"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Expected RequestGroup (A_DEFER_MON)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-5-response"/>
+      </reference>
+      <name value="PSA screening - S5 - Expected response Bundle (A_DEFER_MON)"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Expected response Bundle (A_DEFER_MON)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-5-psa-result"/>
+      </reference>
+      <name value="PSA screening - S5 - Observation: PSA result of 2025-06-10"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Observation: PSA result of 2025-06-10"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-5-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S5 - Observation: risk factors - BRCA2 carrier"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Observation: risk factors - BRCA2 carrier"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-5-patient"/>
+      </reference>
+      <name value="PSA screening - S5 - Patient"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-5-request"/>
+      </reference>
+      <name value="PSA screening - S5 - Request Bundle"/>
+      <description value="PSA screening - scenario 5: Man aged 58, BRCA2 carrier, PSA in June 2025 - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-6-apply"/>
+      </reference>
+      <name value="PSA screening - S6 - $apply input parameters"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/psa-6-prostate-cancer"/>
+      </reference>
+      <name value="PSA screening - S6 - Condition: prostate cancer"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Condition: prostate cancer"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-6-response-group"/>
+      </reference>
+      <name value="PSA screening - S6 - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-6-response"/>
+      </reference>
+      <name value="PSA screening - S6 - Expected response Bundle (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Expected response Bundle (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-6-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S6 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-6-patient"/>
+      </reference>
+      <name value="PSA screening - S6 - Patient"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-6-request"/>
+      </reference>
+      <name value="PSA screening - S6 - Request Bundle"/>
+      <description value="PSA screening - scenario 6: Man aged 62 with prostate cancer - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-7-apply"/>
+      </reference>
+      <name value="PSA screening - S7 - $apply input parameters"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-7-response-group"/>
+      </reference>
+      <name value="PSA screening - S7 - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-7-response"/>
+      </reference>
+      <name value="PSA screening - S7 - Expected response Bundle (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - Expected response Bundle (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-7-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S7 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-7-patient"/>
+      </reference>
+      <name value="PSA screening - S7 - Patient"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-7-request"/>
+      </reference>
+      <name value="PSA screening - S7 - Request Bundle"/>
+      <description value="PSA screening - scenario 7: Man aged 70, average risk, no PSA on file - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/psa-8-apply"/>
+      </reference>
+      <name value="PSA screening - S8 - $apply input parameters"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - $apply input parameters"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/psa-8-response-group"/>
+      </reference>
+      <name value="PSA screening - S8 - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - Expected RequestGroup (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-8-response"/>
+      </reference>
+      <name value="PSA screening - S8 - Expected response Bundle (NOT_TRIGGERED)"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - Expected response Bundle (NOT_TRIGGERED)"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/psa-8-risk-factors"/>
+      </reference>
+      <name value="PSA screening - S8 - Observation: risk factors - No prostate cancer risk factors"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - Observation: risk factors - No prostate cancer risk factors"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/psa-8-patient"/>
+      </reference>
+      <name value="PSA screening - S8 - Patient"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - Patient"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/psa-8-request"/>
+      </reference>
+      <name value="PSA screening - S8 - Request Bundle"/>
+      <description value="PSA screening - scenario 8: Woman aged 60 - Request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Screening"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Library"/>
+      </extension>
+      <reference>
+        <reference value="Library/PSAScreeningLogic"/>
+      </reference>
+      <name value="PSA Screening Logic"/>
+      <description value="Decision logic of PSA screening in CQL, from the draft PSA routing decision table (tree version 3b30e706-32a0-4e08-9e71-8e6e1f349dce, INT draft v1). One expression for each node of the decision tree (N1 to N4) and for each outcome code of PSSPSAScreeningOutcomes. Draft: not clinical guidance."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="PlanDefinition"/>
+      </extension>
+      <reference>
+        <reference value="PlanDefinition/PSAScreeningRecommendation"/>
+      </reference>
+      <name value="PSA Screening Recommendation (computable)"/>
+      <description value="PSA screening as a computable recommendation (SMART Guidelines L3). Each outcome of the draft decision table is an action, applicable when the CQL expression of the same name in PSAScreeningLogic is true. When the GP's risk factor assessment is missing, the recommendation proposes the questionnaire PSAScreeningRiskFactors. Draft: not clinical guidance."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ActivityDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ActivityDefinition/PSATest"/>
+      </reference>
+      <name value="PSA test"/>
+      <description value="Proposal of a PSA test."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ActivityDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ActivityDefinition/PSATestEvery2Years"/>
+      </reference>
+      <name value="PSA test, every 2 years"/>
+      <description value="Proposal of a PSA test, to be repeated every 2 years."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ActivityDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ActivityDefinition/PSAMessageNotIndicated"/>
+      </reference>
+      <name value="PSA testing not indicated"/>
+      <description value="Message to the GP: average risk, aged 45 to 54, a PSA test is not indicated."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ActivityDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ActivityDefinition/PSASharedDecisionMaking"/>
+      </reference>
+      <name value="PSA testing: shared decision-making"/>
+      <description value="Message to the GP: discuss the benefits and harms of PSA testing with the patient before offering a test."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="ScreeningL3"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSPatient"/>
+      </reference>
+      <name value="PSS anonymised Patient"/>
+      <description value="PSS anonymised Patient"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSBundleTags"/>
+      </reference>
+      <name value="PSS Bundle Tags"/>
+      <description value="PSS Bundle Tags - Feedback, Recommendation"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSConsentModel"/>
+      </reference>
+      <name value="PSS Consent"/>
+      <description value="Consent statement about using PSS and agreeing with (or opting out of) the Terms and Conditions."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="LogicalModels"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSDataAcquisitionForm"/>
+      </reference>
+      <name value="PSS Data Acquisition Form"/>
+      <description value="The PSS Data Acquisition Form is used to inform what data needs to be acquired and provided to the PSS system."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/pss-exception-codes"/>
+      </reference>
+      <name value="PSS Exception Codes"/>
+      <description value="Exception codes for Patient Summary (PSS) processing."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/pss-exception-valueset"/>
+      </reference>
+      <name value="PSS Exception ValueSet"/>
+      <description value="ValueSet including exception codes for Patient Summary (PSS)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSFeedbackModel"/>
+      </reference>
+      <name value="PSS Feedback"/>
+      <description value="Feedback containing the acceptance of the PSS results."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="LogicalModels"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSFeedbackBundle"/>
+      </reference>
+      <name value="PSS Feedback Bundle"/>
+      <description value="The PSS Response Bundle is used to return data from the PSS system."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSFeedbackReasonsVS"/>
+      </reference>
+      <name value="PSS Feedback Code Reasons"/>
+      <description value="Feedback code reasons for PSS"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSFeedbackCodesVS"/>
+      </reference>
+      <name value="PSS Feedback Codes"/>
+      <description value="Feedback codes for PSS"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSFeedbackCodes"/>
+      </reference>
+      <name value="PSS Feedback Codes"/>
+      <description value="Feedback codes for PSS"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="OperationDefinition"/>
+      </extension>
+      <reference>
+        <reference value="OperationDefinition/feedback"/>
+      </reference>
+      <name value="PSS Feedback Operation Definition"/>
+      <description value="Operation to provide feedback on PSS suggestions"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/FeedbackTask"/>
+      </reference>
+      <name value="PSS Feedback Task"/>
+      <description value="Task to collect feedback on PSS suggestions"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Feedback"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSMedicationRequest"/>
+      </reference>
+      <name value="PSS MedicationRequest Task"/>
+      <description value="PSS MedicationRequest - using anonymised patient"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSProstateTumourVS"/>
+      </reference>
+      <name value="PSS Prostate Tumour Diagnoses"/>
+      <description value="Diagnoses of a prostate tumour. A patient with such a diagnosis is outside the PSA screening recommendation. Draft seed (VS_prostate_tumour), not verified."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/PSSProviderCapabilityStatement"/>
+      </reference>
+      <name value="PSS Provider System Capability Statement"/>
+      <description value="CapabilityStatement for PSS provider systems."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSPSARiskFactorsVS"/>
+      </reference>
+      <name value="PSS PSA Risk Factors"/>
+      <description value="Values of the GP's assessment of prostate cancer risk factors (Observation code psa-risk-factors)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSPSAScreeningOutcomesVS"/>
+      </reference>
+      <name value="PSS PSA Screening Outcomes"/>
+      <description value="Outcomes of the PSA screening recommendation."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSPSAScreeningOutcomes"/>
+      </reference>
+      <name value="PSS PSA Screening Outcomes"/>
+      <description value="Outcomes of the PSA screening recommendation (GetPSARecommendations), as defined in the draft PSA routing decision table. The property outcomeType tells whether an outcome is advice to act (ACTION), advice not to act now (SUPPRESS) or a case where the recommendation does not apply (NOT_TRIGGERED). Draft labels, shown as authored; not clinical guidance."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSPSATestVS"/>
+      </reference>
+      <name value="PSS PSA Tests"/>
+      <description value="Laboratory tests that measure prostate-specific antigen (PSA). Draft seed, not verified."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSQuestionnaireTask"/>
+      </reference>
+      <name value="PSS Questionnaire Task"/>
+      <description value="PSS Task for Questionnaire - using anonymised patient"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSStructuredRating"/>
+      </reference>
+      <name value="PSS Rating Extension"/>
+      <description value="A clinician-friendly rating, or score, for the recommendation; patient-friendly if the recommendation is patient-facing."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Extensions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSRelevantAge"/>
+      </reference>
+      <name value="PSS Relevant Patient Age"/>
+      <description value="The approximate, relevant age of the patient at the time of the search."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Extensions"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSRequest"/>
+      </reference>
+      <name value="PSS Request"/>
+      <description value="Request for PSS (Prescriber Support System) results."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="LogicalModels"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSRequestBundle"/>
+      </reference>
+      <name value="PSS Request Bundle"/>
+      <description value="The PSS Request Data Bundle is used to request data from the PSS system."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponse"/>
+      </reference>
+      <name value="PSS Response"/>
+      <description value="Response containing the results from the PSS."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="LogicalModels"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponseBundle"/>
+      </reference>
+      <name value="PSS Response Bundle"/>
+      <description value="The PSS Response Bundle is used to return data from the PSS system."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponseCommunicationRequest"/>
+      </reference>
+      <name value="PSS Response Communication Request"/>
+      <description value="All PSS responses contain a PSS Communication Request conformant to this profile."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponseMedicationRequest"/>
+      </reference>
+      <name value="PSS Response Medication Request"/>
+      <description value="The PSS Response Medication Request is used when the PSS system returns a MedicationRequest"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponseRequestGroup"/>
+      </reference>
+      <name value="PSS Response Request Group"/>
+      <description value="All PSS responses contain a PSS RequestGroup conformant to this profile."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/PSSResponseServiceRequest"/>
+      </reference>
+      <name value="PSS Response Service Request"/>
+      <description value="The PSS Response Service Request is used when the PSS system returns a ServiceRequest"/>
+      <exampleBoolean value="false"/>
+      <groupingId value="Profiles"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSScreeningCodes"/>
+      </reference>
+      <name value="PSS Screening Codes"/>
+      <description value="Codes for screening data that the EHR sends to PSS and that have no code in a standard terminology yet: the GP's assessment of risk factors. Draft seed codes, not verified."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSQSIConditions"/>
+      </reference>
+      <name value="PSS-QSI condition codes"/>
+      <description value="Condition codes from the QSI system"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSQSIProcedures"/>
+      </reference>
+      <name value="PSS-QSI procedure codes"/>
+      <description value="Procedure codes from the QSI system"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSaFeedbackReasons"/>
+      </reference>
+      <name value="PSSa Feedback Code Reasons"/>
+      <description value="Feedback code reasons for PSS antimicrobial"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/PSSrFeedbackReasons"/>
+      </reference>
+      <name value="PSSr Feedback Code Reasons"/>
+      <description value="Feedback code reasons for PSS radiology"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/radiology-getdiagnoses"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Request - 1. Bundle"/>
+      <description value="Radiology - S1 Get Diagnoses - Request - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/ataxia"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Request - 1.1. Observed data"/>
+      <description value="Radiology - S1 Get Diagnoses - Request - 1.1. Observed data"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/ct-head-wo-iv-contrast"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Request - 1.3 Original suggestion - CT head wo IV contrast"/>
+      <description value="Radiology - S1 Get Recommendations - Request - 1.3 Original suggestion - CT head wo IV contrast"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/radiology-getdiagnoses-response"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1. Bundle"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/30551ce1-5a28-4356-b684-3e639094ad08"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.1. RequestGroup with options"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.1. RequestGroup with options"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/54aad964-ad8a-4985-8ff1-3b09d707ee1e"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.10. Task to propose diagnosis - Post-trauma ataxia"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.10. Task to propose diagnosis - Post-trauma ataxia"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/b90ca57a-1ae5-4ff6-8dce-48488660ea65"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.11. Diagnosis - Post-trauma ataxia"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.11. Diagnosis - Post-trauma ataxia"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/1cdd5aab-1d4d-4965-bbe1-c851698d07f0"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.2. Task to propose diagnosis - Stroke"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.2. Task to propose diagnosis - Stroke"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/287e8fe2-3e83-44bd-92e7-962bc90b6d67"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.3. Diagnosis - Stroke"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.3. Diagnosis - Stroke"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/db2698ba-cd0b-4c08-b57c-868ab5b95af6"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.4. Task to propose diagnosis - Infection"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.4. Task to propose diagnosis - Infection"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/5f3aafb8-643c-4ed5-ad54-199939e7b2d1"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.5. Diagnosis - Infection"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.5. Diagnosis - Infection"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/30551ce1-5a28-4356-b684-3e639094ad11"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.6. Task to propose diagnosis - Head trauma"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.6. Task to propose diagnosis - Head trauma"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/30551ce1-5a28-4356-b684-4e639094ad11"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.7. Diagnosis - Head trauma"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.7. Diagnosis - Head trauma"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/cfdfee5b-1db1-43fe-af72-4ea54b4e1a16"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.8. Task to propose diagnosis - Chronic or slow progression-ataxia"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.8 Task to propose diagnosis - Chronic or slow progression-ataxia"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/72d3ced6-5133-4042-931e-04284c9f4283"/>
+      </reference>
+      <name value="Radiology - S1 Get Diagnoses - Response - 1.9. Diagnosis - Chronic or slow progression-ataxia"/>
+      <description value="Radiology - S1 Get Diagnoses - Response - 1.9. Diagnosis - Chronic or slow progression-ataxia"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getrecommendations-data3"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Request- 1. request Bundle"/>
+      <description value="Radiology - S3 Get Recommendations - Request - 1. request Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/pss-30551ce1-5a28-4356-b684-4e639094ad11"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Request- 1.1. Initial diagnosis of head trauma"/>
+      <description value="Radiology - S3 Get Recommendations - Request- 1.1. Initial diagnosis of head trauma"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/pss-ct-head-wo-iv-contrast"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Request- 1.2 Scored procedure from initially considered: CT head wo IV contrast"/>
+      <description value="Radiology - S3 Get Recommendations - Request- 1.2. Initially considered procedure: CT head wo IV contrast"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/getrecommendations-r-response"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Response - 1. Bundle"/>
+      <description value="Radiology - S3 Get Recommendations - Response - 1. Bundle"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="RequestGroup"/>
+      </extension>
+      <reference>
+        <reference value="RequestGroup/getrecommendations-r-response-1"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Response - 1.1. RequestGroup"/>
+      <description value="Radiology - S3 Get Recommendations - Response - 1.1. RequestGroup"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/30551ce1-5a28-4356-b684-1e639094ad23"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Response - 1.2 Scored procedure option 1 (original suggestion) - CT head wo IV contrast"/>
+      <description value="Radiology - S3 Get Recommendations - Response - 1.2 Scored procedure option 1 (original suggestion) - CT head wo IV contrast"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/30551ce1-5a28-4356-b684-1e639094ad22"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Response - 1.3 Scored procedure option 3 - CT head wo/w iv contrast"/>
+      <description value="Radiology - S3 Get Recommendations - Response - 1.3 Scored procedure option 3 - CT head wo/w iv contrast"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/30551ce1-5a28-4356-b684-1e639044ad77"/>
+      </reference>
+      <name value="Radiology - S3 Get Recommendations - Response - 1.4 Scored procedure option 2 - MR head wo iv contrast"/>
+      <description value="Radiology - S3 Get Recommendations - Response - 1.4 Scored procedure option 2 - MR head wo iv contrast"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-green-r"/>
+      </reference>
+      <name value="Radiology - Select green recommendation"/>
+      <description value="Prescriber selects a green recommendation"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-orange-r"/>
+      </reference>
+      <name value="Radiology - Select orange recommendation"/>
+      <description value="Prescriber selects an orange recommendation"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-other-r"/>
+      </reference>
+      <name value="Radiology - Select other recommendation"/>
+      <description value="Prescriber selects an other recommendation"/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/radiology-feedback"/>
+      </reference>
+      <name value="Radiology feedback"/>
+      <description value="Feedback Bundle example - Radiology. Posted directly as the body of $feedback; each Task carries the PSS ID in Task.groupIdentifier."/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle"/>
+      <groupingId value="Radiology"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="SearchParameter"/>
+      </extension>
+      <reference>
+        <reference value="SearchParameter/requestgroup-action"/>
+      </reference>
+      <name value="requestgroup-action"/>
+      <description value="Resources referenced anywhere in RequestGroup.action[*.].resource (supports one level of nested actions)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Task"/>
+      </extension>
+      <reference>
+        <reference value="Task/task-accepted-green"/>
+      </reference>
+      <name value="task-accepted-green"/>
+      <description value="Example feedback task - accepted recommendation for a green task."/>
+      <exampleCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/26491cef-c5c7-4c5f-b10b-839e938f6b3e"/>
+      </reference>
+      <name value="Terms and Conditions Consent Form"/>
+      <description value="Terms and Conditions Consent Form"/>
+      <exampleBoolean value="true"/>
+      <groupingId value="Common-resources"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/TrichomonasCodes"/>
+      </reference>
+      <name value="Trichomonas Codes"/>
+      <description value="Trichomonas Codes"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/PSSRatingTypesVS"/>
+      </reference>
+      <name value="Types of rating provided by the PSS system"/>
+      <description value="ValueSet - Types of rating provided by the PSS system"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <page>
+      <nameUrl value="toc.html"/>
+      <title value="Table of Contents"/>
+      <generation value="html"/>
+      <page>
+        <nameUrl value="index.html"/>
+        <title value="Home"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="functional-overview.html"/>
+        <title value="Functional Overview"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="overview.html"/>
+        <title value="Overview"/>
+        <generation value="markdown"/>
+        <page>
+          <nameUrl value="screening.html"/>
+          <title value="Screening"/>
+          <generation value="markdown"/>
+          <page>
+            <nameUrl value="screening-l3.html"/>
+            <title value="PSA screening as a computable guideline"/>
+            <generation value="markdown"/>
+          </page>
+        </page>
+      </page>
+      <page>
+        <nameUrl value="services.html"/>
+        <title value="Overview of PSS services"/>
+        <generation value="markdown"/>
+        <page>
+          <nameUrl value="radiology.html"/>
+          <title value="Radiology"/>
+          <generation value="markdown"/>
+        </page>
+        <page>
+          <nameUrl value="antimicrobiology.html"/>
+          <title value="Antimicrobiology"/>
+          <generation value="markdown"/>
+        </page>
+      </page>
+      <page>
+        <nameUrl value="changes.html"/>
+        <title value="Changes"/>
+        <generation value="html"/>
+      </page>
+      <page>
+        <nameUrl value="downloads.html"/>
+        <title value="Downloads"/>
+        <generation value="html"/>
+      </page>
+    </page>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/capabilities"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/examples"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/extensions"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/models"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/operations"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/profiles"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/vocabulary"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/maps"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/testing"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/history"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="fsh-generated/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="template/config"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="input/assets"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="input/images"/>
+    </parameter>
+    <parameter>
+      <code value="path-tx-cache"/>
+      <value value="input-cache/txcache"/>
+    </parameter>
+  </definition>
+</ImplementationGuide>

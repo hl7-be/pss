@@ -1,0 +1,145 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Parameters/psa-4-apply> a fhir:Parameters ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "psa-4-apply"] ;
+  fhir:Parameters.parameter [
+     fhir:index 0 ;
+     fhir:Parameters.parameter.name [ fhir:value "subject" ] ;
+     fhir:Parameters.parameter.valueString [ fhir:value "urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Parameters.parameter.name [ fhir:value "data" ] ;
+     fhir:Parameters.parameter.resource [
+       a fhir:Bundle ;
+       fhir:Resource.id [ fhir:value "psa-4-request" ] ;
+       fhir:Resource.meta [
+         fhir:Meta.profile [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle" ;
+           fhir:index 0 ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle>
+         ]
+       ] ;
+       fhir:Bundle.type [ fhir:value "collection" ] ;
+       fhir:Bundle.timestamp [ fhir:value "2026-12-01T09:00:00+01:00"^^xsd:dateTime ] ;
+       fhir:Bundle.entry [
+         fhir:index 0 ;
+         fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348" ] ;
+         fhir:Bundle.entry.resource <urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348>
+       ], [
+         fhir:index 1 ;
+         fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:4fc90965-fc1c-50c8-918c-9f077f242503" ] ;
+         fhir:Bundle.entry.resource <urn:uuid:4fc90965-fc1c-50c8-918c-9f077f242503>
+       ], [
+         fhir:index 2 ;
+         fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:eed62513-1c36-52ae-beb1-479f5114e1c6" ] ;
+         fhir:Bundle.entry.resource <urn:uuid:eed62513-1c36-52ae-beb1-479f5114e1c6>
+       ]
+     ]
+  ] .
+
+<urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348> a fhir:Patient ;
+  fhir:Resource.id [ fhir:value "psa-4-patient"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient" ;
+       fhir:index 0 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient>
+     ]
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge" ] ;
+     fhir:Extension.valueAge [
+       fhir:Quantity.value [ fhir:value "69"^^xsd:decimal ] ;
+       fhir:Quantity.unit [ fhir:value "years" ] ;
+       fhir:Quantity.system [ fhir:value "http://unitsofmeasure.org" ] ;
+       fhir:Quantity.code [ fhir:value "a" ]
+     ]
+  ] ;
+  fhir:Patient.active [ fhir:value "true"^^xsd:boolean] ;
+  fhir:Patient.name [
+     fhir:index 0 ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/data-absent-reason" ] ;
+       fhir:Extension.valueCode [ fhir:value "masked" ]
+     ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "male"] ;
+  fhir:Patient.deceasedBoolean [ fhir:value "false"^^xsd:boolean] .
+
+<urn:uuid:4fc90965-fc1c-50c8-918c-9f077f242503> a fhir:Observation ;
+  fhir:Resource.id [ fhir:value "psa-4-psa-result"] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "laboratory" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       a loinc:2857-1 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "2857-1" ] ;
+       fhir:Coding.display [ fhir:value "Prostate specific Ag [Mass/volume] in Serum or Plasma" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2025-06-10"^^xsd:date] ;
+  fhir:Observation.valueQuantity [
+     fhir:Quantity.value [ fhir:value "1.1"^^xsd:decimal ] ;
+     fhir:Quantity.unit [ fhir:value "ng/mL" ] ;
+     fhir:Quantity.system [ fhir:value "http://unitsofmeasure.org" ] ;
+     fhir:Quantity.code [ fhir:value "ng/mL" ]
+  ] .
+
+<urn:uuid:eed62513-1c36-52ae-beb1-479f5114e1c6> a fhir:Observation ;
+  fhir:Resource.id [ fhir:value "psa-4-risk-factors"] ;
+  fhir:Observation.status [ fhir:value "final"] ;
+  fhir:Observation.category [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "survey" ]
+     ]
+  ] ;
+  fhir:Observation.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes" ] ;
+       fhir:Coding.code [ fhir:value "psa-risk-factors" ]
+     ]
+  ] ;
+  fhir:Observation.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348" ]
+  ] ;
+  fhir:Observation.effectiveDateTime [ fhir:value "2026-12-01"^^xsd:date] ;
+  fhir:Observation.valueCodeableConcept [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes" ] ;
+       fhir:Coding.code [ fhir:value "no_pca_risk_factors" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Parameters/psa-4-apply.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,198 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations> a fhir:PlanDefinition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "GetPSARecommendations"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\">\n  <table class=\"narrative-table\">\n    <tbody>\n<tr>\n\n\n<th colspan=\"2\" scope=\"row\" class=\"row-header\"><a name=\"metadata\"> </a>Metadata</th>\n\n\n</tr>\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Title</th>\n\n\n\n<td class=\"content-container\">Get PSA Screening Recommendations</td>\n\n\n</tr>\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Version</th>\n\n\n\n<td class=\"content-container\">1.1.0</td>\n\n\n</tr>\n\n\n\n\n\n\n\n  \n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Identifier</th>\n\n\n\n<td class=\"content-container\">urn:oid:2.16.840.1.113883.2.51.22.2.34.4</td>\n\n\n</tr>\n\n\n\n\n\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Status</th>\n\n\n\n<td class=\"content-container\">Draft</td>\n\n\n</tr>\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Experimental</th>\n\n\n\n<td class=\"content-container\">true</td>\n\n\n</tr>\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Subject Type</th>\n\n\n\n<td class=\"content-container\">\n    <a href=\"http://hl7.org/fhir/R4/codesystem-resource-types.html\">http://hl7.org/fhir/resource-types</a>#Patient\n\n\n</td>\n\n\n</tr>\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Jurisdiction</th>\n\n\n\n<td class=\"content-container\">\n    Belgium\n\n\n</td>\n\n\n</tr>\n\n\n\n\n\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Steward (Publisher)</th>\n\n\n\n<td class=\"content-container\">eHealth Platform</td>\n\n\n</tr>\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Steward Contact</th>\n\n\n\n<td class=\"content-container\">eHealth Platform</td>\n\n\n</tr>\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Steward Contact</th>\n\n\n\n<td class=\"content-container\">Message Structure eHealth</td>\n\n\n</tr>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Type</th>\n\n\n\n<td class=\"content-container\">\n    <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-plan-definition-type.html\">http://terminology.hl7.org/CodeSystem/plan-definition-type</a>#eca-rule\n\n\n</td>\n\n\n</tr>\n\n\n\n\n<tr>\n\n\n<th colspan=\"2\" scope=\"row\" class=\"row-header\">PlanDefinition Action</th>\n\n\n</tr>\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Title</th>\n\n\n\n<td class=\"content-container\">PSA screening</td>\n\n\n</tr>\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Description</th>\n\n\n\n<td class=\"content-container\">Given the patient's sex and age, any prostate tumour diagnosis, the most recent PSA result and the GP's assessment of elevated prostate cancer risk, advise whether to offer a PSA test.</td>\n\n\n</tr>\n\n\n\n\n\n\n\n\n\n<tr>\n\n\n<th scope=\"row\" class=\"row-header\">Code</th>\n\n\n\n<td class=\"content-container\">\n    <a href=\"http://hl7.org/fhir/uv/cpg/STU2/CodeSystem-cpg-common-process-cs.html\">http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-common-process-cs</a>#guideline-based-care\n\n\n</td>\n\n\n</tr>\n\n\n\n\n\n\n\n\n\n\n\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Input Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: Patient\n    <br/>\n  \n    <em>Profile(s)</em>: \n  \n    <a href=\"StructureDefinition-PSSPatient.html\">PSS anonymised Patient</a>\n    <br/>        \n  \n   \n   \n    <em>Must Support Elements</em>: gender, extension('https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge')\n    <br/>\n   \n   \n  </td>\n</tr>\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Input Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: Condition\n    <br/>\n   \n   \n    <em>Must Support Elements</em>: code, clinicalStatus\n    <br/>\n   \n  \n    <em>Code Filter(s)</em>: \n    <br/>\n  \n  \n    <span class=\"tab-one\"><em>Path</em>: code</span>\n    <br/>\n  \n  \n  \n    <span class=\"tab-one\"><em>ValueSet</em>:</span> <a href=\"ValueSet-PSSProstateTumourVS.html\">PSS Prostate Tumour Diagnoses</a>\n    <br/> \n  \n  \n  \n   \n  </td>\n</tr>\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Input Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: Observation\n    <br/>\n   \n   \n    <em>Must Support Elements</em>: code, effective, value\n    <br/>\n   \n  \n    <em>Code Filter(s)</em>: \n    <br/>\n  \n  \n    <span class=\"tab-one\"><em>Path</em>: code</span>\n    <br/>\n  \n  \n  \n    <span class=\"tab-one\"><em>ValueSet</em>:</span> <a href=\"ValueSet-PSSPSATestVS.html\">PSS PSA Tests</a>\n    <br/> \n  \n  \n  \n   \n  </td>\n</tr>\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Input Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: Observation\n    <br/>\n   \n   \n    <em>Must Support Elements</em>: code, value\n    <br/>\n   \n  \n    <em>Code Filter(s)</em>: \n    <br/>\n  \n  \n    <span class=\"tab-one\"><em>Path</em>: code</span>\n    <br/>\n  \n  \n  \n  \n    <span class=\"tab-one\"><em>Code(s)</em>: \n    \n      \n      <a href=\"CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-psa-risk-factors\">PSS Screening Codes: psa-risk-factors</a> (Prostate cancer risk factors (GP assessment))\n      \n    \n    </span>\n    <br/>\n  \n  \n   \n  </td>\n</tr>\n\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Output Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: ServiceRequest\n    <br/>\n  \n    <em>Profile(s)</em>: \n  \n    <a href=\"StructureDefinition-PSSResponseServiceRequest.html\">PSS Response Service Request</a>\n    <br/>        \n  \n   \n   \n  \n    <em>Code Filter(s)</em>: \n    <br/>\n  \n  \n    <span class=\"tab-one\"><em>Path</em>: code</span>\n    <br/>\n  \n  \n  \n    <span class=\"tab-one\"><em>ValueSet</em>:</span> <a href=\"ValueSet-PSSPSATestVS.html\">PSS PSA Tests</a>\n    <br/> \n  \n  \n  \n   \n  </td>\n</tr>\n\n<tr>\n  <th scope=\"row\" class=\"row-header\">Output Data Requirement</th>\n  <td class=\"content-container\">\n    <em>Type</em>: CommunicationRequest\n    <br/>\n  \n    <em>Profile(s)</em>: \n  \n    <a href=\"StructureDefinition-PSSResponseCommunicationRequest.html\">PSS Response Communication Request</a>\n    <br/>        \n  \n   \n   \n   \n  </td>\n</tr>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<tr>\n\n\n<th colspan=\"2\" scope=\"row\" class=\"row-header\"><a name=\"related-artifacts\"> </a>Citations and References</th>\n\n\n</tr>\n\n\n<tr>\n  \n  \n  \n  \n  \n  <td class=\"content-container\">\n    \n    <em>Description</em>: Draft PSA routing decision table, tree version 3b30e706-32a0-4e08-9e71-8e6e1f349dce (INT draft v1)\n    \n    \n    \n    \n    \n    \n    \n    \n  </td>\n</tr>\n\n\n\n\n<tr>\n  <th colspan=\"2\" scope=\"row\" class=\"row-header\">Generated using version 0.5.6 of the sample-content-ig Liquid templates</th>\n</tr>\n\n    </tbody>\n  </table>\n</div>"
+  ] ;
+  fhir:PlanDefinition.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations"] ;
+  fhir:PlanDefinition.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.34.4" ]
+  ] ;
+  fhir:PlanDefinition.version [ fhir:value "1.1.0"] ;
+  fhir:PlanDefinition.name [ fhir:value "GetPSARecommendations"] ;
+  fhir:PlanDefinition.title [ fhir:value "Get PSA Screening Recommendations"] ;
+  fhir:PlanDefinition.type [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/plan-definition-type" ] ;
+       fhir:Coding.code [ fhir:value "eca-rule" ]
+     ]
+  ] ;
+  fhir:PlanDefinition.status [ fhir:value "draft"] ;
+  fhir:PlanDefinition.experimental [ fhir:value "true"^^xsd:boolean] ;
+  fhir:PlanDefinition.subjectCodeableConcept [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://hl7.org/fhir/resource-types" ] ;
+       fhir:Coding.code [ fhir:value "Patient" ]
+     ]
+  ] ;
+  fhir:PlanDefinition.date [ fhir:value "2026-12-08T13:03:50+00:00"^^xsd:dateTime] ;
+  fhir:PlanDefinition.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:PlanDefinition.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:PlanDefinition.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:PlanDefinition.relatedArtifact [
+     fhir:index -1 ;
+     fhir:RelatedArtifact.type [ fhir:value "derived-from" ] ;
+     fhir:RelatedArtifact.display [ fhir:value "Draft PSA routing decision table, tree version 3b30e706-32a0-4e08-9e71-8e6e1f349dce (INT draft v1)" ]
+  ] ;
+  fhir:PlanDefinition.action [
+     fhir:index -1 ;
+     fhir:PlanDefinition.action.title [ fhir:value "PSA screening" ] ;
+     fhir:PlanDefinition.action.description [ fhir:value "Given the patient's sex and age, any prostate tumour diagnosis, the most recent PSA result and the GP's assessment of elevated prostate cancer risk, advise whether to offer a PSA test." ] ;
+     fhir:PlanDefinition.action.code [
+       fhir:index -1 ;
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.system [ fhir:value "http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-common-process-cs" ] ;
+         fhir:Coding.code [ fhir:value "guideline-based-care" ]
+       ]
+     ] ;
+     fhir:PlanDefinition.action.input [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "Patient" ] ;
+       fhir:DataRequirement.profile [
+         fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient" ;
+         fhir:index -1 ;
+         fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient>
+       ] ;
+       fhir:DataRequirement.mustSupport [
+         fhir:value "gender" ;
+         fhir:index -1
+       ], [
+         fhir:value "extension('https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge')" ;
+         fhir:index -1
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "Condition" ] ;
+       fhir:DataRequirement.mustSupport [
+         fhir:value "code" ;
+         fhir:index -1
+       ], [
+         fhir:value "clinicalStatus" ;
+         fhir:index -1
+       ] ;
+       fhir:DataRequirement.codeFilter [
+         fhir:index -1 ;
+         fhir:DataRequirement.codeFilter.path [ fhir:value "code" ] ;
+         fhir:DataRequirement.codeFilter.valueSet [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSProstateTumourVS" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSProstateTumourVS>
+         ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "Observation" ] ;
+       fhir:DataRequirement.mustSupport [
+         fhir:value "code" ;
+         fhir:index -1
+       ], [
+         fhir:value "effective" ;
+         fhir:index -1
+       ], [
+         fhir:value "value" ;
+         fhir:index -1
+       ] ;
+       fhir:DataRequirement.codeFilter [
+         fhir:index -1 ;
+         fhir:DataRequirement.codeFilter.path [ fhir:value "code" ] ;
+         fhir:DataRequirement.codeFilter.valueSet [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSATestVS" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSATestVS>
+         ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "Observation" ] ;
+       fhir:DataRequirement.mustSupport [
+         fhir:value "code" ;
+         fhir:index -1
+       ], [
+         fhir:value "value" ;
+         fhir:index -1
+       ] ;
+       fhir:DataRequirement.codeFilter [
+         fhir:index -1 ;
+         fhir:DataRequirement.codeFilter.path [ fhir:value "code" ] ;
+         fhir:DataRequirement.codeFilter.code [
+           fhir:index -1 ;
+           fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes" ] ;
+           fhir:Coding.code [ fhir:value "psa-risk-factors" ]
+         ]
+       ]
+     ] ;
+     fhir:PlanDefinition.action.output [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "ServiceRequest" ] ;
+       fhir:DataRequirement.profile [
+         fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest" ;
+         fhir:index -1 ;
+         fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest>
+       ] ;
+       fhir:DataRequirement.codeFilter [
+         fhir:index -1 ;
+         fhir:DataRequirement.codeFilter.path [ fhir:value "code" ] ;
+         fhir:DataRequirement.codeFilter.valueSet [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSATestVS" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSATestVS>
+         ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:DataRequirement.type [ fhir:value "CommunicationRequest" ] ;
+       fhir:DataRequirement.profile [
+         fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest" ;
+         fhir:index -1 ;
+         fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest>
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

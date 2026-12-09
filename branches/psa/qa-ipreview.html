@@ -1,0 +1,1770 @@
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>IP Review</title>
+    <link rel="stylesheet" href="fhir.css"/>
+  </head>
+  <body>
+    <h1>IP Review</h1>
+    <h2>Unattributed Code Systems</h2>
+    <ul>
+      <li>
+        <a href="MedicationRequest-alternative-request.html">
+<code>http://www.whocc.no/atc</code>        </a>
+      </li>
+      <li>
+        <a href="MedicationRequest-30551ce1-5a28-4356-b684-1e639094ac23.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/medication/CodeSystem/vmpg</code>        </a>
+      </li>
+      <li>
+        <a href="RequestGroup-psa-5-response-group.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</code>        </a>
+      </li>
+      <li>
+        <a href="Condition-pss-30551ce1-5a28-4356-b684-4e639094ad11.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSQSIConditions</code>        </a>
+      </li>
+      <li>
+        <a href="ServiceRequest-pss-ct-head-wo-iv-contrast.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSQSIProcedures</code>        </a>
+      </li>
+      <li>
+        <a href="PlanDefinition-GetPSAScreeningRecommendation.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</code>        </a>
+      </li>
+      <li>
+        <a href="Task-task-accepted-orange-a.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons</code>        </a>
+      </li>
+      <li>
+        <a href="Task-task-accepted-other-r.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSrFeedbackReasons</code>        </a>
+      </li>
+      <li>
+        <a href="RequestGroup-no-response-group.html">
+<code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/pss-exception-codes</code>        </a>
+      </li>
+    </ul>
+    <h2>Copyright Fragment</h2>
+    <p>
+This fragment is available on       <a href="en/index.html">en/index.html</a>
+    </p>
+    <p>Error parsing IP fragment: unable to parse character reference ' Conditions in https://www.whocc.no/use_of_atc_ddd/'' (last text = '
+' at line 13 column 272</p>
+    <h2>Copyright and Registered Trademark Uses</h2>
+    <ul>
+      <li>
+
+
+
+
+          IG &copy; 2021+ eHealth Platform.  
+          Package hl7.fhir.be.pss#1.1.0 based on FHIR 4.0.1.
+          Generated 
+  
+    2026-12-08
+  
+
+          
+          
+                      Links: Table of Contents |
+                 QA Report
+                 
+                
+          
+         (        <a href="en/toc.html">src</a>
+)
+      </li>
+      <li>
+
+            &reg;&copy; HL7 |
+             
+                Creative Commons 0
+         (        <a href="searchform.html">src</a>
+)
+      </li>
+      <li>
+
+          Prescription Search Support  &reg;&copy; HL7 |
+             
+                Creative Commons 0
+         (        <a href="en/searchform.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctFeedbackTaskMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-FeedbackTask-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSDataAcquisitionFormMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSDataAcquisitionForm-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSFeedbackBundleMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSFeedbackBundle-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSMedicationRequestMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSMedicationRequest-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSPatientMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSPatient-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSQuestionnaireTaskMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSQuestionnaireTask-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSRequestBundleMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSRequestBundle-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSResponseBundleMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSResponseBundle-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSResponseCommunicationRequestMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSResponseCommunicationRequest-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSResponseMedicationRequestMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSResponseMedicationRequest-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSResponseRequestGroupMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSResponseRequestGroup-mappings.html">src</a>
+)
+      </li>
+      <li>
+  // 0ba4b47e-abe9-4b5a-9ea8-735354cdaf5f
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctPSSResponseServiceRequestMo input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+ (        <a href="en/StructureDefinition-PSSResponseServiceRequest-mappings.html">src</a>
+)
+      </li>
+      <li>
+Copyright/Legal: *   This value set includes content from SNOMED CT, which is copyright &copy; 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement (        <a href="en/ValueSet-TrichomonasCodes.html">src</a>
+)
+      </li>
+      <li>
+Prescription Search Support, published by eHealth Platform. This guide is not an authorized publication; it is the continuous build for version 1.1.0  built by the FHIR (HL7&reg; FHIR&reg; Standard) CI Build. This version is based on the current content of https://github.com/hl7-be/pss/tree/psa and changes regularly. See the Directory of published versions (        <a href="toc.html">src</a>
+)
+      </li>
+      <li>
+The HL7 International IPS implementation guides incorporate SNOMED CT&reg;, used by permission of the International Health Terminology Standards Development Organisation, trading as SNOMED International. SNOMED CT was originally created by the College of American Pathologists. SNOMED CT is a registered trademark of the International Health Terminology Standards Development Organisation, all rights reserved. Implementers of SNOMED CT should review usage terms or directly contact SNOMED International: info@snomed.org (        <a href="en/ValueSet-TrichomonasCodes.html">src</a>
+)
+      </li>
+      <li>
+There are examples where a medication request may include the option of an oral dose or an Intravenous or Intramuscular dose.  For example, "Ondansetron 8mg orally or IV twice a day as needed for nausea" or "Compazine&reg; (prochlorperazine) 5-10mg PO or 25mg PR bid prn nausea or vomiting".  In these cases, two medication requests would be created that could be grouped together.  The decision on which dose and route of administration to use is based on the patient's condition at the time the dose is needed. (        <a href="en/StructureDefinition-PSSResponseMedicationRequest-definitions.html">src</a>
+)
+      </li>
+      <li>
+This material contains content from LOINC. LOINC is copyright &copy; 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license. LOINC&reg; is a registered United States trademark of Regenstrief Institute, Inc. Show Usage
+
+
+* LOINC: Bundle/psa-1-response, Bundle/psa-2-request... Show 12 more, Bundle/psa-2-response, Bundle/psa-4-request, Bundle/psa-5-request, Observation/psa-2-psa-result, Observation/psa-4-psa-result, Observation/psa-5-psa-result, PSSPSATestVS, Parameters/psa-2-apply, Parameters/psa-4-apply, Parameters/psa-5-apply, ServiceRequest/psa-1-psa-test and ServiceRequest/psa-2-psa-test
+
+
+
+
+ (        <a href="en/index.html">src</a>
+)
+      </li>
+      <li>
+This material derives from the HL7 Terminology (THO). THO is copyright &copy;1989+ Health Level Seven International and is made available under the CC0 designation. For more licensing information see: https://terminology.hl7.org/license.html Show Usage
+
+
+* AllergyIntolerance Clinical Status Codes: AllergyIntolerance/30551ce1-5a28-4356-b684-2e639094ad02, Bundle/getdatatocollect-a-data and Bundle/getrecommendations-a-data
+
+* Condition Category Codes: Bundle/getdatatocollect-a-data, Bundle/getrecommendations-a-data... Show 15 more, Bundle/getrecommendations-data3, Bundle/psa-6-request, Bundle/radiology-getdiagnoses-response, Condition/287e8fe2-3e83-44bd-92e7-962bc90b6d67, Condition/30551ce1-5a28-4356-b684-2e639094ad01, Condition/30551ce1-5a28-4356-b684-4e639094ad11, Condition/5f3aafb8-643c-4ed5-ad54-199939e7b2d1, Condition/72d3ced6-5133-4042-931e-04284c9f4283, Condition/b90ca57a-1ae5-4ff6-8dce-48488660ea65, Condition/psa-6-prostate-cancer, Condition/pss-30551ce1-5a28-4356-b684-4e639094ad11, Parameters/psa-6-apply, PlanDefinition/GetDataToCollect, PlanDefinition/GetDiagnoses and PlanDefinition/GetRecommendations
+
+* Condition Clinical Status Codes: Bundle/getdatatocollect-a-data, Bundle/getrecommendations-a-data... Show 12 more, Bundle/getrecommendations-data3, Bundle/psa-6-request, Bundle/radiology-getdiagnoses-response, Condition/287e8fe2-3e83-44bd-92e7-962bc90b6d67, Condition/30551ce1-5a28-4356-b684-2e639094ad01, Condition/30551ce1-5a28-4356-b684-4e639094ad11, Condition/5f3aafb8-643c-4ed5-ad54-199939e7b2d1, Condition/72d3ced6-5133-4042-931e-04284c9f4283, Condition/b90ca57a-1ae5-4ff6-8dce-48488660ea65, Condition/psa-6-prostate-cancer, Condition/pss-30551ce1-5a28-4356-b684-4e639094ad11 and Parameters/psa-6-apply
+
+* ConditionVerificationStatus: Bundle/getdatatocollect-a-data, Bundle/getrecommendations-a-data... Show 13 more, Bundle/getrecommendations-data3, Bundle/psa-6-request, Bundle/radiology-getdiagnoses-response, Condition/287e8fe2-3e83-44bd-92e7-962bc90b6d67, Condition/30551ce1-5a28-4356-b684-2e639094ad01, Condition/30551ce1-5a28-4356-b684-4e639094ad11, Condition/5f3aafb8-643c-4ed5-ad54-199939e7b2d1, Condition/72d3ced6-5133-4042-931e-04284c9f4283, Condition/b90ca57a-1ae5-4ff6-8dce-48488660ea65, Condition/psa-6-prostate-cancer, Condition/pss-30551ce1-5a28-4356-b684-4e639094ad11, Parameters/psa-6-apply and PlanDefinition/GetDataToCollect
+
+* Observation Category Codes: Bundle/psa-1-request, Bundle/psa-2-request... Show 28 more, Bundle/psa-3-request, Bundle/psa-4-request, Bundle/psa-5-request, Bundle/psa-6-request, Bundle/psa-7-request, Bundle/psa-8-request, Observation/psa-1-risk-factors, Observation/psa-2-psa-result, Observation/psa-2-risk-factors, Observation/psa-3-risk-factors, Observation/psa-4-psa-result, Observation/psa-4-risk-factors, Observation/psa-5-psa-result, Observation/psa-5-risk-factors, Observation/psa-6-risk-factors, Observation/psa-7-risk-factors, Observation/psa-8-risk-factors, Parameters/psa-1-apply, Parameters/psa-2-apply, Parameters/psa-3-apply, Parameters/psa-4-apply, Parameters/psa-5-apply, Parameters/psa-6-apply, Parameters/psa-7-apply, Parameters/psa-8-apply, PlanDefinition/GetDataToCollect, PlanDefinition/GetDiagnoses and PlanDefinition/GetRecommendations
+
+* PlanDefinitionType: GetPSAScreeningRecommendation, PlanDefinition/GetDataToCollect, PlanDefinition/GetDiagnoses and PlanDefinition/GetRecommendations
+
+
+
+
+ (        <a href="en/index.html">src</a>
+)
+      </li>
+    </ul>
+    <h2>External References</h2>
+    <table class="grid">
+      <tr>
+        <th>
+          <b>Type</b>
+        </th>
+        <th>
+          <b>Reference</b>
+        </th>
+        <th>
+          <b>Content</b>
+        </th>
+      </tr>
+      <tr>
+        <td>
+          <a href="RequestGroup-getrecommendations-a-response-group.html">web</a>
+        </td>
+        <td>
+          <a href="https://bcfi.be/nl/chapters/12?frag=8001869">bcfi.be</a>
+        </td>
+        <td>
+          <a href="https://bcfi.be/nl/chapters/12?frag=8001869">https://bcfi.be/nl/chapters/12?frag=8001869</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="RequestGroup-getrecommendations-a-response-group.html">web</a>
+        </td>
+        <td>
+          <a href="https://cbip.be/fr/chapters/12?frag=8001869">cbip.be</a>
+        </td>
+        <td>
+          <a href="https://cbip.be/fr/chapters/12?frag=8001869">https://cbip.be/fr/chapters/12?frag=8001869</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="RequestGroup-getrecommendations-a-response-group.html">web</a>
+        </td>
+        <td>
+          <a href="https://ebpnet.be/nl/pss-vaginitis">ebpnet.be</a>
+        </td>
+        <td>
+          <a href="https://ebpnet.be/nl/pss-vaginitis">https://ebpnet.be/nl/pss-vaginitis</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="RequestGroup-getrecommendations-a-response-group.html">web</a>
+        </td>
+        <td>
+          <a href="https://ebpnet.be/fr/pss-vaginite">ebpnet.be</a>
+        </td>
+        <td>
+          <a href="https://ebpnet.be/fr/pss-vaginite">https://ebpnet.be/fr/pss-vaginite</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="RequestGroup-getrecommendations-r-response-1.html">web</a>
+        </td>
+        <td>
+          <a href="https://environment.esriguide.org/suportingContent/12345">environment.esriguide.org</a>
+        </td>
+        <td>
+          <a href="https://environment.esriguide.org/suportingContent/12345">https://environment.esriguide.org/suportingContent/12345</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-BacterialCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/419760006">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/419760006">419760006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72934000">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72934000">72934000</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72605008">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72605008">72605008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1085006">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1085006">1085006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240706001">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240706001">240706001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-ChlamydiaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236683007">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236683007">236683007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-ChlamydiaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/186729003">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/186729003">186729003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/234532001">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/234532001">234532001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/62479008">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/62479008">62479008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/445945000">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/445945000">445945000</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-GonokokCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236682002">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236682002">236682002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-MycoplasmaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240594008">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240594008">240594008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363505006">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363505006">363505006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363429002">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363429002">363429002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363353009">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363353009">363353009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197903003">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197903003">197903003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/30116001">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/30116001">30116001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236684001">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236684001">236684001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197850006">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197850006">197850006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/87527008">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/87527008">87527008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/127364007">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/127364007">127364007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72892002">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72892002">72892002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-TrichomonasCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/276877003">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/276877003">276877003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="ValueSet-TrichomonasCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/35089004">snomed.info</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/35089004">35089004</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="AllergyIntolerance-30551ce1-5a28-4356-b684-2e639094ad02.change.history.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/tree/psa">github.com</a>
+        </td>
+        <td>
+Prescription Search Support, published by eHealth Platform. This guide is not an authorized publication; it is the continuous build for version 1.1.0  built by the FHIR (HL7&reg; FHIR&reg; Standard) CI Build. This version is based on the current content of           <a href="https://github.com/hl7-be/pss/tree/psa">https://github.com/hl7-be/pss/tree/psa</a>
+ and changes regularly. See the           <a href="https://www.ehealth.fgov.be/standards/fhir/pss/history.html">Directory of published versions</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/AllergyIntolerance-30551ce1-5a28-4356-b684-2e639094ad02.change.history.html">web</a>
+        </td>
+        <td>
+          <a href="https://www.ehealth.fgov.be/standards/fhir/">www.ehealth.fgov.be</a>
+        </td>
+        <td>
+
+
+
+
+          IG &copy; 2021+           <a style="color:var(--footer-hyperlink-text-color)" href="https://www.ehealth.fgov.be/standards/fhir/">eHealth Platform</a>
+.  
+          Package hl7.fhir.be.pss#1.1.0 based on           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>
+.
+          Generated 
+            <span title="2026-12-08 15:40:00 +0000">
+    2026-12-08
+  </span>
+
+
+                    <br/>
+
+                    <span style="color: var(--footer-highlight-text-color)">
+
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          
+          </span>
+
+        
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/Questionnaire-26491cef-c5c7-4c5f-b10b-839e938f6b3e.html">web</a>
+        </td>
+        <td>
+          <a href="http://hl7.me/lhcformviewer/?lfv=latest&amp;s=default&amp;qCanonical=http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire&amp;pID=hl7.fhir.be.pss&amp;pVersion=1.1.0">hl7.me</a>
+        </td>
+        <td>
+          <a href="http://hl7.me/lhcformviewer/?lfv=latest&amp;s=default&amp;qCanonical=http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire&amp;pID=hl7.fhir.be.pss&amp;pVersion=1.1.0">NLM Forms Library</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/Questionnaire-30551ce1-5a28-4356-b684-2e639094ad4c.html">web</a>
+        </td>
+        <td>
+          <a href="http://hl7.me/lhcformviewer/?lfv=latest&amp;s=default&amp;qCanonical=https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c&amp;pID=hl7.fhir.be.pss&amp;pVersion=1.1.0">hl7.me</a>
+        </td>
+        <td>
+          <a href="http://hl7.me/lhcformviewer/?lfv=latest&amp;s=default&amp;qCanonical=https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c&amp;pID=hl7.fhir.be.pss&amp;pVersion=1.1.0">NLM Forms Library</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/StructureDefinition-PSSFeedbackBundle-definitions.html">web</a>
+        </td>
+        <td>
+          <a href="http://en.wikipedia.org/wiki/HATEOAS">en.wikipedia.org</a>
+        </td>
+        <td>
+Both Bundle.link and Bundle.entry.link are defined to support providing additional context when Bundles are used (e.g.           <a href="http://en.wikipedia.org/wiki/HATEOAS">HATEOAS</a>
+).
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/StructureDefinition-PSSMedicationRequest-definitions.html">web</a>
+        </td>
+        <td>
+          <a href="http://www.ncpdp.org/NCPDP/media/pdf/NCPDPEprescribing101.pdf">www.ncpdp.org</a>
+        </td>
+        <td>
+          <a href="http://www.ncpdp.org/NCPDP/media/pdf/NCPDPEprescribing101.pdf">Mapping to NCPDP SCRIPT 10.6</a>
+ (script10.6)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/StructureDefinition-PSSMedicationRequest-mappings.html">web</a>
+        </td>
+        <td>
+          <a href="http://www.ncpdp.org/NCPDP/media/pdf/NCPDPEprescribing101.pdf">www.ncpdp.org</a>
+        </td>
+        <td>
+          <a href="http://www.ncpdp.org/NCPDP/media/pdf/NCPDPEprescribing101.pdf" title="Mapping to NCPDP SCRIPT 10.6">Mapping to NCPDP SCRIPT 10.6</a>
+          <a name="script10.6"> </a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/StructureDefinition-PSSResponseServiceRequest-definitions.html">web</a>
+        </td>
+        <td>
+          <a href="http://wiki.siframework.org/CQF">wiki.siframework.org</a>
+        </td>
+        <td>
+          <a href="http://wiki.siframework.org/CQF">Quality Improvement and Clinical Knowledge (QUICK)</a>
+ (quick)
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/StructureDefinition-PSSResponseServiceRequest-mappings.html">web</a>
+        </td>
+        <td>
+          <a href="http://wiki.siframework.org/CQF">wiki.siframework.org</a>
+        </td>
+        <td>
+          <a href="http://wiki.siframework.org/CQF" title="Quality Improvement and Clinical Knowledge (QUICK)">Quality Improvement and Clinical Knowledge (QUICK)</a>
+          <a name="quick"> </a>
+          <span style="float: right">
+<a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" onLoad="fhirTableInit(this)" style="background-color: inherit"/></a>          </span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-BacterialCodes.html">web</a>
+        </td>
+        <td>
+          <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org</a>
+        </td>
+        <td>
+The SNOMED International IPS Terminology is distributed by International Health Terminology Standards Development Organisation, trading as SNOMED International, and is subject the terms of the           <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International Public License</a>
+. For more information, see           <a href="https://www.snomed.org/snomed-ct/Other-SNOMED-products/international-patient-summary-terminology">SNOMED IPS Terminology</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-BacterialCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/419760006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/419760006">419760006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72934000">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/72934000">72934000</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72605008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/72605008">72605008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1085006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1085006">1085006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CandidaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240706001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/240706001">240706001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-ChlamydiaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236683007">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/236683007">236683007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-ChlamydiaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/186729003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/186729003">186729003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/234532001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/234532001">234532001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/62479008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/62479008">62479008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-CompromisedImmuneSystemCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/445945000">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/445945000">445945000</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-GonokokCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236682002">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/236682002">236682002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-MycoplasmaCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/240594008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/240594008">240594008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363505006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/363505006">363505006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363429002">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/363429002">363429002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OncologyPatientCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/363353009">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/363353009">363353009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197903003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/197903003">197903003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/30116001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/30116001">30116001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/236684001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/236684001">236684001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-OtherCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/197850006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/197850006">197850006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/399068003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/399068003">399068003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/93974005">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/93974005">93974005</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/94503003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/94503003">94503003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/254900004">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/254900004">254900004</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/278060005">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/278060005">278060005</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/314969001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/314969001">314969001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/369485004">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/369485004">369485004</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/399490008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/399490008">399490008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/399590005">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/399590005">399590005</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/427492003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/427492003">427492003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/448213004">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/448213004">448213004</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/448217003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/448217003">448217003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/449318001">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/449318001">449318001</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/715412008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/715412008">715412008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/722103009">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/722103009">722103009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/822970008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/822970008">822970008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/823017009">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/823017009">823017009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1208457007">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1208457007">1208457007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1237422007">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1237422007">1237422007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1240353009">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1240353009">1240353009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1240359008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1240359008">1240359008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1251485006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1251485006">1251485006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259388006">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259388006">1259388006</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259666003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259666003">1259666003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259669005">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259669005">1259669005</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259672003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259672003">1259672003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259674002">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259674002">1259674002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1259710009">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1259710009">1259710009</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1264500002">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1264500002">1264500002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/241091000172106">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/241091000172106">241091000172106</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PSSProstateTumourVS.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/1098981000119101">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/1098981000119101">1098981000119101</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/87527008">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/87527008">87527008</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/127364007">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/127364007">127364007</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-PregnancyCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/72892002">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/72892002">72892002</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-TrichomonasCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/276877003">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/276877003">276877003</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/ValueSet-TrichomonasCodes.html">web</a>
+        </td>
+        <td>
+          <a href="http://snomed.info/id/35089004">snomed.info</a>
+        </td>
+        <td>
+&nbsp;&nbsp;          <a href="http://snomed.info/id/35089004">35089004</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/changes.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/releases/tag/v1.1.0">github.com</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/releases/tag/v1.1.0">Release notes on GitHub</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/index.html">web</a>
+        </td>
+        <td>
+          <a href="https://www.iso.org/iso-3166-country-codes.html">www.iso.org</a>
+        </td>
+        <td>
+ISO maintains the copyright on the country codes, and controls its use carefully. For further details see the ISO 3166 web page:           <a href="https://www.iso.org/iso-3166-country-codes.html">https://www.iso.org/iso-3166-country-codes.html</a>
+          <div id="ipp_1" data-fhir="generated">
+             <button onclick="var t = document.getElementById('ipp_1'); var s = document.getElementById('ipp2_1'); if (s.innerHTML != '') { t.innerHTML = s.innerHTML; s.innerHTML = ''; var a = t.querySelector('a, button'); if (a) a.focus(); }" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" type="button">Show Usage</button>
+          </div>
+          <div style="display: none" id="ipp2_1">
+
+            <ul>
+
+              <li>
+                <a href="http://terminology.hl7.org/6.1.0/CodeSystem-ISO3166Part1.html">ISO 3166-1 Codes for the representation of names of countries and their subdivisions — Part 1: Country code</a>
+:                 <a href="StructureDefinition-AnswerOptionAdditionalCode.html">AnswerOptionAdditionalCode</a>
+,                 <a href="ValueSet-BacterialCodes.html">BacterialCodes</a>
+                <span id="ips_1">
+... <button onclick="var s = document.getElementById('ips_1'); s.innerHTML = document.getElementById('ips2_1').innerHTML; var a = s.querySelector('a'); if (a) a.focus();" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" type="button">Show 56 more</button>                </span>
+                <span style="display: none" id="ips2_1">
+, <a href="ValueSet-CandidaCodes.html">CandidaCodes</a>, <a href="CapabilityStatement-PSSProviderCapabilityStatement.html">CapabilityStatement/PSSProviderCapabilityStatement</a>, <a href="ValueSet-ChlamydiaCodes.html">ChlamydiaCodes</a>, <a href="StructureDefinition-CodeValueSet.html">CodeValueSet</a>, <a href="ValueSet-CompromisedImmuneSystemCodes.html">CompromisedImmuneSystemCodes</a>, <a href="OperationDefinition-feedback.html">Feedback</a>, <a href="StructureDefinition-FeedbackTask.html">FeedbackTask</a>, <a href="PlanDefinition-GetPSAScreeningRecommendation.html">GetPSAScreeningRecommendation</a>, <a href="ValueSet-GonokokCodes.html">GonokokCodes</a>, <a href="ValueSet-MycoplasmaCodes.html">MycoplasmaCodes</a>, <a href="ValueSet-OncologyPatientCodes.html">OncologyPatientCodes</a>, <a href="ValueSet-OtherCodes.html">OtherCodes</a>, <a href="CodeSystem-PSSBundleTags.html">PSSBundleTags</a>, <a href="StructureDefinition-PSSConsentModel.html">PSSConsentModel</a>, <a href="StructureDefinition-PSSDataAcquisitionForm.html">PSSDataAcquisitionForm</a>, <a href="CodeSystem-pss-exception-codes.html">PSSExceptionCodes</a>, <a href="ValueSet-pss-exception-valueset.html">PSSExceptionValueSet</a>, <a href="StructureDefinition-PSSFeedbackBundle.html">PSSFeedbackBundle</a>, <a href="CodeSystem-PSSFeedbackCodes.html">PSSFeedbackCodes</a>, <a href="ValueSet-PSSFeedbackCodesVS.html">PSSFeedbackCodesVS</a>, <a href="StructureDefinition-PSSFeedbackModel.html">PSSFeedbackModel</a>, <a href="ValueSet-PSSFeedbackReasonsVS.html">PSSFeedbackReasonsVS</a>, <a href="StructureDefinition-PSSMedicationRequest.html">PSSMedicationRequest</a>, <a href="ValueSet-PSSPSARiskFactorsVS.html">PSSPSARiskFactorsVS</a>, <a href="CodeSystem-PSSPSAScreeningOutcomes.html">PSSPSAScreeningOutcomes</a>, <a href="ValueSet-PSSPSAScreeningOutcomesVS.html">PSSPSAScreeningOutcomesVS</a>, <a href="ValueSet-PSSPSATestVS.html">PSSPSATestVS</a>, <a href="StructureDefinition-PSSPatient.html">PSSPatient</a>, <a href="ValueSet-PSSProstateTumourVS.html">PSSProstateTumourVS</a>, <a href="CodeSystem-PSSQSIConditions.html">PSSQSIConditions</a>, <a href="CodeSystem-PSSQSIProcedures.html">PSSQSIProcedures</a>, <a href="StructureDefinition-PSSQuestionnaireTask.html">PSSQuestionnaireTask</a>, <a href="CodeSystem-PSSRatingTypes.html">PSSRatingTypes</a>, <a href="ValueSet-PSSRatingTypesVS.html">PSSRatingTypesVS</a>, <a href="StructureDefinition-PSSRelevantAge.html">PSSRelevantAge</a>, <a href="StructureDefinition-PSSRequest.html">PSSRequest</a>, <a href="StructureDefinition-PSSRequestBundle.html">PSSRequestBundle</a>, <a href="StructureDefinition-PSSResponse.html">PSSResponse</a>, <a href="StructureDefinition-PSSResponseBundle.html">PSSResponseBundle</a>, <a href="StructureDefinition-PSSResponseCommunicationRequest.html">PSSResponseCommunicationRequest</a>, <a href="StructureDefinition-PSSResponseMedicationRequest.html">PSSResponseMedicationRequest</a>, <a href="StructureDefinition-PSSResponseRequestGroup.html">PSSResponseRequestGroup</a>, <a href="StructureDefinition-PSSResponseServiceRequest.html">PSSResponseServiceRequest</a>, <a href="CodeSystem-PSSScreeningCodes.html">PSSScreeningCodes</a>, <a href="StructureDefinition-PSSStructuredRating.html">PSSStructuredRating</a>, <a href="CodeSystem-PSSaFeedbackReasons.html">PSSaFeedbackReasons</a>, <a href="CodeSystem-PSSrFeedbackReasons.html">PSSrFeedbackReasons</a>, <a href="PlanDefinition-GetDataToCollect.html">PlanDefinition/GetDataToCollect</a>, <a href="PlanDefinition-GetDiagnoses.html">PlanDefinition/GetDiagnoses</a>, <a href="PlanDefinition-GetRecommendations.html">PlanDefinition/GetRecommendations</a>, <a href="ValueSet-PregnancyCodes.html">PregnancyCodes</a>, <a href="index.html">PrescriptionSearchSupport</a>, <a href="Questionnaire-30551ce1-5a28-4356-b684-2e639094ad4c.html">Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c</a>, <a href="SearchParameter-requestgroup-action.html">RequestGroupActionResource</a>, <a href="Questionnaire-26491cef-c5c7-4c5f-b10b-839e938f6b3e.html">TCConsentForm</a> and <a href="ValueSet-TrichomonasCodes.html">TrichomonasCodes</a>                </span>
+              </li>
+
+
+            </ul>
+
+
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/index.html">web</a>
+        </td>
+        <td>
+          <a href="https://ucum.org/trac/wiki/TermsOfUse">ucum.org</a>
+        </td>
+        <td>
+The UCUM codes, UCUM table (regardless of format), and UCUM Specification are copyright 1999-2009, Regenstrief Institute, Inc. and the Unified Codes for Units of Measures (UCUM) Organization. All rights reserved.           <a href="https://ucum.org/trac/wiki/TermsOfUse">https://ucum.org/trac/wiki/TermsOfUse</a>
+          <div id="ipp_2" data-fhir="generated">
+             <button onclick="var t = document.getElementById('ipp_2'); var s = document.getElementById('ipp2_2'); if (s.innerHTML != '') { t.innerHTML = s.innerHTML; s.innerHTML = ''; var a = t.querySelector('a, button'); if (a) a.focus(); }" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" type="button">Show Usage</button>
+          </div>
+          <div style="display: none" id="ipp2_2">
+
+            <ul>
+
+              <li>
+                <a href="http://terminology.hl7.org/6.1.0/CodeSystem-v3-ucum.html">Unified Code for Units of Measure (UCUM)</a>
+:                 <a href="Bundle-getrecommendations-a-response.html">Bundle/getrecommendations-a-response</a>
+,                 <a href="Bundle-psa-2-request.html">Bundle/psa-2-request</a>
+                <span id="ips_2">
+... <button onclick="var s = document.getElementById('ips_2'); s.innerHTML = document.getElementById('ips2_2').innerHTML; var a = s.querySelector('a'); if (a) a.focus();" style="cursor: pointer; border: 1px grey solid; background-color: #fcdcb3; padding: 0 3px; margin: 0; color: black; font: inherit" type="button">Show 11 more</button>                </span>
+                <span style="display: none" id="ips2_2">
+, <a href="Bundle-psa-4-request.html">Bundle/psa-4-request</a>, <a href="Bundle-psa-5-request.html">Bundle/psa-5-request</a>, <a href="MedicationRequest-30551ce1-5a28-4356-b684-1e639094ac23.html">MedicationRequest/30551ce1-5a28-4356-b684-1e639094ac23</a>, <a href="MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad24.html">MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad24</a>, <a href="MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad25.html">MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad25</a>, <a href="Observation-psa-2-psa-result.html">Observation/psa-2-psa-result</a>, <a href="Observation-psa-4-psa-result.html">Observation/psa-4-psa-result</a>, <a href="Observation-psa-5-psa-result.html">Observation/psa-5-psa-result</a>, <a href="Parameters-psa-2-apply.html">Parameters/psa-2-apply</a>, <a href="Parameters-psa-4-apply.html">Parameters/psa-4-apply</a> and <a href="Parameters-psa-5-apply.html">Parameters/psa-5-apply</a>                </span>
+              </li>
+
+
+            </ul>
+
+
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/overview.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/158">github.com</a>
+        </td>
+        <td>
+          <strong>Feedback required.</strong>
+ In CDS Hooks, feedback is optional and advice the user does not act on produces none. PSS requires feedback for each exchange. Whether this also applies to advice the user did not ask for, such as screening, is open (          <a href="https://github.com/hl7-be/pss/issues/158">#158</a>
+).
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/overview.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/162">github.com</a>
+        </td>
+        <td>
+How PSS asks for missing data, with Get Data to Collect or the CPG           <code class="language-plaintext highlighter-rouge">$questionnaire</code>
+ operation, is open (          <a href="https://github.com/hl7-be/pss/issues/162">#162</a>
+).
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/154">github.com</a>
+        </td>
+        <td>
+This target is not yet documented in this guide. That this guide describes the radiology, antimicrobiology and screening flows on different pages does not mean that PSS knows how to behave differently in each: PSS only knows what the request tells it. To reach the target, the request needs a payload or a context that steers the choice of recommendations, for example the task the user is performing (          <a href="https://github.com/hl7-be/pss/issues/154">#154</a>
+,           <a href="https://github.com/hl7-be/pss/issues/155">#155</a>
+).
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/155">github.com</a>
+        </td>
+        <td>
+This target is not yet documented in this guide. That this guide describes the radiology, antimicrobiology and screening flows on different pages does not mean that PSS knows how to behave differently in each: PSS only knows what the request tells it. To reach the target, the request needs a payload or a context that steers the choice of recommendations, for example the task the user is performing (          <a href="https://github.com/hl7-be/pss/issues/154">#154</a>
+,           <a href="https://github.com/hl7-be/pss/issues/155">#155</a>
+).
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/156">github.com</a>
+        </td>
+        <td>
+          <strong>Reference date and recency cutoff.</strong>
+ Confirm that           <code class="language-plaintext highlighter-rouge">Bundle.timestamp</code>
+ is the reference date, and that "recent" means less than 2 years.           <a href="https://github.com/hl7-be/pss/issues/156">#156</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/157">github.com</a>
+        </td>
+        <td>
+          <strong>SUPPRESS outcomes.</strong>
+ Whether           <code class="language-plaintext highlighter-rouge">A_NOT_INDICATED</code>
+ and           <code class="language-plaintext highlighter-rouge">A_DEFER_MON</code>
+ are shown to the GP or only recorded.           <code class="language-plaintext highlighter-rouge">A_NOT_INDICATED</code>
+ could also be a ServiceRequest with           <code class="language-plaintext highlighter-rouge">doNotPerform</code>
+ = true.           <a href="https://github.com/hl7-be/pss/issues/157">#157</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/158">github.com</a>
+        </td>
+        <td>
+          <strong>Feedback.</strong>
+ Whether feedback is required for screening advice.           <a href="services.html#pss-4-give-feedback">PSS-4 Give feedback</a>
+ works per action, so each guideline's advice can receive its own feedback.           <a href="https://github.com/hl7-be/pss/issues/158">#158</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/159">github.com</a>
+        </td>
+        <td>
+          <strong>Consent.</strong>
+ Whether the consent terms cover screening advice.           <a href="https://github.com/hl7-be/pss/issues/159">#159</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/160">github.com</a>
+        </td>
+        <td>
+          <strong>PSA-MON-001.</strong>
+           <code class="language-plaintext highlighter-rouge">A_DEFER_MON</code>
+ refers to a monitoring rule that is not yet defined.           <a href="https://github.com/hl7-be/pss/issues/160">#160</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/161">github.com</a>
+        </td>
+        <td>
+          <strong>Request envelope.</strong>
+           <code class="language-plaintext highlighter-rouge">Parameters</code>
+ with           <code class="language-plaintext highlighter-rouge">subject</code>
+ and           <code class="language-plaintext highlighter-rouge">data</code>
+, or the request Bundle on its own.           <a href="https://github.com/hl7-be/pss/issues/161">#161</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/162">github.com</a>
+        </td>
+        <td>
+          <strong>Missing data.</strong>
+ How PSS asks for missing data, such as the risk factors:           <a href="services.html#pss-2-get-data-to-collect">PSS-2 Get Data to Collect</a>
+ or the CPG           <code class="language-plaintext highlighter-rouge">$questionnaire</code>
+ operation.           <a href="https://github.com/hl7-be/pss/issues/162">#162</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/163">github.com</a>
+        </td>
+        <td>
+          <strong>CareSet.</strong>
+ Changes needed in the CareSet           <em>PSS Clinical Biology</em>
+, including an element for the GP's risk factor assessment.           <a href="https://github.com/hl7-be/pss/issues/163">#163</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/164">github.com</a>
+        </td>
+        <td>
+          <strong>Terminology.</strong>
+ The prostate tumour, PSA test and risk factor codes are seeds, to check against the codes Belgian EHRs and laboratories send.           <a href="https://github.com/hl7-be/pss/issues/164">#164</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="en/screening.html">web</a>
+        </td>
+        <td>
+          <a href="https://github.com/hl7-be/pss/issues/165">github.com</a>
+        </td>
+        <td>
+          <strong>Request or plan.</strong>
+ Whether PSS proposes a request for a PSA test, or a plan over time (a CarePlan) for advice that is a schedule, such as           <code class="language-plaintext highlighter-rouge">A_OFFER_HR</code>
+ (every 2 years).           <a href="https://github.com/hl7-be/pss/issues/165">#165</a>
+        </td>
+      </tr>
+    </table>
+    <h2>Internal Images</h2>
+    <table class="grid">
+      <tr>
+        <td>
+../assets/images/bel.svg          <br/>
+          <img src="../assets/images/bel.svg" alt="../assets/images/bel.svg" width="600px" height="auto"/>
+        </td>
+      </tr>
+      <tr>
+        <td>
+tree-filter.png          <br/>
+          <img src="tree-filter.png" alt="tree-filter.png" width="600px" height="auto"/>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

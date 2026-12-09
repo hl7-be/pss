@@ -1,0 +1,43 @@
+{
+  "resourceType" : "RequestGroup",
+  "id" : "psa-3-response-group",
+  "meta" : {
+    "profile" : ["https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: RequestGroup psa-3-response-group</b></p><a name=\"psa-3-response-group\"> </a><a name=\"hcpsa-3-response-group\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseRequestGroup.html\">PSS Response Request Group</a></p></div><p><b>identifier</b>: psa-3-pss-id</p><p><b>instantiatesCanonical</b>: <a href=\"PlanDefinition-GetRecommendations.html\">PlanDefinition[https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations|1.1.0]</a>, <a href=\"PlanDefinition-GetScreeningRecommendations.html\">Get Screening Recommendations</a>, <a href=\"PlanDefinition-GetPSARecommendations.html\">Get PSA Screening Recommendations</a></p><p><b>groupIdentifier</b>: psa-3-pss-id</p><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>subject</b>: <a href=\"Bundle-psa-3-request.html#urn-uuid-22a271da-1b4a-5d92-8d8b-168cfda96881\"> Male, DoB Unknown</a></p><p><b>authoredOn</b>: 2026-12-01 09:00:01+0100</p><blockquote><p><b>action</b></p><p><b>title</b>: PSA screening</p><p><b>description</b>: Average risk, 45-54: not indicated</p><p><b>code</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes A_NOT_INDICATED}\">Average risk, 45-54: not indicated</span></p><h3>Actions</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>TextEquivalent</b></td><td><b>Resource</b></td></tr><tr><td style=\"display: none\">*</td><td>Average risk, 45-54: not indicated</td><td><a href=\"Bundle-psa-3-response.html#urn-uuid-c3bfef6a-bc66-5c48-a1d6-da9597c34b52\">CommunicationRequest: status = active</a></td></tr></table></blockquote></div>"
+  },
+  "identifier" : [{
+    "value" : "psa-3-pss-id"
+  }],
+  "instantiatesCanonical" : ["https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations",
+  "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetScreeningRecommendations",
+  "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations"],
+  "groupIdentifier" : {
+    "value" : "psa-3-pss-id"
+  },
+  "status" : "active",
+  "intent" : "proposal",
+  "subject" : {
+    "reference" : "urn:uuid:22a271da-1b4a-5d92-8d8b-168cfda96881"
+  },
+  "authoredOn" : "2026-12-01T09:00:01+01:00",
+  "action" : [{
+    "title" : "PSA screening",
+    "description" : "Average risk, 45-54: not indicated",
+    "code" : [{
+      "coding" : [{
+        "system" : "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes",
+        "code" : "A_NOT_INDICATED",
+        "display" : "Average risk, 45-54: not indicated"
+      }]
+    }],
+    "action" : [{
+      "textEquivalent" : "Average risk, 45-54: not indicated",
+      "resource" : {
+        "reference" : "urn:uuid:c3bfef6a-bc66-5c48-a1d6-da9597c34b52"
+      }
+    }]
+  }]
+}

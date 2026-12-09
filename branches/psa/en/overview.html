@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Overview - Prescription Search Support v1.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3"}
+    h3,h4,h5,h6{--heading-prefix:"3.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Prescription Search Support</span>
+            <br/>
+            <span style="display:inline-block;">1.1.0 - STU1
+
+
+
+  <img alt="Belgium flag" src="../assets/images/bel.svg" height="16" title="Belgium"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li>
+    <a href="changes.html">Changes</a>
+  </li>
+  <li>
+    <a href="https://www.ehealth.fgov.be/standards/fhir/pss/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Overview</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="functional-overview.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="screening.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Prescription Search Support, published by eHealth Platform. This guide is not an authorized publication; it is the continuous build for version 1.1.0  built by the FHIR (HL7&reg; FHIR&reg; Standard) CI Build. This version is based on the current content of <a href='https://github.com/hl7-be/pss/tree/psa'>https://github.com/hl7-be/pss/tree/psa</a> and changes regularly. See the <a href='https://www.ehealth.fgov.be/standards/fhir/pss/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Overview</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#guidelines-in-pss" id="markdown-toc-guidelines-in-pss">Guidelines in PSS</a></li>
+  <li><a href="#the-exchange" id="markdown-toc-the-exchange">The exchange</a></li>
+  <li><a href="#terms-in-pss-and-in-the-standards" id="markdown-toc-terms-in-pss-and-in-the-standards">Terms in PSS and in the standards</a></li>
+  <li><a href="#what-pss-adds" id="markdown-toc-what-pss-adds">What PSS adds</a></li>
+</ul>
+
+</div>
+<p>PSS builds on two HL7 standards. Each one covers a different part of the path from a clinical guideline to advice in the EHR:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Standard</th>
+      <th>What PSS takes from it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://hl7.org/fhir/uv/cpg/STU2/">HL7 Clinical Practice Guidelines (CPG)</a></td>
+      <td>The FHIR artifacts: PlanDefinitions for guidelines, the <code class="language-plaintext highlighter-rouge">$apply</code> operation, and a RequestGroup with the proposals</td>
+    </tr>
+    <tr>
+      <td><a href="https://cds-hooks.hl7.org/2.0/">CDS Hooks</a></td>
+      <td>The interaction: the EHR calls at a moment in its workflow, receives advice as cards with suggestions, and reports what the user did with it</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="guidelines-in-pss">Guidelines in PSS</h3>
+
+<p>Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic. PSS runs the decision logic, for example a decision table whose rules lead to outcome codes such as <code class="language-plaintext highlighter-rouge">A_OFFER_HR</code>. EHRs call PSS as a service and do not run the logic themselves.</p>
+
+<p>The PSA screening proof of concept has one PlanDefinition, which the EHR calls directly: see <a href="screening.html">Screening</a>.</p>
+
+<h3 id="the-exchange">The exchange</h3>
+
+<p>The exchange follows CPG, in the interaction pattern of CDS Hooks:</p>
+
+<ul>
+  <li>The EHR calls PSS at a moment in its workflow, for example when a patient record is opened or when a prescription is made. It calls the <code class="language-plaintext highlighter-rouge">$apply</code> operation on the PlanDefinition of a service, such as <a href="services.html#pss-3-get-recommendations">Get Recommendations</a>.</li>
+  <li>The request is a <code class="language-plaintext highlighter-rouge">Parameters</code> resource with <code class="language-plaintext highlighter-rouge">subject</code>, a reference to the anonymised Patient, and <code class="language-plaintext highlighter-rouge">data</code>, a <a href="StructureDefinition-PSSRequestBundle.html">PSSRequestBundle</a> with the Patient and any other FHIR resources PSS needs.</li>
+  <li>The response is a <a href="StructureDefinition-PSSResponseBundle.html">PSSResponseBundle</a> with a <a href="StructureDefinition-PSSResponseRequestGroup.html">PSSResponseRequestGroup</a>. Its actions hold the advice, with proposals in the form of requests with the intent <code class="language-plaintext highlighter-rouge">option</code>:
+    <ul>
+      <li>a proposal to collect data: a Task and the Questionnaire with the data to collect;</li>
+      <li>a proposal to consider a diagnosis: a Task and the Conditions, with verification status provisional;</li>
+      <li>a proposal to give medication: one or more MedicationRequests;</li>
+      <li>a proposal to perform a procedure or test: one or more ServiceRequests;</li>
+      <li>a message to the user: a CommunicationRequest.</li>
+    </ul>
+  </li>
+  <li>The EHR reports the decision of the user with <a href="OperationDefinition-feedback.html"><code class="language-plaintext highlighter-rouge">$feedback</code></a>, referring to the response by its PSS ID.</li>
+</ul>
+
+<p>See <a href="services.html#pss-and-the-cpg-apply-operation">PSS and the CPG $apply operation</a> for how PSS differs from CPG <code class="language-plaintext highlighter-rouge">$apply</code>.</p>
+
+<h3 id="terms-in-pss-and-in-the-standards">Terms in PSS and in the standards</h3>
+
+<p>PSS uses FHIR resources for the whole exchange. CDS Hooks uses its own JSON objects, but base FHIR defines how a CDS Hooks response maps to a RequestGroup (<a href="https://hl7.org/fhir/R4/clinicalreasoning-cds-on-fhir.html">CDS on FHIR</a>). That mapping lets each PSS term be matched to the terms of both standards:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>PSS</th>
+      <th>CDS Hooks</th>
+      <th>CPG / FHIR Clinical Reasoning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Service (for example PSS-3 Get Recommendations)</td>
+      <td>CDS Service</td>
+      <td>Entry-point PlanDefinition (<code class="language-plaintext highlighter-rouge">workflow-definition</code>), called with <code class="language-plaintext highlighter-rouge">$apply</code></td>
+    </tr>
+    <tr>
+      <td>Guideline (for example PSA screening)</td>
+      <td>The logic behind the cards of a service</td>
+      <td>Recommendation PlanDefinition (<code class="language-plaintext highlighter-rouge">eca-rule</code>)</td>
+    </tr>
+    <tr>
+      <td>Decision rule and its outcome code (for example <code class="language-plaintext highlighter-rouge">A_OFFER_HR</code>)</td>
+      <td>—</td>
+      <td>Applicability condition and action (not published: PSS PlanDefinitions are opaque)</td>
+    </tr>
+    <tr>
+      <td>Moment of the call (record opened, prescription)</td>
+      <td>Hook (<code class="language-plaintext highlighter-rouge">patient-view</code>, <code class="language-plaintext highlighter-rouge">order-select</code>, <code class="language-plaintext highlighter-rouge">order-sign</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">PlanDefinition.action.trigger</code> (named event); <code class="language-plaintext highlighter-rouge">userTaskContext</code> of <code class="language-plaintext highlighter-rouge">$apply</code></td>
+    </tr>
+    <tr>
+      <td>Request data (<a href="StructureDefinition-PSSRequestBundle.html">PSSRequestBundle</a>)</td>
+      <td><code class="language-plaintext highlighter-rouge">context</code> and <code class="language-plaintext highlighter-rouge">prefetch</code></td>
+      <td><code class="language-plaintext highlighter-rouge">data</code> of <code class="language-plaintext highlighter-rouge">$apply</code>, with <code class="language-plaintext highlighter-rouge">subject</code></td>
+    </tr>
+    <tr>
+      <td>PSS ID (<code class="language-plaintext highlighter-rouge">RequestGroup.identifier</code> and <code class="language-plaintext highlighter-rouge">groupIdentifier</code>, assigned by PSS)</td>
+      <td><code class="language-plaintext highlighter-rouge">hookInstance</code> (assigned by the EHR, one for each call)</td>
+      <td><code class="language-plaintext highlighter-rouge">RequestGroup.identifier</code></td>
+    </tr>
+    <tr>
+      <td>Response (<a href="StructureDefinition-PSSResponseBundle.html">PSSResponseBundle</a> with RequestGroup)</td>
+      <td>Response with <code class="language-plaintext highlighter-rouge">cards</code></td>
+      <td>RequestGroup (RequestOrchestration in R5), with an optional GuidanceResponse</td>
+    </tr>
+    <tr>
+      <td>Advice of one guideline: a <code class="language-plaintext highlighter-rouge">RequestGroup.action</code>, with the outcome code in <code class="language-plaintext highlighter-rouge">code</code></td>
+      <td><strong>Card</strong> (<code class="language-plaintext highlighter-rouge">summary</code>, <code class="language-plaintext highlighter-rouge">detail</code>, <code class="language-plaintext highlighter-rouge">indicator</code>, <code class="language-plaintext highlighter-rouge">source</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">action.title</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">priority</code>, <code class="language-plaintext highlighter-rouge">relatedArtifact</code></td>
+    </tr>
+    <tr>
+      <td>Proposed request (ServiceRequest or MedicationRequest, intent <code class="language-plaintext highlighter-rouge">option</code>)</td>
+      <td><strong>Suggestion</strong>, with an action that creates a resource</td>
+      <td><code class="language-plaintext highlighter-rouge">action.action</code>, with a <code class="language-plaintext highlighter-rouge">resource</code></td>
+    </tr>
+    <tr>
+      <td>Message to the user (for example "not indicated")</td>
+      <td>Card with indicator <code class="language-plaintext highlighter-rouge">info</code> and no suggestions</td>
+      <td>Action with a CommunicationRequest</td>
+    </tr>
+    <tr>
+      <td>Evidence source</td>
+      <td><code class="language-plaintext highlighter-rouge">card.source</code>, <code class="language-plaintext highlighter-rouge">links</code></td>
+      <td><code class="language-plaintext highlighter-rouge">relatedArtifact</code>; the <code class="language-plaintext highlighter-rouge">cpg-rationale</code> extension</td>
+    </tr>
+    <tr>
+      <td>Question for missing data (<a href="services.html#pss-2-get-data-to-collect">Get Data to Collect</a>: Task and Questionnaire)</td>
+      <td>Usually a link to a SMART app</td>
+      <td><code class="language-plaintext highlighter-rouge">$questionnaire</code> (CPG 3.0.0 ballot); <code class="language-plaintext highlighter-rouge">cpg-questionnairetask</code></td>
+    </tr>
+    <tr>
+      <td>Feedback: accepted, rejected, or something else chosen</td>
+      <td><code class="language-plaintext highlighter-rouge">feedback</code> with outcome <code class="language-plaintext highlighter-rouge">accepted</code> or <code class="language-plaintext highlighter-rouge">overridden</code>, and <code class="language-plaintext highlighter-rouge">overrideReason</code></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Feedback refers to the PSS ID (<code class="language-plaintext highlighter-rouge">Task.groupIdentifier</code>) and the request (<code class="language-plaintext highlighter-rouge">Task.focus</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">card</code> uuid and <code class="language-plaintext highlighter-rouge">acceptedSuggestions</code> ids</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Advice not acted on</td>
+      <td><em>Ignored</em>: no feedback is sent</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Statistics (consent to be included in statistics)</td>
+      <td>Analytics from feedback</td>
+      <td>Computable metric (<code class="language-plaintext highlighter-rouge">cpg-computablemetric</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="what-pss-adds">What PSS adds</h3>
+
+<p>Some parts of PSS have no counterpart in these standards:</p>
+
+<ul>
+  <li><strong>The PSS ID and stored results.</strong> CPG <code class="language-plaintext highlighter-rouge">$apply</code> results are transient, and a CDS Hooks response has no identifier of its own. PSS stores each response under its PSS ID, so that it can be consulted later and receive feedback.</li>
+  <li><strong>Feedback.</strong> CPG has no feedback operation. PSS feedback follows the model of CDS Hooks feedback, as FHIR resources (a Task). It adds a way to report an alternative the prescriber chose instead of the proposals.</li>
+  <li><strong>Feedback required.</strong> In CDS Hooks, feedback is optional and advice the user does not act on produces none. PSS requires feedback for each exchange. Whether this also applies to advice the user did not ask for, such as screening, is open (<a href="https://github.com/hl7-be/pss/issues/158">#158</a>).</li>
+</ul>
+
+<p>How PSS asks for missing data, with Get Data to Collect or the CPG <code class="language-plaintext highlighter-rouge">$questionnaire</code> operation, is open (<a href="https://github.com/hl7-be/pss/issues/162">#162</a>).</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="functional-overview.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="screening.html">next &gt;</a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2021+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.ehealth.fgov.be/standards/fhir/">eHealth Platform</a>.  
+          Package hl7.fhir.be.pss#1.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-08 15:40:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

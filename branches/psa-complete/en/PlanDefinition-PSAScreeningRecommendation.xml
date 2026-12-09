@@ -1,0 +1,3359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PlanDefinition xmlns="http://hl7.org/fhir">
+  <id value="PSAScreeningRecommendation"/>
+  <language value="en"/>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml">
+  <table class="narrative-table">
+    <tbody>
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="metadata"> </a>Metadata</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA Screening Recommendation (computable)</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Version</th>
+
+
+
+<td class="content-container">1.1.0</td>
+
+
+</tr>
+
+
+
+
+
+
+
+  
+<tr>
+
+
+<th scope="row" class="row-header">Identifier</th>
+
+
+
+<td class="content-container">urn:oid:2.16.840.1.113883.2.51.22.2.34.6</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Status</th>
+
+
+
+<td class="content-container">Draft</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Experimental</th>
+
+
+
+<td class="content-container">true</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Subject Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://hl7.org/fhir/R4/codesystem-resource-types.html">http://hl7.org/fhir/resource-types</a>#Patient
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Jurisdiction</th>
+
+
+
+<td class="content-container">
+    Belgium
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward (Publisher)</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">eHealth Platform</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Steward Contact</th>
+
+
+
+<td class="content-container">Message Structure eHealth</td>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container"><div><p>PSA screening as a computable recommendation (SMART Guidelines L3). Each outcome of the draft decision table is an action, applicable when the CQL expression of the same name in PSAScreeningLogic is true. When the GP's risk factor assessment is missing, the recommendation proposes the questionnaire PSAScreeningRiskFactors. Draft: not clinical guidance.</p>
+</div></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Type</th>
+
+
+
+<td class="content-container">
+    <a href="http://terminology.hl7.org/7.5.0/CodeSystem-plan-definition-type.html">http://terminology.hl7.org/CodeSystem/plan-definition-type</a>#eca-rule
+
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Record the risk factor assessment</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">The GP's assessment of prostate cancer risk factors is not on file: PSA screening cannot be decided without it.</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    <a href="CodeSystem-PSSScreeningCodes.html">https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</a>#psa-risk-factors
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#psascreeninglogic-risk_assessment_needed">RISK_ASSESSMENT_NEEDED</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="Questionnaire-PSAScreeningRiskFactors.html">Prostate cancer risk factors (GP assessment)</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA screening</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">PSA in the last 2 years: PSA-MON-001 applies</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    <a href="CodeSystem-PSSPSAScreeningOutcomes.html">https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</a>#A_DEFER_MON
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#psascreeninglogic-a_defer_mon">A_DEFER_MON</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-PSAMessageDeferMonitoring.html">PSA in the last 2 years</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA screening</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">Increased risk: offer PSA (repeat every 2 years)</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    <a href="CodeSystem-PSSPSAScreeningOutcomes.html">https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</a>#A_OFFER_HR
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#psascreeninglogic-a_offer_hr">A_OFFER_HR</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-PSATestEvery2Years.html">PSA test, every 2 years</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA screening</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">Average risk, 45-54: not indicated</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    <a href="CodeSystem-PSSPSAScreeningOutcomes.html">https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</a>#A_NOT_INDICATED
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#psascreeninglogic-a_not_indicated">A_NOT_INDICATED</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-PSAMessageNotIndicated.html">PSA testing not indicated</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Action</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA screening</td>
+
+
+</tr>
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Description</th>
+
+
+
+<td class="content-container">Consider PSA after shared decision-making</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Code</th>
+
+
+
+<td class="content-container">
+    <a href="CodeSystem-PSSPSAScreeningOutcomes.html">https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</a>#A_OFFER_GEN
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+  <th scope="row" class="row-header">Condition</th>
+  <td class="content-container">
+  <em>Kind</em>: Applicability
+  
+    <br/>
+    
+      
+      <em>Logic Definition</em>: <a href="#psascreeninglogic-a_offer_gen">A_OFFER_GEN</a> 
+    
+   
+  </td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Selection Behavior</th>
+
+
+
+<td class="content-container">All</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action Title: PSA screening)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">Shared decision-making</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-PSASharedDecisionMaking.html">PSA testing: shared decision-making</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+    
+    
+      
+      
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Sub-Action (Parent Action Title: PSA screening)</th>
+
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Title</th>
+
+
+
+<td class="content-container">PSA test</td>
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+
+
+<th scope="row" class="row-header">Definition</th>
+
+
+
+<td class="content-container"><a href="ActivityDefinition-PSATest.html">PSA test</a></td>
+
+
+</tr>
+
+
+
+
+
+
+
+    
+  
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header">PlanDefinition Logic</th>
+
+
+</tr>
+
+<tr>
+
+
+<th scope="row" class="row-header">Primary Library</th>
+
+
+
+<td class="content-container"><a href="Library-PSAScreeningLogic.html">PSA Screening Logic</a></td>
+
+
+</tr>
+
+
+
+
+  
+  
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Library FHIRHelpers
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <code>http://hl7.org/fhir/Library/FHIRHelpers|4.0.1</code>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://hl7.org/fhir/Library/FHIRHelpers|4.0.1</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system SNOMEDCT
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://snomed.info/sct</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system ICPC2
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://terminology.hl7.org/6.1.0/CodeSystem-v3-icpc2E.html">International Classification of Primary Care, second edition (1998)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://hl7.org/fhir/sid/icpc-2</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system LOINC
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="http://terminology.hl7.org/6.1.0/CodeSystem-v3-loinc.html">Logical Observation Identifiers, Names and Codes (LOINC)</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>http://loinc.org</tt>
+    
+    
+    
+  </td>
+</tr>
+
+<tr>
+  
+  
+  
+  
+  
+
+<th scope="row" class="row-header">Dependency</th>
+
+
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Code system PSSScreeningCodes
+    
+    <br/>
+    
+    
+    
+    
+    
+    
+    <em>Resource</em>: <a href="CodeSystem-PSSScreeningCodes.html">PSS Screening Codes</a>
+    <br/>
+    <em>Canonical URL</em>: <tt>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</tt>
+    
+    
+    
+  </td>
+</tr>
+
+
+  
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Malignant tumor of prostate
+        <br/>
+      
+      <em>Code</em>: 399068003
+      <br/>
+      <em>System</em>: <tt>http://snomed.info/sct</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Malignant neoplasm prostate
+        <br/>
+      
+      <em>Code</em>: Y77
+      <br/>
+      <em>System</em>: <tt>http://hl7.org/fhir/sid/icpc-2</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Prostate specific Ag [Mass/volume] in Serum or Plasma
+        <br/>
+      
+      <em>Code</em>: 2857-1
+      <br/>
+      <em>System</em>: <tt>http://loinc.org</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Prostate cancer risk factors (GP assessment)
+        <br/>
+      
+      <em>Code</em>: psa-risk-factors
+      <br/>
+      <em>System</em>: <tt>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: BRCA2 carrier
+        <br/>
+      
+      <em>Code</em>: brca2_carrier
+      <br/>
+      <em>System</em>: <tt>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: First-degree relative with prostate cancer diagnosed before 60
+        <br/>
+      
+      <em>Code</em>: fdr_pca_dx_lt60
+      <br/>
+      <em>System</em>: <tt>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</tt>
+    </td>
+  </tr>
+
+  <tr>
+    <th scope="row" class="row-header">Direct Reference Code</th>
+    <td class="content-container">
+      
+        <em>Display</em>: Other prostate cancer risk factors
+        <br/>
+      
+      <em>Code</em>: other_pca_risk_factors
+      <br/>
+      <em>System</em>: <tt>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</tt>
+    </td>
+  </tr>
+
+  
+  <tr>
+  
+
+<th scope="row" class="row-header">Parameter</th>
+
+
+  <td class="content-container">
+    <table>
+      <thead>
+        <tr>
+          <td><em>Name</em></td>
+          <td><em>Use</em></td>
+          <td><em>Card.</em></td>
+          <td><em>Type</em></td>
+          <td><em>Documentation</em></td>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td>Reference Date</td>
+          <td>In</td>
+          <td>0..1</td>
+          <td>date</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>A_DEFER_MON</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>A_NOT_INDICATED</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>A_OFFER_HR</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>A_OFFER_GEN</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+        <tr>
+          <td>RISK_ASSESSMENT_NEEDED</td>
+          <td>Out</td>
+          <td>0..1</td>
+          <td>boolean</td>
+          <td/>
+        </tr>
+      
+      </tbody>
+    </table>
+  </td>
+</tr>
+
+  
+  
+  <tr>
+    <th colspan="2" scope="row" class="section-header"><a name="effective-data-requirements"> </a>PlanDefinition Logic Data Requirements</th>
+  </tr>
+  
+  
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Patient
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/patient.html">Patient</a>
+    <br/>        
+  
+   
+   
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Patient
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/patient.html">Patient</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: url, value
+    <br/>
+   
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Condition
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/condition.html">Condition</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://snomed.info/id/399068003">SNOMED CT: 399068003</a> (Malignant tumor of prostate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Condition
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/condition.html">Condition</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="http://terminology.hl7.org/6.1.0/CodeSystem-v3-icpc2E.html#v3-icpc2E-Y77">International Classification of Primary Care, second edition (1998): Y77</a> (Malignant neoplasm prostate)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code, status, status.value
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/2857-1">LOINC: 2857-1</a> (Prostate specific Ag [Mass/volume] in Serum or Plasma)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code, status, status.value, effective
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="https://loinc.org/2857-1">LOINC: 2857-1</a> (Prostate specific Ag [Mass/volume] in Serum or Plasma)
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code, status, status.value
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-psa-risk-factors">PSS Screening Codes: psa-risk-factors</a> (Prostate cancer risk factors (GP assessment))
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+<tr>
+  <th scope="row" class="row-header">Data Requirement</th>
+  <td class="content-container">
+    <em>Type</em>: Observation
+    <br/>
+  
+    <em>Profile(s)</em>: 
+  
+    <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
+    <br/>        
+  
+   
+   
+    <em>Must Support Elements</em>: code, status, status.value, value
+    <br/>
+   
+  
+    <em>Code Filter(s)</em>: 
+    <br/>
+  
+  
+    <span class="tab-one"><em>Path</em>: code</span>
+    <br/>
+  
+  
+  
+  
+    <span class="tab-one"><em>Code(s)</em>: 
+    
+      
+      <a href="CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-psa-risk-factors">PSS Screening Codes: psa-risk-factors</a> (Prostate cancer risk factors (GP assessment))
+      
+    
+    </span>
+    <br/>
+  
+  
+   
+  </td>
+</tr>
+
+  
+          
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-is-male"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Is Male&quot;:
+  Patient.gender.value = 'male'</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-relevant-age"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/* ---------- Inputs ---------- */
+
+// The anonymised patient has no birth date: PSS receives the relevant age (PSSRelevantAge).
+define &quot;Relevant Age&quot;:
+  singleton from (
+    Patient.extension E
+      where E.url = 'https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge'
+      return FHIRHelpers.ToQuantity(E.value as FHIR.Age)
+  )</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-age-in-years"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Age In Years&quot;:
+  Coalesce(Truncate(&quot;Relevant Age&quot;.value), AgeInYearsAt(&quot;Reference Date&quot;))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-prostate-tumour-diagnoses"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// Seed value set VS_prostate_tumour. SNOMED CT descendants need a terminology server.
+define &quot;Prostate Tumour Diagnoses&quot;:
+  [Condition: &quot;Malignant tumor of prostate&quot;]
+    union [Condition: &quot;Malignant neoplasm prostate&quot;]</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-has-prostate-tumour"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Has Prostate Tumour&quot;:
+  exists &quot;Prostate Tumour Diagnoses&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-in-trigger-population"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/* ---------- Decision nodes ---------- */
+
+// N1 - start trigger
+define &quot;In Trigger Population&quot;:
+  Coalesce(&quot;Is Male&quot;, false)
+    and Coalesce(&quot;Age In Years&quot; in Interval[45, 69], false)
+    and not &quot;Has Prostate Tumour&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-psa-results"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;PSA Results&quot;:
+  [Observation: &quot;PSA in Serum or Plasma&quot;] O
+    where O.status.value in { 'final', 'amended', 'corrected' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-most-recent-psa-date"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Most Recent PSA Date&quot;:
+  Max(&quot;PSA Results&quot; O return date from FHIRHelpers.ToDateTime(O.effective as FHIR.dateTime))</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-has-recent-psa"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// N2 - a PSA result from the last 2 years. &quot;Not on file&quot; follows the same route as &quot;not recent&quot;.
+define &quot;Has Recent PSA&quot;:
+  Coalesce(&quot;Most Recent PSA Date&quot; &gt; &quot;Reference Date&quot; - 2 years, false)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-a_defer_mon"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">/* ---------- Outcomes (codes of PSSPSAScreeningOutcomes) ---------- */
+
+define &quot;A_DEFER_MON&quot;:
+  &quot;In Trigger Population&quot; and &quot;Has Recent PSA&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-risk-assessments"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Risk Assessments&quot;:
+  [Observation: &quot;PSA risk factors&quot;] O
+    where O.status.value in { 'final', 'amended', 'corrected' }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-risk-assessed"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Risk Assessed&quot;:
+  exists &quot;Risk Assessments&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-recorded-risk-factors"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;Recorded Risk Factors&quot;:
+  &quot;Risk Assessments&quot; O
+    return FHIRHelpers.ToConcept(O.value as FHIR.CodeableConcept)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-has-elevated-risk"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">// N3 - elevated risk, from the GP's assessment
+define &quot;Has Elevated Risk&quot;:
+  exists (&quot;Recorded Risk Factors&quot; C
+    where C ~ &quot;BRCA2 carrier&quot;
+      or C ~ &quot;First-degree relative diagnosed before 60&quot;
+      or C ~ &quot;Other risk factors&quot;)</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-a_not_indicated"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;A_NOT_INDICATED&quot;:
+  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Risk Assessed&quot; and not &quot;Has Elevated Risk&quot;
+    and &quot;Age In Years&quot; in Interval[45, 54]</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-a_offer_hr"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;A_OFFER_HR&quot;:
+  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Has Elevated Risk&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-a_offer_gen"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;A_OFFER_GEN&quot;:
+  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Risk Assessed&quot; and not &quot;Has Elevated Risk&quot;
+    and &quot;Age In Years&quot; in Interval[55, 69]</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> PSAScreeningLogic</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="psascreeninglogic-risk_assessment_needed"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define &quot;RISK_ASSESSMENT_NEEDED&quot;:
+  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and not &quot;Risk Assessed&quot;</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+
+        
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-tostring"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToString(value uri): value.value</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-toquantity"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToQuantity(quantity FHIR.Quantity):
+    case
+        when quantity is null then null
+        when quantity.value is null then null
+        when quantity.comparator is not null then
+            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')
+        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'
+              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then
+            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }
+        else
+            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' &amp; quantity.unit.value &amp; ' (' &amp; quantity.system.value &amp; '|' &amp; quantity.code.value &amp; ')')
+    end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-tocalendarunit"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToCalendarUnit(unit System.String):
+    case unit
+        when 'ms' then 'millisecond'
+        when 's' then 'second'
+        when 'min' then 'minute'
+        when 'h' then 'hour'
+        when 'd' then 'day'
+        when 'wk' then 'week'
+        when 'mo' then 'month'
+        when 'a' then 'year'
+        else unit
+    end</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-todatetime"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToDateTime(value dateTime): value.value</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-toconcept"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToConcept(concept FHIR.CodeableConcept):
+    if concept is null then
+        null
+    else
+        System.Concept {
+            codes: concept.coding C return ToCode(C),
+            display: concept.text.value
+        }</code></pre>
+  </td>
+
+</tr>
+
+
+
+        
+
+
+<tr>
+  <th scope="row" rowspan="2" class="row-header">
+    Logic Definition
+  </th>
+
+  <td class="content-container"><em>Library Name:</em> FHIRHelpers</td>
+
+</tr>
+<tr>
+
+  <td>
+    
+    
+    
+    
+      <a name="fhirhelpers-tocode"> </a>
+      
+    
+    <pre style="border: none;" class="content-container highlight language-cql"><code class="language-cql">define function ToCode(coding FHIR.Coding):
+    if coding is null then
+        null
+    else
+        System.Code {
+          code: coding.code.value,
+          system: coding.system.value,
+          version: coding.version.value,
+          display: coding.display.value
+        }</code></pre>
+  </td>
+
+</tr>
+
+
+
+
+
+  
+  
+
+
+
+<tr>
+
+
+<th colspan="2" scope="row" class="row-header"><a name="related-artifacts"> </a>Citations and References</th>
+
+
+</tr>
+
+
+<tr>
+  
+  
+  
+  
+  
+  <td class="content-container">
+    
+    <em>Description</em>: Draft PSA routing decision table, tree version 3b30e706-32a0-4e08-9e71-8e6e1f349dce (INT draft v1)
+    
+    
+    
+    
+    
+    
+    
+    
+  </td>
+</tr>
+
+
+
+
+<tr>
+  <th colspan="2" scope="row" class="row-header">Generated using version 0.5.6 of the sample-content-ig Liquid templates</th>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+  </text>
+  <contained>
+    <Library>
+      <id value="effective-data-requirements"/>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="http://snomed.info/sct"/>
+          <code value="399068003"/>
+          <display value="Malignant tumor of prostate"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="http://hl7.org/fhir/sid/icpc-2"/>
+          <code value="Y77"/>
+          <display value="Malignant neoplasm prostate"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="http://loinc.org"/>
+          <code value="2857-1"/>
+          <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+          <code value="psa-risk-factors"/>
+          <display value="Prostate cancer risk factors (GP assessment)"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+          <code value="brca2_carrier"/>
+          <display value="BRCA2 carrier"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+          <code value="fdr_pca_dx_lt60"/>
+          <display value="First-degree relative with prostate cancer diagnosed before 60"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode">
+        <valueCoding>
+          <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+          <code value="other_pca_risk_factors"/>
+          <display value="Other prostate cancer risk factors"/>
+        </valueCoding>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Is Male"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Is Male&quot;:&#xA;  Patient.gender.value = 'male'"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="0"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Relevant Age"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="/* ---------- Inputs ---------- */&#xA;&#xA;// The anonymised patient has no birth date: PSS receives the relevant age (PSSRelevantAge).&#xA;define &quot;Relevant Age&quot;:&#xA;  singleton from (&#xA;    Patient.extension E&#xA;      where E.url = 'https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge'&#xA;      return FHIRHelpers.ToQuantity(E.value as FHIR.Age)&#xA;  )"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="1"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Age In Years"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Age In Years&quot;:&#xA;  Coalesce(Truncate(&quot;Relevant Age&quot;.value), AgeInYearsAt(&quot;Reference Date&quot;))"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="2"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Prostate Tumour Diagnoses"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="// Seed value set VS_prostate_tumour. SNOMED CT descendants need a terminology server.&#xA;define &quot;Prostate Tumour Diagnoses&quot;:&#xA;  [Condition: &quot;Malignant tumor of prostate&quot;]&#xA;    union [Condition: &quot;Malignant neoplasm prostate&quot;]"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="3"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Has Prostate Tumour"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Has Prostate Tumour&quot;:&#xA;  exists &quot;Prostate Tumour Diagnoses&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="4"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="In Trigger Population"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="/* ---------- Decision nodes ---------- */&#xA;&#xA;// N1 - start trigger&#xA;define &quot;In Trigger Population&quot;:&#xA;  Coalesce(&quot;Is Male&quot;, false)&#xA;    and Coalesce(&quot;Age In Years&quot; in Interval[45, 69], false)&#xA;    and not &quot;Has Prostate Tumour&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="5"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="PSA Results"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;PSA Results&quot;:&#xA;  [Observation: &quot;PSA in Serum or Plasma&quot;] O&#xA;    where O.status.value in { 'final', 'amended', 'corrected' }"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="6"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Most Recent PSA Date"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Most Recent PSA Date&quot;:&#xA;  Max(&quot;PSA Results&quot; O return date from FHIRHelpers.ToDateTime(O.effective as FHIR.dateTime))"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="7"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Has Recent PSA"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="// N2 - a PSA result from the last 2 years. &quot;Not on file&quot; follows the same route as &quot;not recent&quot;.&#xA;define &quot;Has Recent PSA&quot;:&#xA;  Coalesce(&quot;Most Recent PSA Date&quot; &gt; &quot;Reference Date&quot; - 2 years, false)"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="8"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="A_DEFER_MON"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="/* ---------- Outcomes (codes of PSSPSAScreeningOutcomes) ---------- */&#xA;&#xA;define &quot;A_DEFER_MON&quot;:&#xA;  &quot;In Trigger Population&quot; and &quot;Has Recent PSA&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="9"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Risk Assessments"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Risk Assessments&quot;:&#xA;  [Observation: &quot;PSA risk factors&quot;] O&#xA;    where O.status.value in { 'final', 'amended', 'corrected' }"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="10"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Risk Assessed"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Risk Assessed&quot;:&#xA;  exists &quot;Risk Assessments&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="11"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Recorded Risk Factors"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;Recorded Risk Factors&quot;:&#xA;  &quot;Risk Assessments&quot; O&#xA;    return FHIRHelpers.ToConcept(O.value as FHIR.CodeableConcept)"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="12"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="Has Elevated Risk"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="// N3 - elevated risk, from the GP's assessment&#xA;define &quot;Has Elevated Risk&quot;:&#xA;  exists (&quot;Recorded Risk Factors&quot; C&#xA;    where C ~ &quot;BRCA2 carrier&quot;&#xA;      or C ~ &quot;First-degree relative diagnosed before 60&quot;&#xA;      or C ~ &quot;Other risk factors&quot;)"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="13"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="A_NOT_INDICATED"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;A_NOT_INDICATED&quot;:&#xA;  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Risk Assessed&quot; and not &quot;Has Elevated Risk&quot;&#xA;    and &quot;Age In Years&quot; in Interval[45, 54]"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="14"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="A_OFFER_HR"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;A_OFFER_HR&quot;:&#xA;  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Has Elevated Risk&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="15"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="A_OFFER_GEN"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;A_OFFER_GEN&quot;:&#xA;  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and &quot;Risk Assessed&quot; and not &quot;Has Elevated Risk&quot;&#xA;    and &quot;Age In Years&quot; in Interval[55, 69]"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="16"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="PSAScreeningLogic"/>
+        </extension>
+        <extension url="name">
+          <valueString value="RISK_ASSESSMENT_NEEDED"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define &quot;RISK_ASSESSMENT_NEEDED&quot;:&#xA;  &quot;In Trigger Population&quot; and not &quot;Has Recent PSA&quot; and not &quot;Risk Assessed&quot;"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="17"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToString"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToString(value uri): value.value"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="18"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToQuantity"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToQuantity(quantity FHIR.Quantity):&#xA;    case&#xA;        when quantity is null then null&#xA;        when quantity.value is null then null&#xA;        when quantity.comparator is not null then&#xA;            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')&#xA;        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'&#xA;              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then&#xA;            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }&#xA;        else&#xA;            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' &amp; quantity.unit.value &amp; ' (' &amp; quantity.system.value &amp; '|' &amp; quantity.code.value &amp; ')')&#xA;    end"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="19"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToCalendarUnit"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToCalendarUnit(unit System.String):&#xA;    case unit&#xA;        when 'ms' then 'millisecond'&#xA;        when 's' then 'second'&#xA;        when 'min' then 'minute'&#xA;        when 'h' then 'hour'&#xA;        when 'd' then 'day'&#xA;        when 'wk' then 'week'&#xA;        when 'mo' then 'month'&#xA;        when 'a' then 'year'&#xA;        else unit&#xA;    end"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="20"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToDateTime"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToDateTime(value dateTime): value.value"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="21"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToConcept"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToConcept(concept FHIR.CodeableConcept):&#xA;    if concept is null then&#xA;        null&#xA;    else&#xA;        System.Concept {&#xA;            codes: concept.coding C return ToCode(C),&#xA;            display: concept.text.value&#xA;        }"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="22"/>
+        </extension>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition">
+        <extension url="libraryName">
+          <valueString value="FHIRHelpers"/>
+        </extension>
+        <extension url="name">
+          <valueString value="ToCode"/>
+        </extension>
+        <extension url="statement">
+          <valueString value="define function ToCode(coding FHIR.Coding):&#xA;    if coding is null then&#xA;        null&#xA;    else&#xA;        System.Code {&#xA;          code: coding.code.value,&#xA;          system: coding.system.value,&#xA;          version: coding.version.value,&#xA;          display: coding.display.value&#xA;        }"/>
+        </extension>
+        <extension url="displaySequence">
+          <valueInteger value="23"/>
+        </extension>
+      </extension>
+      <name value="EffectiveDataRequirements"/>
+      <status value="active"/>
+      <type>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/library-type"/>
+          <code value="module-definition"/>
+        </coding>
+      </type>
+      <relatedArtifact>
+        <type value="depends-on"/>
+        <display value="Library FHIRHelpers"/>
+        <resource value="http://hl7.org/fhir/Library/FHIRHelpers|4.0.1"/>
+      </relatedArtifact>
+      <relatedArtifact>
+        <type value="depends-on"/>
+        <display value="Code system SNOMEDCT"/>
+        <resource value="http://snomed.info/sct"/>
+      </relatedArtifact>
+      <relatedArtifact>
+        <type value="depends-on"/>
+        <display value="Code system ICPC2"/>
+        <resource value="http://hl7.org/fhir/sid/icpc-2"/>
+      </relatedArtifact>
+      <relatedArtifact>
+        <type value="depends-on"/>
+        <display value="Code system LOINC"/>
+        <resource value="http://loinc.org"/>
+      </relatedArtifact>
+      <relatedArtifact>
+        <type value="depends-on"/>
+        <display value="Code system PSSScreeningCodes"/>
+        <resource value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+      </relatedArtifact>
+      <parameter>
+        <name value="Reference Date"/>
+        <use value="in"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="date"/>
+      </parameter>
+      <parameter>
+        <name value="A_DEFER_MON"/>
+        <use value="out"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="boolean"/>
+      </parameter>
+      <parameter>
+        <name value="A_NOT_INDICATED"/>
+        <use value="out"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="boolean"/>
+      </parameter>
+      <parameter>
+        <name value="A_OFFER_HR"/>
+        <use value="out"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="boolean"/>
+      </parameter>
+      <parameter>
+        <name value="A_OFFER_GEN"/>
+        <use value="out"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="boolean"/>
+      </parameter>
+      <parameter>
+        <name value="RISK_ASSESSMENT_NEEDED"/>
+        <use value="out"/>
+        <min value="0"/>
+        <max value="1"/>
+        <type value="boolean"/>
+      </parameter>
+      <dataRequirement>
+        <type value="Patient"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Patient"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+        <mustSupport value="url"/>
+        <mustSupport value="value"/>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Condition"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Condition"/>
+        <mustSupport value="code"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="http://snomed.info/sct"/>
+            <code value="399068003"/>
+            <display value="Malignant tumor of prostate"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Condition"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Condition"/>
+        <mustSupport value="code"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="http://hl7.org/fhir/sid/icpc-2"/>
+            <code value="Y77"/>
+            <display value="Malignant neoplasm prostate"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Observation"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <mustSupport value="code"/>
+        <mustSupport value="status"/>
+        <mustSupport value="status.value"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="http://loinc.org"/>
+            <code value="2857-1"/>
+            <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Observation"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <mustSupport value="code"/>
+        <mustSupport value="status"/>
+        <mustSupport value="status.value"/>
+        <mustSupport value="effective"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="http://loinc.org"/>
+            <code value="2857-1"/>
+            <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Observation"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <mustSupport value="code"/>
+        <mustSupport value="status"/>
+        <mustSupport value="status.value"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+            <code value="psa-risk-factors"/>
+            <display value="Prostate cancer risk factors (GP assessment)"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Observation"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <mustSupport value="code"/>
+        <mustSupport value="status"/>
+        <mustSupport value="status.value"/>
+        <mustSupport value="value"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+            <code value="psa-risk-factors"/>
+            <display value="Prostate cancer risk factors (GP assessment)"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+      <dataRequirement>
+        <type value="Observation"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <mustSupport value="code"/>
+        <mustSupport value="status"/>
+        <mustSupport value="status.value"/>
+        <mustSupport value="value"/>
+        <codeFilter>
+          <path value="code"/>
+          <code>
+            <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+            <code value="psa-risk-factors"/>
+            <display value="Prostate cancer risk factors (GP assessment)"/>
+          </code>
+        </codeFilter>
+      </dataRequirement>
+    </Library>
+  </contained>
+  <extension url="http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-knowledgeCapability">
+    <valueCode value="computable"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements">
+    <valueCanonical value="#effective-data-requirements"/>
+  </extension>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/PSAScreeningRecommendation"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.34.6"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <name value="PSAScreeningRecommendation"/>
+  <title value="PSA Screening Recommendation (computable)"/>
+  <type>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/plan-definition-type"/>
+      <code value="eca-rule"/>
+    </coding>
+  </type>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <subjectCodeableConcept>
+    <coding>
+      <system value="http://hl7.org/fhir/resource-types"/>
+      <code value="Patient"/>
+    </coding>
+  </subjectCodeableConcept>
+  <date value="2026-12-09T06:59:50+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="PSA screening as a computable recommendation (SMART Guidelines L3). Each outcome of the draft decision table is an action, applicable when the CQL expression of the same name in PSAScreeningLogic is true. When the GP's risk factor assessment is missing, the recommendation proposes the questionnaire PSAScreeningRiskFactors. Draft: not clinical guidance."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <relatedArtifact>
+    <type value="derived-from"/>
+    <display value="Draft PSA routing decision table, tree version 3b30e706-32a0-4e08-9e71-8e6e1f349dce (INT draft v1)"/>
+  </relatedArtifact>
+  <library value="https://www.ehealth.fgov.be/standards/fhir/pss/Library/PSAScreeningLogic"/>
+  <action>
+    <title value="Record the risk factor assessment"/>
+    <description value="The GP's assessment of prostate cancer risk factors is not on file: PSA screening cannot be decided without it."/>
+    <code>
+      <coding>
+        <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+        <code value="psa-risk-factors"/>
+      </coding>
+    </code>
+    <condition>
+      <kind value="applicability"/>
+      <expression>
+        <language value="text/cql-identifier"/>
+        <expression value="RISK_ASSESSMENT_NEEDED"/>
+      </expression>
+    </condition>
+    <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/PSAScreeningRiskFactors"/>
+  </action>
+  <action>
+    <title value="PSA screening"/>
+    <description value="PSA in the last 2 years: PSA-MON-001 applies"/>
+    <code>
+      <coding>
+        <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+        <code value="A_DEFER_MON"/>
+      </coding>
+    </code>
+    <condition>
+      <kind value="applicability"/>
+      <expression>
+        <language value="text/cql-identifier"/>
+        <expression value="A_DEFER_MON"/>
+      </expression>
+    </condition>
+    <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSAMessageDeferMonitoring"/>
+  </action>
+  <action>
+    <title value="PSA screening"/>
+    <description value="Increased risk: offer PSA (repeat every 2 years)"/>
+    <code>
+      <coding>
+        <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+        <code value="A_OFFER_HR"/>
+      </coding>
+    </code>
+    <condition>
+      <kind value="applicability"/>
+      <expression>
+        <language value="text/cql-identifier"/>
+        <expression value="A_OFFER_HR"/>
+      </expression>
+    </condition>
+    <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSATestEvery2Years"/>
+  </action>
+  <action>
+    <title value="PSA screening"/>
+    <description value="Average risk, 45-54: not indicated"/>
+    <code>
+      <coding>
+        <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+        <code value="A_NOT_INDICATED"/>
+      </coding>
+    </code>
+    <condition>
+      <kind value="applicability"/>
+      <expression>
+        <language value="text/cql-identifier"/>
+        <expression value="A_NOT_INDICATED"/>
+      </expression>
+    </condition>
+    <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSAMessageNotIndicated"/>
+  </action>
+  <action>
+    <title value="PSA screening"/>
+    <description value="Consider PSA after shared decision-making"/>
+    <code>
+      <coding>
+        <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+        <code value="A_OFFER_GEN"/>
+      </coding>
+    </code>
+    <condition>
+      <kind value="applicability"/>
+      <expression>
+        <language value="text/cql-identifier"/>
+        <expression value="A_OFFER_GEN"/>
+      </expression>
+    </condition>
+    <selectionBehavior value="all"/>
+    <action>
+      <title value="Shared decision-making"/>
+      <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSASharedDecisionMaking"/>
+    </action>
+    <action>
+      <title value="PSA test"/>
+      <definitionCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ActivityDefinition/PSATest"/>
+    </action>
+  </action>
+</PlanDefinition>

@@ -1,0 +1,19 @@
+{
+  "resourceType" : "CommunicationRequest",
+  "id" : "psa-5-advice",
+  "meta" : {
+    "profile" : ["https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CommunicationRequest psa-5-advice</b></p><a name=\"psa-5-advice\"> </a><a name=\"hcpsa-5-advice\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseCommunicationRequest.html\">PSS Response Communication Request</a></p></div><p><b>status</b>: Active</p><p><b>subject</b>: <a href=\"Bundle-psa-5-request.html#urn-uuid-7a0f25f3-64f6-5289-a066-993a39505186\"> Male, DoB Unknown</a></p><h3>Payloads</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Content[x]</b></td></tr><tr><td style=\"display: none\">*</td><td>PSA in the last 2 years: PSA-MON-001 applies</td></tr></table></div>"
+  },
+  "status" : "active",
+  "subject" : {
+    "reference" : "urn:uuid:7a0f25f3-64f6-5289-a066-993a39505186"
+  },
+  "payload" : [{
+    "contentString" : "PSA in the last 2 years: PSA-MON-001 applies"
+  }]
+}

@@ -1,0 +1,117 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/psa-7-response> a fhir:Bundle ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "psa-7-response"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Bundle.identifier [
+     fhir:Identifier.value [ fhir:value "psa-7-response" ]
+  ] ;
+  fhir:Bundle.type [ fhir:value "collection"] ;
+  fhir:Bundle.timestamp [ fhir:value "2026-12-01T09:00:01+01:00"^^xsd:dateTime] ;
+  fhir:Bundle.entry [
+     fhir:index -1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:bb48b147-8526-5d1f-83a5-9f3889ba4ad6" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:bb48b147-8526-5d1f-83a5-9f3889ba4ad6>
+  ], [
+     fhir:index -1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:60574dff-1a4a-5f9f-839e-c74b87fb5af6" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:60574dff-1a4a-5f9f-839e-c74b87fb5af6>
+  ] .
+
+<urn:uuid:bb48b147-8526-5d1f-83a5-9f3889ba4ad6> a fhir:RequestGroup ;
+  fhir:Resource.id [ fhir:value "psa-7-response-group"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"RequestGroup_psa-7-response-group\"> </a><p class=\"res-header-id\"><b>Generated Narrative: RequestGroup psa-7-response-group</b></p><a name=\"psa-7-response-group\"> </a><a name=\"hcpsa-7-response-group\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseRequestGroup.html\">PSS Response Request Group</a></p></div><p><b>identifier</b>: psa-7-pss-id</p><p><b>instantiatesCanonical</b>: <a href=\"PlanDefinition-GetRecommendations.html\">PlanDefinition[https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations|1.1.0]</a>, <a href=\"PlanDefinition-GetScreeningRecommendations.html\">Get Screening Recommendations</a>, <a href=\"PlanDefinition-GetPSARecommendations.html\">Get PSA Screening Recommendations</a></p><p><b>groupIdentifier</b>: psa-7-pss-id</p><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>subject</b>: <a href=\"Bundle-psa-7-request.html#urn-uuid-60574dff-1a4a-5f9f-839e-c74b87fb5af6\"> Male, DoB Unknown</a></p><p><b>authoredOn</b>: 2026-12-01 09:00:01+0100</p></div>"
+  ] ;
+  fhir:RequestGroup.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.value [ fhir:value "psa-7-pss-id" ]
+  ] ;
+  fhir:RequestGroup.instantiatesCanonical [
+     fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations" ;
+     fhir:index -1 ;
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations>
+  ], [
+     fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetScreeningRecommendations" ;
+     fhir:index -1 ;
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetScreeningRecommendations>
+  ], [
+     fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations" ;
+     fhir:index -1 ;
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations>
+  ] ;
+  fhir:RequestGroup.groupIdentifier [
+     fhir:Identifier.value [ fhir:value "psa-7-pss-id" ]
+  ] ;
+  fhir:RequestGroup.status [ fhir:value "active"] ;
+  fhir:RequestGroup.intent [ fhir:value "proposal"] ;
+  fhir:RequestGroup.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:60574dff-1a4a-5f9f-839e-c74b87fb5af6" ]
+  ] ;
+  fhir:RequestGroup.authoredOn [ fhir:value "2026-12-01T09:00:01+01:00"^^xsd:dateTime] .
+
+<urn:uuid:60574dff-1a4a-5f9f-839e-c74b87fb5af6> a fhir:Patient ;
+  fhir:Resource.id [ fhir:value "psa-7-patient"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Patient_psa-7-patient\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Patient psa-7-patient</b></p><a name=\"psa-7-patient\"> </a><a name=\"hcpsa-7-patient\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSPatient.html\">PSS anonymised Patient</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\"> Male, DoB Unknown</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Record is active\">Active:</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Known status of Patient\">Deceased:</td><td colspan=\"3\">false</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The approximate, relevant age of the patient at the time of the search.\"><a href=\"StructureDefinition-PSSRelevantAge.html\">PSS Relevant Patient Age</a></td><td colspan=\"3\">70 years<span style=\"background: LightGoldenRodYellow\"> (Details: UCUM  codea = 'a')</span></td></tr></table></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge" ] ;
+     fhir:Extension.valueAge [
+       fhir:Quantity.value [ fhir:value "70"^^xsd:decimal ] ;
+       fhir:Quantity.unit [ fhir:value "years" ] ;
+       fhir:Quantity.system [ fhir:value "http://unitsofmeasure.org" ] ;
+       fhir:Quantity.code [ fhir:value "a" ]
+     ]
+  ] ;
+  fhir:Patient.active [ fhir:value "true"^^xsd:boolean] ;
+  fhir:Patient.name [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/data-absent-reason" ] ;
+       fhir:Extension.valueCode [ fhir:value "masked" ]
+     ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "male"] ;
+  fhir:Patient.deceasedBoolean [ fhir:value "false"^^xsd:boolean] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/psa-7-response.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="PSSProstateTumourVS"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet PSSProstateTumourVS</b></p><a name="PSSProstateTumourVS"> </a><a name="hcPSSProstateTumourVS"> </a><p>This value set includes codes based on the following rules:</p><ul><li>Include codes from<a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span> where concept  is-a 399068003 (Malignant neoplasm of prostate)</li><li>Include these codes as defined in <a href="http://terminology.hl7.org/6.1.0/CodeSystem-v3-icpc2E.html"><code>http://hl7.org/fhir/sid/icpc-2</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td>Y77</td><td>Malignant neoplasm prostate</td></tr></table></li></ul></div>
+  </text>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSProstateTumourVS"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.48.18"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <name value="PSSProstateTumourVS"/>
+  <title value="PSS Prostate Tumour Diagnoses"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-08T15:40:54+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="Diagnoses of a prostate tumour. A patient with such a diagnosis is outside the PSA screening recommendation. Draft seed (VS_prostate_tumour), not verified."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <filter>
+        <property value="concept"/>
+        <op value="is-a"/>
+        <value value="399068003"/>
+      </filter>
+    </include>
+    <include>
+      <system value="http://hl7.org/fhir/sid/icpc-2"/>
+      <concept>
+        <code value="Y77"/>
+        <display value="Malignant neoplasm prostate"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

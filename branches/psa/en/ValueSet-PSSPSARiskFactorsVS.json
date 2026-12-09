@@ -1,0 +1,65 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "PSSPSARiskFactorsVS",
+  "language" : "en",
+  "text" : {
+    "status" : "extensions",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet PSSPSARiskFactorsVS</b></p><a name=\"PSSPSARiskFactorsVS\"> </a><a name=\"hcPSSPSARiskFactorsVS\"> </a><ul><li>Include these codes as defined in <a href=\"CodeSystem-PSSScreeningCodes.html\"><code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;1.1.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td><a href=\"CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-brca2_carrier\">brca2_carrier</a></td><td style=\"color: #cccccc\">BRCA2 carrier</td><td>The patient carries a BRCA2 mutation.</td></tr><tr><td><a href=\"CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-fdr_pca_dx_lt60\">fdr_pca_dx_lt60</a></td><td style=\"color: #cccccc\">First-degree relative with prostate cancer diagnosed before 60</td><td>A first-degree relative was diagnosed with prostate cancer before the age of 60.</td></tr><tr><td><a href=\"CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-other_pca_risk_factors\">other_pca_risk_factors</a></td><td style=\"color: #cccccc\">Other prostate cancer risk factors</td><td>Other risk factors for prostate cancer, as judged by the GP.</td></tr><tr><td><a href=\"CodeSystem-PSSScreeningCodes.html#PSSScreeningCodes-no_pca_risk_factors\">no_pca_risk_factors</a></td><td style=\"color: #cccccc\">No prostate cancer risk factors</td><td>The GP has assessed the risk factors and recorded none of the above.</td></tr></table></li></ul></div>"
+  },
+  "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSARiskFactorsVS",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.51.22.2.48.15"
+  }],
+  "version" : "1.1.0",
+  "name" : "PSSPSARiskFactorsVS",
+  "title" : "PSS PSA Risk Factors",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-08T15:40:54+00:00",
+  "publisher" : "eHealth Platform",
+  "contact" : [{
+    "name" : "eHealth Platform",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.ehealth.fgov.be/standards/fhir/"
+    },
+    {
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net"
+    }]
+  },
+  {
+    "name" : "Message Structure eHealth",
+    "telecom" : [{
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net",
+      "use" : "work"
+    }]
+  }],
+  "description" : "Values of the GP's assessment of prostate cancer risk factors (Observation code psa-risk-factors).",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "BE",
+      "display" : "Belgium"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes",
+      "concept" : [{
+        "code" : "brca2_carrier"
+      },
+      {
+        "code" : "fdr_pca_dx_lt60"
+      },
+      {
+        "code" : "other_pca_risk_factors"
+      },
+      {
+        "code" : "no_pca_risk_factors"
+      }]
+    }]
+  }
+}

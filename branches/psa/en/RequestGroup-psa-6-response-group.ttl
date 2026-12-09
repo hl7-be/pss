@@ -1,0 +1,48 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/RequestGroup/psa-6-response-group> a fhir:RequestGroup ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "psa-6-response-group"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: RequestGroup psa-6-response-group</b></p><a name=\"psa-6-response-group\"> </a><a name=\"hcpsa-6-response-group\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseRequestGroup.html\">PSS Response Request Group</a></p></div><p><b>identifier</b>: psa-6-pss-id</p><p><b>instantiatesCanonical</b>: <a href=\"PlanDefinition-GetPSAScreeningRecommendation.html\">Get PSA Screening Recommendation</a></p><p><b>groupIdentifier</b>: psa-6-pss-id</p><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>subject</b>: <a href=\"Bundle-psa-6-request.html#urn-uuid-09debbca-6c49-5a57-933b-55f088b713c8\"> Male, DoB Unknown</a></p><p><b>authoredOn</b>: 2026-12-01 09:00:01+0100</p></div>"
+  ] ;
+  fhir:RequestGroup.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.value [ fhir:value "psa-6-pss-id" ]
+  ] ;
+  fhir:RequestGroup.instantiatesCanonical [
+     fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation" ;
+     fhir:index -1 ;
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation>
+  ] ;
+  fhir:RequestGroup.groupIdentifier [
+     fhir:Identifier.value [ fhir:value "psa-6-pss-id" ]
+  ] ;
+  fhir:RequestGroup.status [ fhir:value "active"] ;
+  fhir:RequestGroup.intent [ fhir:value "proposal"] ;
+  fhir:RequestGroup.subject [
+     fhir:Reference.reference [ fhir:value "urn:uuid:09debbca-6c49-5a57-933b-55f088b713c8" ]
+  ] ;
+  fhir:RequestGroup.authoredOn [ fhir:value "2026-12-01T09:00:01+01:00"^^xsd:dateTime] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/RequestGroup/psa-6-response-group.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

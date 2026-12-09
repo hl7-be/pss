@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="psa-4-apply"/>
+  <language value="en"/>
+  <parameter>
+    <name value="subject"/>
+    <valueString value="urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"/>
+  </parameter>
+  <parameter>
+    <name value="data"/>
+    <resource>
+      <Bundle>
+        <id value="psa-4-request"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+        </meta>
+        <language value="en"/>
+        <type value="collection"/>
+        <timestamp value="2026-12-01T09:00:00+01:00"/>
+        <entry>
+          <fullUrl value="urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"/>
+          <resource>
+            <Patient>
+              <id value="psa-4-patient"/>
+              <meta>
+                <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+              </meta>
+              <language value="en"/>
+              <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge">
+                <valueAge>
+                  <value value="69"/>
+                  <unit value="years"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="a"/>
+                </valueAge>
+              </extension>
+              <active value="true"/>
+              <name>
+                <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="masked"/>
+                </extension>
+              </name>
+              <gender value="male"/>
+              <deceasedBoolean value="false"/>
+            </Patient>
+          </resource>
+        </entry>
+        <entry>
+          <fullUrl value="urn:uuid:4fc90965-fc1c-50c8-918c-9f077f242503"/>
+          <resource>
+            <Observation>
+              <id value="psa-4-psa-result"/>
+              <language value="en"/>
+              <status value="final"/>
+              <category>
+                <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+                  <code value="laboratory"/>
+                </coding>
+              </category>
+              <code>
+                <coding>
+                  <system value="http://loinc.org"/>
+                  <code value="2857-1"/>
+                  <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+                </coding>
+              </code>
+              <subject>
+                <reference value="urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"/>
+              </subject>
+              <effectiveDateTime value="2025-06-10"/>
+              <valueQuantity>
+                <value value="1.1"/>
+                <unit value="ng/mL"/>
+                <system value="http://unitsofmeasure.org"/>
+                <code value="ng/mL"/>
+              </valueQuantity>
+            </Observation>
+          </resource>
+        </entry>
+        <entry>
+          <fullUrl value="urn:uuid:eed62513-1c36-52ae-beb1-479f5114e1c6"/>
+          <resource>
+            <Observation>
+              <id value="psa-4-risk-factors"/>
+              <language value="en"/>
+              <status value="final"/>
+              <category>
+                <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+                  <code value="survey"/>
+                </coding>
+              </category>
+              <code>
+                <coding>
+                  <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+                  <code value="psa-risk-factors"/>
+                </coding>
+              </code>
+              <subject>
+                <reference value="urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"/>
+              </subject>
+              <effectiveDateTime value="2026-12-01"/>
+              <valueCodeableConcept>
+                <coding>
+                  <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+                  <code value="no_pca_risk_factors"/>
+                </coding>
+              </valueCodeableConcept>
+            </Observation>
+          </resource>
+        </entry>
+      </Bundle>
+    </resource>
+  </parameter>
+</Parameters>

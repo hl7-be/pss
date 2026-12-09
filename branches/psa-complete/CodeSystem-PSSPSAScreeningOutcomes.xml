@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="PSSPSAScreeningOutcomes"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem PSSPSAScreeningOutcomes</b></p><a name="PSSPSAScreeningOutcomes"> </a><a name="hcPSSPSAScreeningOutcomes"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class="grid"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>outcomeType</td><td>outcomeType</td><td>code</td><td>ACTION | SUPPRESS | NOT_TRIGGERED</td></tr><tr><td>decisionPath</td><td>decisionPath</td><td>string</td><td>Nodes of the decision tree passed to reach the outcome</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>outcomeType</b></td><td><b>decisionPath</b></td></tr><tr><td style="white-space:nowrap">NOT_TRIGGERED<a name="PSSPSAScreeningOutcomes-NOT_TRIGGERED"> </a></td><td>Start trigger not satisfied</td><td>The recommendation does not apply: the patient is not a man aged 45 to 69 without a prostate tumour. PSS returns no PSA advice.</td><td>NOT_TRIGGERED</td><td>N1</td></tr><tr><td style="white-space:nowrap">A_DEFER_MON<a name="PSSPSAScreeningOutcomes-A_DEFER_MON"> </a></td><td>PSA in the last 2 years: PSA-MON-001 applies</td><td>A PSA result from the last 2 years is on file: no new screening test; the monitoring rule PSA-MON-001 applies.</td><td>SUPPRESS</td><td>N1 &gt; N2</td></tr><tr><td style="white-space:nowrap">A_OFFER_HR<a name="PSSPSAScreeningOutcomes-A_OFFER_HR"> </a></td><td>Increased risk: offer PSA (repeat every 2 years)</td><td>The patient has an elevated risk of prostate cancer: offer a PSA test, to be repeated every 2 years.</td><td>ACTION</td><td>N1 &gt; N2 &gt; N3</td></tr><tr><td style="white-space:nowrap">A_NOT_INDICATED<a name="PSSPSAScreeningOutcomes-A_NOT_INDICATED"> </a></td><td>Average risk, 45-54: not indicated</td><td>Average risk, aged 45 to 54: a PSA test is not indicated.</td><td>SUPPRESS</td><td>N1 &gt; N2 &gt; N3 &gt; N4</td></tr><tr><td style="white-space:nowrap">A_OFFER_GEN<a name="PSSPSAScreeningOutcomes-A_OFFER_GEN"> </a></td><td>Consider PSA after shared decision-making</td><td>Average risk, aged 55 to 69: consider a PSA test after shared decision-making with the patient.</td><td>ACTION</td><td>N1 &gt; N2 &gt; N3 &gt; N4</td></tr></table></div>
+  </text>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.16.10"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <name value="PSSPSAScreeningOutcomes"/>
+  <title value="PSS PSA Screening Outcomes"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-09T06:59:50+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="Outcomes of the PSA screening recommendation (GetPSARecommendations), as defined in the draft PSA routing decision table. The property outcomeType tells whether an outcome is advice to act (ACTION), advice not to act now (SUPPRESS) or a case where the recommendation does not apply (NOT_TRIGGERED). Draft labels, shown as authored; not clinical guidance."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="5"/>
+  <property>
+    <code value="outcomeType"/>
+    <description value="ACTION | SUPPRESS | NOT_TRIGGERED"/>
+    <type value="code"/>
+  </property>
+  <property>
+    <code value="decisionPath"/>
+    <description value="Nodes of the decision tree passed to reach the outcome"/>
+    <type value="string"/>
+  </property>
+  <concept>
+    <code value="NOT_TRIGGERED"/>
+    <display value="Start trigger not satisfied"/>
+    <definition value="The recommendation does not apply: the patient is not a man aged 45 to 69 without a prostate tumour. PSS returns no PSA advice."/>
+    <property>
+      <code value="outcomeType"/>
+      <valueCode value="NOT_TRIGGERED"/>
+    </property>
+    <property>
+      <code value="decisionPath"/>
+      <valueString value="N1"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="A_DEFER_MON"/>
+    <display value="PSA in the last 2 years: PSA-MON-001 applies"/>
+    <definition value="A PSA result from the last 2 years is on file: no new screening test; the monitoring rule PSA-MON-001 applies."/>
+    <property>
+      <code value="outcomeType"/>
+      <valueCode value="SUPPRESS"/>
+    </property>
+    <property>
+      <code value="decisionPath"/>
+      <valueString value="N1 &gt; N2"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="A_OFFER_HR"/>
+    <display value="Increased risk: offer PSA (repeat every 2 years)"/>
+    <definition value="The patient has an elevated risk of prostate cancer: offer a PSA test, to be repeated every 2 years."/>
+    <property>
+      <code value="outcomeType"/>
+      <valueCode value="ACTION"/>
+    </property>
+    <property>
+      <code value="decisionPath"/>
+      <valueString value="N1 &gt; N2 &gt; N3"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="A_NOT_INDICATED"/>
+    <display value="Average risk, 45-54: not indicated"/>
+    <definition value="Average risk, aged 45 to 54: a PSA test is not indicated."/>
+    <property>
+      <code value="outcomeType"/>
+      <valueCode value="SUPPRESS"/>
+    </property>
+    <property>
+      <code value="decisionPath"/>
+      <valueString value="N1 &gt; N2 &gt; N3 &gt; N4"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="A_OFFER_GEN"/>
+    <display value="Consider PSA after shared decision-making"/>
+    <definition value="Average risk, aged 55 to 69: consider a PSA test after shared decision-making with the patient."/>
+    <property>
+      <code value="outcomeType"/>
+      <valueCode value="ACTION"/>
+    </property>
+    <property>
+      <code value="decisionPath"/>
+      <valueString value="N1 &gt; N2 &gt; N3 &gt; N4"/>
+    </property>
+  </concept>
+</CodeSystem>

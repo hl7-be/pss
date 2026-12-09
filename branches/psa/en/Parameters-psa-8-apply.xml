@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="psa-8-apply"/>
+  <language value="en"/>
+  <parameter>
+    <name value="subject"/>
+    <valueString value="urn:uuid:eced7497-82bb-5fce-a5ec-78934dfdb917"/>
+  </parameter>
+  <parameter>
+    <name value="data"/>
+    <resource>
+      <Bundle>
+        <id value="psa-8-request"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle"/>
+        </meta>
+        <language value="en"/>
+        <type value="collection"/>
+        <timestamp value="2026-12-01T09:00:00+01:00"/>
+        <entry>
+          <fullUrl value="urn:uuid:eced7497-82bb-5fce-a5ec-78934dfdb917"/>
+          <resource>
+            <Patient>
+              <id value="psa-8-patient"/>
+              <meta>
+                <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+              </meta>
+              <language value="en"/>
+              <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge">
+                <valueAge>
+                  <value value="60"/>
+                  <unit value="years"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="a"/>
+                </valueAge>
+              </extension>
+              <active value="true"/>
+              <name>
+                <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+                  <valueCode value="masked"/>
+                </extension>
+              </name>
+              <gender value="female"/>
+              <deceasedBoolean value="false"/>
+            </Patient>
+          </resource>
+        </entry>
+        <entry>
+          <fullUrl value="urn:uuid:165fbbd0-344d-5ac1-b40b-589e0edd4efe"/>
+          <resource>
+            <Observation>
+              <id value="psa-8-risk-factors"/>
+              <language value="en"/>
+              <status value="final"/>
+              <category>
+                <coding>
+                  <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+                  <code value="survey"/>
+                </coding>
+              </category>
+              <code>
+                <coding>
+                  <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+                  <code value="psa-risk-factors"/>
+                </coding>
+              </code>
+              <subject>
+                <reference value="urn:uuid:eced7497-82bb-5fce-a5ec-78934dfdb917"/>
+              </subject>
+              <effectiveDateTime value="2026-12-01"/>
+              <valueCodeableConcept>
+                <coding>
+                  <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+                  <code value="no_pca_risk_factors"/>
+                </coding>
+              </valueCodeableConcept>
+            </Observation>
+          </resource>
+        </entry>
+      </Bundle>
+    </resource>
+  </parameter>
+</Parameters>

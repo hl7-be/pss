@@ -1,0 +1,19 @@
+{
+  "resourceType" : "CommunicationRequest",
+  "id" : "psa-1-sdm",
+  "meta" : {
+    "profile" : ["https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CommunicationRequest psa-1-sdm</b></p><a name=\"psa-1-sdm\"> </a><a name=\"hcpsa-1-sdm\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseCommunicationRequest.html\">PSS Response Communication Request</a></p></div><p><b>status</b>: Active</p><p><b>subject</b>: <a href=\"Bundle-psa-1-request.html#urn-uuid-75dea8ef-d167-53f0-860b-fa5e17f7f2e2\"> Male, DoB Unknown</a></p><h3>Payloads</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Content[x]</b></td></tr><tr><td style=\"display: none\">*</td><td>Average risk, aged 55 to 69: discuss the benefits and harms of PSA screening with the patient. Consider a PSA test if the patient chooses to be screened.</td></tr></table></div>"
+  },
+  "status" : "active",
+  "subject" : {
+    "reference" : "urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"
+  },
+  "payload" : [{
+    "contentString" : "Average risk, aged 55 to 69: discuss the benefits and harms of PSA screening with the patient. Consider a PSA test if the patient chooses to be screened."
+  }]
+}

@@ -1,0 +1,104 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "PSSaFeedbackReasons"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem PSSaFeedbackReasons</b></p><a name=\"PSSaFeedbackReasons\"> </a><a name=\"hcPSSaFeedbackReasons\"> </a><p>This case-sensitive code system <code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">ClinicIssue<a name=\"PSSaFeedbackReasons-ClinicIssue\"> </a></td><td>Concerning clinical presentation</td></tr><tr><td style=\"white-space:nowrap\">Comorbidities<a name=\"PSSaFeedbackReasons-Comorbidities\"> </a></td><td>Comorbidities</td></tr><tr><td style=\"white-space:nowrap\">FastResults<a name=\"PSSaFeedbackReasons-FastResults\"> </a></td><td>Faster results</td></tr><tr><td style=\"white-space:nowrap\">PosPrevExp<a name=\"PSSaFeedbackReasons-PosPrevExp\"> </a></td><td>Positive prior experience</td></tr><tr><td style=\"white-space:nowrap\">InsuffEffect<a name=\"PSSaFeedbackReasons-InsuffEffect\"> </a></td><td>Insufficient effect of recommended management in the past</td></tr><tr><td style=\"white-space:nowrap\">BetterTol<a name=\"PSSaFeedbackReasons-BetterTol\"> </a></td><td>Better tolerated</td></tr><tr><td style=\"white-space:nowrap\">Allergy<a name=\"PSSaFeedbackReasons-Allergy\"> </a></td><td>Allergy</td></tr><tr><td style=\"white-space:nowrap\">OtherReason<a name=\"PSSaFeedbackReasons-OtherReason\"> </a></td><td>Other reason — which</td></tr></table></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons"] ;
+  fhir:CodeSystem.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.16.8" ]
+  ] ;
+  fhir:CodeSystem.version [ fhir:value "1.1.0"] ;
+  fhir:CodeSystem.name [ fhir:value "PSSaFeedbackReasons"] ;
+  fhir:CodeSystem.title [ fhir:value "PSSa Feedback Code Reasons"] ;
+  fhir:CodeSystem.status [ fhir:value "active"] ;
+  fhir:CodeSystem.experimental [ fhir:value "false"^^xsd:boolean] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-08T15:40:54+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:CodeSystem.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [ fhir:value "Feedback code reasons for PSS antimicrobial"] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "8"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.concept [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "ClinicIssue" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Concerning clinical presentation" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "Comorbidities" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Comorbidities" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "FastResults" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Faster results" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "PosPrevExp" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Positive prior experience" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "InsuffEffect" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Insufficient effect of recommended management in the past" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "BetterTol" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Better tolerated" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "Allergy" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Allergy" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "OtherReason" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Other reason — which" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

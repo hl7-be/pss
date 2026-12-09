@@ -1,0 +1,99 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/OperationDefinition/feedback> a fhir:OperationDefinition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "feedback"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: OperationDefinition feedback</b></p><a name=\"feedback\"> </a><a name=\"hcfeedback\"> </a><p>URL: [base]/PlanDefinition/$feedback</p><p>URL: [base]/PlanDefinition/[id]/$feedback</p><h3>Parameters</h3><table class=\"grid\"><tr><td><b>Use</b></td><td><b>Name</b></td><td><b>Scope</b></td><td><b>Cardinality</b></td><td><b>Type</b></td><td><b>Binding</b></td><td><b>Documentation</b></td></tr><tr><td>IN</td><td>feedback-resource</td><td/><td>1..1</td><td><a href=\"http://hl7.org/fhir/R4/resource.html\">Resource</a> (<a href=\"StructureDefinition-PSSFeedbackBundle.html\" title=\"https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle\">PSS Feedback Bundle</a>, <a href=\"StructureDefinition-FeedbackTask.html\" title=\"https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask\">PSS Feedback Task</a>)</td><td/><td><div><p>A Task, or a Bundle containing the Tasks as well as a new request when one exists, representing the decision on the PSS request. Each Task carries the PSS ID in <code>Task.groupIdentifier</code>. In case the decision is to override an original proposal, or go for a completely different proposal that is not among those provided by PSS, the client shall provide that order, anonymized, with intent=<code>proposal</code>, and with a new <code>id</code>.\nIf the user doesn't accept any of the options provided by PSS, a feedback is still required to finish the PSS process.</p>\n<p>A Task is always required, in either of the possible scenarios:</p>\n<ul>\n<li>if one of the options is accepted, only the corresponding Task needs to be submitted as feedback (the rejected ones are optional)</li>\n<li>if the user doesn't select any option but presents an alternative (other), the Task and the Request will be present</li>\n<li>if the user doesn't select any option does not present an alternative (other), there has to be at least one Task to explain the rejection of each recommendation.</li>\n</ul>\n</div></td></tr></table><div><p>The operation has a single input: the Task, or the Bundle. The client POSTs it directly as the body of the request, without a Parameters resource, as FHIR allows for an operation with exactly one input parameter of type Resource.</p>\n<p>The PSS ID is not a separate parameter: it is carried in <code>Task.groupIdentifier</code>, which holds the <code>RequestGroup.groupIdentifier</code> of the response the feedback is about.</p>\n</div></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/5.0/StructureDefinition/extension-OperationDefinition.identifier" ] ;
+     fhir:Extension.valueIdentifier [
+       fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+       fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.33.2" ]
+     ]
+  ] ;
+  fhir:OperationDefinition.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/OperationDefinition/feedback"] ;
+  fhir:OperationDefinition.version [ fhir:value "1.1.0"] ;
+  fhir:OperationDefinition.name [ fhir:value "Feedback"] ;
+  fhir:OperationDefinition.title [ fhir:value "PSS Feedback"] ;
+  fhir:OperationDefinition.status [ fhir:value "active"] ;
+  fhir:OperationDefinition.kind [ fhir:value "operation"] ;
+  fhir:OperationDefinition.experimental [ fhir:value "false"^^xsd:boolean] ;
+  fhir:OperationDefinition.date [ fhir:value "2026-12-08T15:40:54+00:00"^^xsd:dateTime] ;
+  fhir:OperationDefinition.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:OperationDefinition.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index 1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:OperationDefinition.description [ fhir:value "Operation to provide feedback on PSS suggestions"] ;
+  fhir:OperationDefinition.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:OperationDefinition.affectsState [ fhir:value "false"^^xsd:boolean] ;
+  fhir:OperationDefinition.code [ fhir:value "feedback"] ;
+  fhir:OperationDefinition.comment [ fhir:value "The operation has a single input: the Task, or the Bundle. The client POSTs it directly as the body of the request, without a Parameters resource, as FHIR allows for an operation with exactly one input parameter of type Resource.\n\nThe PSS ID is not a separate parameter: it is carried in `Task.groupIdentifier`, which holds the `RequestGroup.groupIdentifier` of the response the feedback is about."] ;
+  fhir:OperationDefinition.resource [
+     fhir:value "PlanDefinition" ;
+     fhir:index 0
+  ] ;
+  fhir:OperationDefinition.system [ fhir:value "false"^^xsd:boolean] ;
+  fhir:OperationDefinition.type [ fhir:value "true"^^xsd:boolean] ;
+  fhir:OperationDefinition.instance [ fhir:value "true"^^xsd:boolean] ;
+  fhir:OperationDefinition.parameter [
+     fhir:index 0 ;
+     fhir:OperationDefinition.parameter.name [ fhir:value "feedback-resource" ] ;
+     fhir:OperationDefinition.parameter.use [ fhir:value "in" ] ;
+     fhir:OperationDefinition.parameter.min [ fhir:value "1"^^xsd:integer ] ;
+     fhir:OperationDefinition.parameter.max [ fhir:value "1" ] ;
+     fhir:OperationDefinition.parameter.documentation [ fhir:value "A Task, or a Bundle containing the Tasks as well as a new request when one exists, representing the decision on the PSS request. Each Task carries the PSS ID in `Task.groupIdentifier`. In case the decision is to override an original proposal, or go for a completely different proposal that is not among those provided by PSS, the client shall provide that order, anonymized, with intent=`proposal`, and with a new `id`.\nIf the user doesn't accept any of the options provided by PSS, a feedback is still required to finish the PSS process. \n\nA Task is always required, in either of the possible scenarios:\n- if one of the options is accepted, only the corresponding Task needs to be submitted as feedback (the rejected ones are optional)\n- if the user doesn't select any option but presents an alternative (other), the Task and the Request will be present\n- if the user doesn't select any option does not present an alternative (other), there has to be at least one Task to explain the rejection of each recommendation." ] ;
+     fhir:OperationDefinition.parameter.type [ fhir:value "Resource" ] ;
+     fhir:OperationDefinition.parameter.targetProfile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle" ;
+       fhir:index 0 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle>
+     ], [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask" ;
+       fhir:index 1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/FeedbackTask>
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/OperationDefinition/feedback.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,33 @@
+{
+  "resourceType" : "Observation",
+  "id" : "psa-4-psa-result",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Observation psa-4-psa-result</b></p><a name=\"psa-4-psa-result\"> </a><a name=\"hcpsa-4-psa-result\"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category laboratory}\">Laboratory</span></p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 2857-1}\">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href=\"Bundle-psa-4-request.html#urn-uuid-572baaa5-8840-5117-8c69-74a4c61db348\"> Male, DoB Unknown</a></p><p><b>effective</b>: 2025-06-10</p><p><b>value</b>: 1.1 ng/mL<span style=\"background: LightGoldenRodYellow\"> (Details: UCUM  codeng/mL = 'ng/mL')</span></p></div>"
+  },
+  "status" : "final",
+  "category" : [{
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+      "code" : "laboratory"
+    }]
+  }],
+  "code" : {
+    "coding" : [{
+      "system" : "http://loinc.org",
+      "code" : "2857-1",
+      "display" : "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    }]
+  },
+  "subject" : {
+    "reference" : "urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"
+  },
+  "effectiveDateTime" : "2025-06-10",
+  "valueQuantity" : {
+    "value" : 1.1,
+    "unit" : "ng/mL",
+    "system" : "http://unitsofmeasure.org",
+    "code" : "ng/mL"
+  }
+}

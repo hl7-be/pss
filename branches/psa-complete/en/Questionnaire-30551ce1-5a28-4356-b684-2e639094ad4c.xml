@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="30551ce1-5a28-4356-b684-2e639094ad4c"/>
+  <meta>
+    <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <url value="https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.51.22.2.35.1"/>
+  </identifier>
+  <version value="1.1.0"/>
+  <status value="active"/>
+  <date value="2026-12-09T06:59:50+00:00"/>
+  <publisher value="eHealth Platform"/>
+  <contact>
+    <name value="eHealth Platform"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.ehealth.fgov.be/standards/fhir/"/>
+    </telecom>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Message Structure eHealth"/>
+    <telecom>
+      <system value="email"/>
+      <value value="support@be-ehealth-standards.atlassian.net"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="BE"/>
+      <display value="Belgium"/>
+    </coding>
+  </jurisdiction>
+  <item>
+    <linkId value="sp_excMand_knownPathogen_vag"/>
+    <text value="Oorzakelijke kiem vulvo-vaginitis"/>
+    <type value="choice"/>
+    <required value="true"/>
+    <repeats value="false"/>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CandidaCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_candida_vag"/>
+        <display value="Candida vaginitis"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/TrichomonasCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_trichomonas_vag"/>
+        <display value="Trichomonas vaginalis"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/BacterialCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_bacterial_vag"/>
+        <display value="Bacteriële vaginose"/>
+      </valueCoding>
+    </answerOption>
+  </item>
+  <item>
+    <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+      <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PregnancyCodes"/>
+    </extension>
+    <linkId value="pv_pregnant"/>
+    <text value="Zwangerschap"/>
+    <type value="boolean"/>
+  </item>
+  <item>
+    <linkId value="sp_exc_causalPathogen_ure"/>
+    <text value="Oorzakelijke kiem Urethritis"/>
+    <type value="choice"/>
+    <repeats value="false"/>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/ChlamydiaCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_causalPatChlamydia_ure"/>
+        <display value="Chlamydia"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/GonokokCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_causalPatGonokok_ure"/>
+        <display value="Gonokok"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/MycoplasmaCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_causalPatMycoplasma_ure"/>
+        <display value="Mycoplasma genitalium"/>
+      </valueCoding>
+    </answerOption>
+    <answerOption>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OtherCodes"/>
+      </extension>
+      <valueCoding>
+        <code value="pv_causalPatOther_ure"/>
+        <display value="Andere"/>
+      </valueCoding>
+    </answerOption>
+  </item>
+  <item>
+    <linkId value="sp_riskPatient_ast"/>
+    <text value="Risicopatiënt"/>
+    <type value="boolean"/>
+    <item>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CompromisedImmuneSystemCodes"/>
+      </extension>
+      <linkId value="pv_compromisedImmuneSystem"/>
+      <text value="Gecompromitteerd immuunsysteem"/>
+      <type value="boolean"/>
+    </item>
+    <item>
+      <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet">
+        <valueCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OncologyPatientCodes"/>
+      </extension>
+      <linkId value="pv_oncologyPatient"/>
+      <text value="Oncologische patiënt"/>
+      <type value="boolean"/>
+    </item>
+  </item>
+</Questionnaire>

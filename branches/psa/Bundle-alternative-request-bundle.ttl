@@ -1,0 +1,88 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/alternative-request-bundle> a fhir:Bundle ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "alternative-request-bundle"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle" ;
+       fhir:index 0 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSFeedbackBundle>
+     ]
+  ] ;
+  fhir:Bundle.identifier [
+     fhir:Identifier.value [ fhir:value "response1" ]
+  ] ;
+  fhir:Bundle.type [ fhir:value "collection"] ;
+  fhir:Bundle.timestamp [ fhir:value "2025-05-20T00:00:00Z"^^xsd:dateTime] ;
+  fhir:Bundle.entry [
+     fhir:index 0 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:8f3c5b2a-4c3e-4f7d-9a2d-1b6e8c0f2a11" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:8f3c5b2a-4c3e-4f7d-9a2d-1b6e8c0f2a11>
+  ], [
+     fhir:index 1 ;
+     fhir:Bundle.entry.fullUrl [ fhir:value "urn:uuid:2a9d7e10-6c1b-4e5f-b3a8-9f0d4c6e2b33" ] ;
+     fhir:Bundle.entry.resource <urn:uuid:2a9d7e10-6c1b-4e5f-b3a8-9f0d4c6e2b33>
+  ] .
+
+<urn:uuid:8f3c5b2a-4c3e-4f7d-9a2d-1b6e8c0f2a11> a fhir:MedicationRequest ;
+  fhir:Resource.id [ fhir:value "alternative-request"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSMedicationRequest" ;
+       fhir:index 0 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSMedicationRequest>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"MedicationRequest_alternative-request\"> </a><p class=\"res-header-id\"><b>Generated Narrative: MedicationRequest alternative-request</b></p><a name=\"alternative-request\"> </a><a name=\"hcalternative-request\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSMedicationRequest.html\">PSS MedicationRequest Task</a></p></div><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>medication</b>: <span title=\"Codes:{http://www.whocc.no/atc G01AC05}\">Dequalinium</span></p><p><b>subject</b>: <a href=\"Patient-30551ce1-5a28-4356-b684-2e639094ad48.html\"> Female, DoB Unknown</a></p></div>"
+  ] ;
+  fhir:MedicationRequest.status [ fhir:value "active"] ;
+  fhir:MedicationRequest.intent [ fhir:value "proposal"] ;
+  fhir:MedicationRequest.medicationCodeableConcept [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "http://www.whocc.no/atc" ] ;
+       fhir:Coding.code [ fhir:value "G01AC05" ] ;
+       fhir:Coding.display [ fhir:value "Dequalinium" ]
+     ]
+  ] ;
+  fhir:MedicationRequest.subject [
+     fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/Patient/30551ce1-5a28-4356-b684-2e639094ad48> ;
+     fhir:Reference.reference [ fhir:value "Patient/30551ce1-5a28-4356-b684-2e639094ad48" ]
+  ] .
+
+<urn:uuid:2a9d7e10-6c1b-4e5f-b3a8-9f0d4c6e2b33> a fhir:Task ;
+  fhir:Resource.id [ fhir:value "alternative-request-task"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Task_alternative-request-task\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Task alternative-request-task</b></p><a name=\"alternative-request-task\"> </a><a name=\"hcalternative-request-task\"> </a><p><b>groupIdentifier</b>: 0051510d-79e7-4bc6-a4f5-6b0654b23c03</p><p><b>status</b>: Accepted</p><p><b>statusReason</b>: <span title=\"Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons FastResults}\">Alternative treatment proposed due to patient age and need for faster treatment</span></p><p><b>intent</b>: option</p><p><b>lastModified</b>: 2025-05-28 10:15:00+0200</p></div>"
+  ] ;
+  fhir:Task.groupIdentifier [
+     fhir:Identifier.value [ fhir:value "0051510d-79e7-4bc6-a4f5-6b0654b23c03" ]
+  ] ;
+  fhir:Task.status [ fhir:value "accepted"] ;
+  fhir:Task.statusReason [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSaFeedbackReasons" ] ;
+       fhir:Coding.code [ fhir:value "FastResults" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Alternative treatment proposed due to patient age and need for faster treatment" ]
+  ] ;
+  fhir:Task.intent [ fhir:value "option"] ;
+  fhir:Task.lastModified [ fhir:value "2025-05-28T10:15:00+02:00"^^xsd:dateTime] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Bundle/alternative-request-bundle.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

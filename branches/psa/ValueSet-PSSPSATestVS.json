@@ -1,0 +1,56 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "PSSPSATestVS",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet PSSPSATestVS</b></p><a name=\"PSSPSATestVS\"> </a><a name=\"hcPSSPSATestVS\"> </a><ul><li>Include these codes as defined in <a href=\"http://loinc.org\"><code>http://loinc.org</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"https://loinc.org/2857-1/\">2857-1</a></td><td>Prostate specific Ag [Mass/volume] in Serum or Plasma</td></tr></table></li></ul></div>"
+  },
+  "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PSSPSATestVS",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.51.22.2.48.17"
+  }],
+  "version" : "1.1.0",
+  "name" : "PSSPSATestVS",
+  "title" : "PSS PSA Tests",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-08T15:40:54+00:00",
+  "publisher" : "eHealth Platform",
+  "contact" : [{
+    "name" : "eHealth Platform",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.ehealth.fgov.be/standards/fhir/"
+    },
+    {
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net"
+    }]
+  },
+  {
+    "name" : "Message Structure eHealth",
+    "telecom" : [{
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net",
+      "use" : "work"
+    }]
+  }],
+  "description" : "Laboratory tests that measure prostate-specific antigen (PSA). Draft seed, not verified.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "BE",
+      "display" : "Belgium"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://loinc.org",
+      "concept" : [{
+        "code" : "2857-1",
+        "display" : "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+      }]
+    }]
+  }
+}

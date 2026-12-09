@@ -1,0 +1,153 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "PSSPSAScreeningOutcomes"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem PSSPSAScreeningOutcomes</b></p><a name=\"PSSPSAScreeningOutcomes\"> </a><a name=\"hcPSSPSAScreeningOutcomes\"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>outcomeType</td><td>outcomeType</td><td>code</td><td>ACTION | SUPPRESS | NOT_TRIGGERED</td></tr><tr><td>decisionPath</td><td>decisionPath</td><td>string</td><td>Nodes of the decision tree passed to reach the outcome</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>outcomeType</b></td><td><b>decisionPath</b></td></tr><tr><td style=\"white-space:nowrap\">NOT_TRIGGERED<a name=\"PSSPSAScreeningOutcomes-NOT_TRIGGERED\"> </a></td><td>Start trigger not satisfied</td><td>The recommendation does not apply: the patient is not a man aged 45 to 69 without a prostate tumour. PSS returns no PSA advice.</td><td>NOT_TRIGGERED</td><td>N1</td></tr><tr><td style=\"white-space:nowrap\">A_DEFER_MON<a name=\"PSSPSAScreeningOutcomes-A_DEFER_MON\"> </a></td><td>PSA in the last 2 years: PSA-MON-001 applies</td><td>A PSA result from the last 2 years is on file: no new screening test; the monitoring rule PSA-MON-001 applies.</td><td>SUPPRESS</td><td>N1 &gt; N2</td></tr><tr><td style=\"white-space:nowrap\">A_OFFER_HR<a name=\"PSSPSAScreeningOutcomes-A_OFFER_HR\"> </a></td><td>Increased risk: offer PSA (repeat every 2 years)</td><td>The patient has an elevated risk of prostate cancer: offer a PSA test, to be repeated every 2 years.</td><td>ACTION</td><td>N1 &gt; N2 &gt; N3</td></tr><tr><td style=\"white-space:nowrap\">A_NOT_INDICATED<a name=\"PSSPSAScreeningOutcomes-A_NOT_INDICATED\"> </a></td><td>Average risk, 45-54: not indicated</td><td>Average risk, aged 45 to 54: a PSA test is not indicated.</td><td>SUPPRESS</td><td>N1 &gt; N2 &gt; N3 &gt; N4</td></tr><tr><td style=\"white-space:nowrap\">A_OFFER_GEN<a name=\"PSSPSAScreeningOutcomes-A_OFFER_GEN\"> </a></td><td>Consider PSA after shared decision-making</td><td>Average risk, aged 55 to 69: consider a PSA test after shared decision-making with the patient.</td><td>ACTION</td><td>N1 &gt; N2 &gt; N3 &gt; N4</td></tr></table></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"] ;
+  fhir:CodeSystem.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.16.10" ]
+  ] ;
+  fhir:CodeSystem.version [ fhir:value "1.1.0"] ;
+  fhir:CodeSystem.name [ fhir:value "PSSPSAScreeningOutcomes"] ;
+  fhir:CodeSystem.title [ fhir:value "PSS PSA Screening Outcomes"] ;
+  fhir:CodeSystem.status [ fhir:value "draft"] ;
+  fhir:CodeSystem.experimental [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-09T06:59:50+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:CodeSystem.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [ fhir:value "Outcomes of the PSA screening recommendation (GetPSARecommendations), as defined in the draft PSA routing decision table. The property outcomeType tells whether an outcome is advice to act (ACTION), advice not to act now (SUPPRESS) or a case where the recommendation does not apply (NOT_TRIGGERED). Draft labels, shown as authored; not clinical guidance."] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "5"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.property [
+     fhir:index -1 ;
+     fhir:CodeSystem.property.code [ fhir:value "outcomeType" ] ;
+     fhir:CodeSystem.property.description [ fhir:value "ACTION | SUPPRESS | NOT_TRIGGERED" ] ;
+     fhir:CodeSystem.property.type [ fhir:value "code" ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.property.code [ fhir:value "decisionPath" ] ;
+     fhir:CodeSystem.property.description [ fhir:value "Nodes of the decision tree passed to reach the outcome" ] ;
+     fhir:CodeSystem.property.type [ fhir:value "string" ]
+  ] ;
+  fhir:CodeSystem.concept [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "NOT_TRIGGERED" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Start trigger not satisfied" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "The recommendation does not apply: the patient is not a man aged 45 to 69 without a prostate tumour. PSS returns no PSA advice." ] ;
+     fhir:CodeSystem.concept.property [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "outcomeType" ] ;
+       fhir:CodeSystem.concept.property.valueCode [ fhir:value "NOT_TRIGGERED" ]
+     ], [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "decisionPath" ] ;
+       fhir:CodeSystem.concept.property.valueString [ fhir:value "N1" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "A_DEFER_MON" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "PSA in the last 2 years: PSA-MON-001 applies" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "A PSA result from the last 2 years is on file: no new screening test; the monitoring rule PSA-MON-001 applies." ] ;
+     fhir:CodeSystem.concept.property [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "outcomeType" ] ;
+       fhir:CodeSystem.concept.property.valueCode [ fhir:value "SUPPRESS" ]
+     ], [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "decisionPath" ] ;
+       fhir:CodeSystem.concept.property.valueString [ fhir:value "N1 > N2" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "A_OFFER_HR" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Increased risk: offer PSA (repeat every 2 years)" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "The patient has an elevated risk of prostate cancer: offer a PSA test, to be repeated every 2 years." ] ;
+     fhir:CodeSystem.concept.property [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "outcomeType" ] ;
+       fhir:CodeSystem.concept.property.valueCode [ fhir:value "ACTION" ]
+     ], [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "decisionPath" ] ;
+       fhir:CodeSystem.concept.property.valueString [ fhir:value "N1 > N2 > N3" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "A_NOT_INDICATED" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Average risk, 45-54: not indicated" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "Average risk, aged 45 to 54: a PSA test is not indicated." ] ;
+     fhir:CodeSystem.concept.property [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "outcomeType" ] ;
+       fhir:CodeSystem.concept.property.valueCode [ fhir:value "SUPPRESS" ]
+     ], [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "decisionPath" ] ;
+       fhir:CodeSystem.concept.property.valueString [ fhir:value "N1 > N2 > N3 > N4" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "A_OFFER_GEN" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Consider PSA after shared decision-making" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "Average risk, aged 55 to 69: consider a PSA test after shared decision-making with the patient." ] ;
+     fhir:CodeSystem.concept.property [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "outcomeType" ] ;
+       fhir:CodeSystem.concept.property.valueCode [ fhir:value "ACTION" ]
+     ], [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.property.code [ fhir:value "decisionPath" ] ;
+       fhir:CodeSystem.concept.property.valueString [ fhir:value "N1 > N2 > N3 > N4" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

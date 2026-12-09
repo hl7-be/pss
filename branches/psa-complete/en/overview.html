@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Overview - Prescription Search Support v1.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3"}
+    h3,h4,h5,h6{--heading-prefix:"3.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Prescription Search Support</span>
+            <br/>
+            <span style="display:inline-block;">1.1.0 - STU1
+
+
+
+  <img alt="Belgium flag" src="../assets/images/bel.svg" height="16" title="Belgium"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li>
+    <a href="changes.html">Changes</a>
+  </li>
+  <li>
+    <a href="https://www.ehealth.fgov.be/standards/fhir/pss/history.html">History</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Overview</b></li>
+
+          <span style="float: var(--ig-right);">
+
+            <a href="functional-overview.html">&lt; prev</a> | 
+
+            <a href="#bottom">bottom</a>
+
+          | <a href="screening.html">next &gt;</a>
+
+          </span>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Prescription Search Support, published by eHealth Platform. This guide is not an authorized publication; it is the continuous build for version 1.1.0  built by the FHIR (HL7&reg; FHIR&reg; Standard) CI Build. This version is based on the current content of <a href='https://github.com/hl7-be/pss/tree/psa-complete'>https://github.com/hl7-be/pss/tree/psa-complete</a> and changes regularly. See the <a href='https://www.ehealth.fgov.be/standards/fhir/pss/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Overview</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#guidelines-in-pss" id="markdown-toc-guidelines-in-pss">Guidelines in PSS</a></li>
+  <li><a href="#the-exchange" id="markdown-toc-the-exchange">The exchange</a></li>
+  <li><a href="#terms-in-pss-and-in-the-standards" id="markdown-toc-terms-in-pss-and-in-the-standards">Terms in PSS and in the standards</a></li>
+  <li><a href="#what-pss-adds" id="markdown-toc-what-pss-adds">What PSS adds</a></li>
+</ul>
+
+</div>
+<p>PSS builds on two HL7 standards. Each one covers a different part of the path from a clinical guideline to advice in the EHR:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Standard</th>
+      <th>What PSS takes from it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://hl7.org/fhir/uv/cpg/STU2/">HL7 Clinical Practice Guidelines (CPG)</a></td>
+      <td>The FHIR artifacts: PlanDefinitions for guidelines, the <code class="language-plaintext highlighter-rouge">$apply</code> operation, and a RequestGroup with the proposals</td>
+    </tr>
+    <tr>
+      <td><a href="https://cds-hooks.hl7.org/2.0/">CDS Hooks</a></td>
+      <td>The interaction: the EHR calls at a moment in its workflow, receives advice as cards with suggestions, and reports what the user did with it</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="guidelines-in-pss">Guidelines in PSS</h3>
+
+<p>Each guideline is a PlanDefinition, following CPG. PSS PlanDefinitions are opaque: they declare the data a guideline needs (inputs) and the advice it can give (outputs), but not the decision logic. PSS runs the decision logic, for example a decision table whose rules lead to outcome codes such as <code class="language-plaintext highlighter-rouge">A_OFFER_HR</code>. EHRs call PSS as a service and do not run the logic themselves.</p>
+
+<p>The PlanDefinitions are layered as in CPG. The EHR calls the services. The services evaluate the guidelines: a strategy groups related guidelines, such as all screening guidelines, and each guideline is its own PlanDefinition. A new guideline is added under its strategy, without a change to the service the EHR calls. See <a href="screening.html">Screening</a> for the screening guidelines.</p>
+
+<figure>
+  <?plantuml 1.2026.1?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="626px" preserveAspectRatio="none" style="width:1303px;height:626px;background:#FFFFFF;" version="1.1" viewBox="0 0 1303 626" width="1303px" zoomAndPan="magnify"><title xmlns="">PSS PlanDefinitions</title><defs xmlns="" /><g xmlns=""><g class="title" data-source-line="1"><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="155.9551" x="565.5225" y="22.9951">PSS PlanDefinitions</text></g><!--cluster Services (called by the EHR with $apply)--><g class="cluster" data-qualified-name="Services .called by the EHR with .apply." data-source-line="9" id="ent0003"><path d="M16.5,139.2969 L337.8457,139.2969 A3.75,3.75 0 0 1 340.3457,141.7969 L347.3457,161.5938 L655.5,161.5938 A2.5,2.5 0 0 1 658,164.0938 L658,240.7969 A2.5,2.5 0 0 1 655.5,243.2969 L16.5,243.2969 A2.5,2.5 0 0 1 14,240.7969 L14,141.7969 A2.5,2.5 0 0 1 16.5,139.2969" fill="#F5F9FF" style="stroke:#000000;stroke-width:1.5;" /><line style="stroke:#000000;stroke-width:1.5;" x1="14" x2="347.3457" y1="161.5938" y2="161.5938" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="320.3457" x="18" y="154.292">Services (called by the EHR with $apply)</text></g><!--cluster Guidelines (evaluated by PSS)--><g class="cluster" data-qualified-name="Guidelines .evaluated by PSS." data-source-line="17" id="ent0008"><path d="M627.5,302.7969 L867.1494,302.7969 A3.75,3.75 0 0 1 869.6494,305.2969 L876.6494,325.0938 L1293.5,325.0938 A2.5,2.5 0 0 1 1296,327.5938 L1296,616.7969 A2.5,2.5 0 0 1 1293.5,619.2969 L627.5,619.2969 A2.5,2.5 0 0 1 625,616.7969 L625,305.2969 A2.5,2.5 0 0 1 627.5,302.7969" fill="#F9FBF5" style="stroke:#000000;stroke-width:1.5;" /><line style="stroke:#000000;stroke-width:1.5;" x1="625" x2="876.6494" y1="325.0938" y2="325.0938" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="238.6494" x="629" y="317.792">Guidelines (evaluated by PSS)</text></g><!--entity EHR--><g class="entity" data-qualified-name="EHR" data-source-line="7" id="ent0002"><rect fill="#FFFFFF" height="36.2969" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="49.1006" x="282.5" y="58.7969" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="29.1006" x="292.5" y="81.792">EHR</text></g><!--entity TRT--><g class="entity" data-qualified-name="TRT" data-source-line="15" id="ent0007"><rect fill="#FFFFFF" height="117.7813" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="409.8467" x="207" y="305.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="47.8105" x="217" y="328.292">action:</text><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="252.6426" x="269.2607" y="328.292">Determine potential treatments</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="309.6406" x="217" y="344.5889">(inline action, not a separate PlanDefinition)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="191.5498" x="217" y="360.8857">radiology, antimicrobiology</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="217" y="377.1826">&#xa0;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="389.8467" x="217" y="393.4795">inputs: Patient, Observation, Condition, ServiceRequest</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="314.8359" x="217" y="409.7764">outputs: ServiceRequest, MedicationRequest</text></g><g class="entity" data-qualified-name="OPAQUE" data-source-line="32" id="ent0019"><path d="M349.5,41.2969 L349.5,111.8281 L664.4155,111.8281 L664.4155,51.2969 L654.4155,41.2969 L349.5,41.2969" fill="#FFFDE7" style="stroke:#181818;stroke-width:0.5;" /><path d="M654.4155,41.2969 L654.4155,51.2969 L664.4155,51.2969 L654.4155,41.2969" fill="#FFFDE7" style="stroke:#181818;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="293.9155" x="355.5" y="58.3638">The PlanDefinitions are opaque: they declare</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="274.168" x="355.5" y="73.4966">inputs and outputs, not the decision logic.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="287.8789" x="355.5" y="88.6294">$apply on a guideline is possible for testing;</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="178.9658" x="355.5" y="103.7622">EHRs call the services only.</text></g><!--entity GD--><g class="entity" data-qualified-name="Services .called by the EHR with .apply..GD" data-source-line="10" id="ent0004"><rect fill="#E3F2FD" height="52.5938" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="166.8018" x="22.5" y="174.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="109.3135" x="32.5" y="197.292">GetDiagnoses</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="146.8018" x="32.5" y="213.5889">PSS-1 Get Diagnoses</text></g><!--entity GDC--><g class="entity" data-qualified-name="Services .called by the EHR with .apply..GDC" data-source-line="11" id="ent0005"><rect fill="#E3F2FD" height="52.5938" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="198.3291" x="208" y="174.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="138.0313" x="218" y="197.292">GetDataToCollect</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="178.3291" x="218" y="213.5889">PSS-2 Get Data to Collect</text></g><!--entity GR--><g class="entity" data-qualified-name="Services .called by the EHR with .apply..GR" data-source-line="12" id="ent0006"><rect fill="#E3F2FD" height="68.8906" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="224.9688" x="424.5" y="166.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="173.3867" x="434.5" y="189.292">GetRecommendations</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="204.9688" x="434.5" y="205.5889">PSS-3 Get Recommendations</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="88.0947" x="434.5" y="221.8857">(entry point)</text></g><!--entity SCR--><g class="entity" data-qualified-name="Guidelines .evaluated by PSS..SCR" data-source-line="18" id="ent0009"><rect fill="#E8F5E9" height="68.8906" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="272.417" x="708" y="329.7969" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="252.417" x="718" y="352.792">GetScreeningRecommendations</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="207.4297" x="718" y="369.0889">strategy (workflow-definition)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="224.793" x="718" y="385.3857">groups the screening guidelines</text></g><!--entity PSA--><g class="entity" data-qualified-name="Guidelines .evaluated by PSS..PSA" data-source-line="19" id="ent0010"><rect fill="#E8F5E9" height="117.7813" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="420.6953" x="633.5" y="493.2969" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="204.5654" x="643.5" y="516.292">GetPSARecommendations</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="192.124" x="643.5" y="532.5889">recommendation (eca-rule)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99.8525" x="643.5" y="548.8857">PSA screening</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4502" x="643.5" y="565.1826">&#xa0;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="400.6953" x="643.5" y="581.4795">inputs: Patient, Condition, Observation (PSA, risk factors)</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="348.6191" x="643.5" y="597.7764">outputs: ServiceRequest, CommunicationRequest</text></g><!--entity NEXT--><g class="entity" data-qualified-name="Guidelines .evaluated by PSS..NEXT" data-source-line="20" id="ent0011"><rect fill="#FFFFFF" height="52.5938" rx="2.5" ry="2.5" style="stroke:#555555;stroke-width:0.5;" width="214.7627" x="1072.5" y="525.7969" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="194.7627" x="1082.5" y="548.792">Future screening guidelines</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="110.5166" x="1082.5" y="565.0889">(e.g. colorectal)</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0004" data-link-type="dependency" id="lnk12"><polygon fill="#555555" points="144.1363,174.2624,153.8532,172.6553,148.3128,171.5134,149.4547,165.973,144.1363,174.2624" style="stroke:#555555;stroke-width:1;" /><path d="M282.3105,91.311 C260.2628,103.5078 227.1923,122.1204 199,139.2969 C180.7415,150.4211 165.8439,159.9739 149.148,170.9636" fill="none" style="stroke:#555555;stroke-width:1;" /></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0005" data-link-type="dependency" id="lnk13"><polygon fill="#555555" points="307,174.1601,311,165.1601,307,169.1601,303,165.1601,307,174.1601" style="stroke:#555555;stroke-width:1;" /><path d="M307,95.0177 C307,115.642 307,144.3782 307,168.1601" fill="none" style="stroke:#555555;stroke-width:1;" /></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0006" data-link-type="dependency" id="lnk14"><polygon fill="#555555" points="472.7478,166.2123,466.4692,158.6242,468.2705,163.9866,462.9081,165.7879,472.7478,166.2123" style="stroke:#555555;stroke-width:1;" /><path d="M320.4435,94.8715 C325.9724,101.0226 332.7736,107.5976 340,112.2969 C369.6999,131.6107 382.41,125.4042 415,139.2969 C434.0297,147.409 448.9308,154.3728 467.375,163.5415" fill="none" style="stroke:#555555;stroke-width:1;" /></g><g class="link" data-entity-1="ent0006" data-entity-2="ent0007" data-link-type="dependency" id="lnk15"><polygon fill="#555555" points="457.1272,304.9926,465.799,300.3237,460.1876,301.0386,459.4726,295.4271,457.1272,304.9926" style="stroke:#555555;stroke-width:1;" /><path d="M510.7959,235.6526 C495.2609,255.7238 478.82,276.9655 460.7996,300.2478" fill="none" style="stroke:#555555;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="40.0156" x="499" y="274.8638">action</text></g><g class="link" data-entity-1="ent0006" data-entity-2="ent0009" data-link-type="dependency" id="lnk16"><polygon fill="#555555" points="780.0988,329.6811,773.996,321.9509,775.6738,327.3533,770.2714,329.031,780.0988,329.6811" style="stroke:#555555;stroke-width:1;" /><path d="M600.9836,235.456 C653.5263,263.0966 722.2685,299.259 774.7887,326.8877" fill="none" style="stroke:#555555;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="243.2231" x="693" y="267.3638">action "Screening recommendations"</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125.0044" x="693" y="282.4966">definitionCanonical</text></g><g class="link" data-entity-1="ent0009" data-entity-2="ent0010" data-link-type="dependency" id="lnk17"><polygon fill="#555555" points="844,493.0213,848,484.0213,844,488.0213,840,484.0213,844,493.0213" style="stroke:#555555;stroke-width:1;" /><path d="M844,398.9801 C844,425.152 844,456.0806 844,487.0213" fill="none" style="stroke:#555555;stroke-width:1;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="40.0156" x="846" y="455.3638">action</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125.0044" x="846" y="470.4966">definitionCanonical</text></g><g class="link" data-entity-1="ent0009" data-entity-2="ent0011" data-link-type="dependency" id="lnk18"><polygon fill="#555555" points="1133.9062,525.7807,1127.9695,517.9223,1129.5318,523.3591,1124.0949,524.9214,1133.9062,525.7807" style="stroke:#555555;stroke-width:1;" /><path d="M904.8471,398.9801 C970.753,435.4637 1069.1693,489.9442 1128.6569,522.8748" fill="none" style="stroke:#555555;stroke-width:1;stroke-dasharray:7,7;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="103.8223" x="1044" y="462.8638">one action each</text></g></g></svg>
+  <figcaption>The PSS PlanDefinitions</figcaption>
+</figure>
+
+<p>The treatment options of Get Recommendations (radiology, antimicrobiology) are an action within <code class="language-plaintext highlighter-rouge">GetRecommendations</code>, not separate PlanDefinitions.</p>
+
+<h3 id="the-exchange">The exchange</h3>
+
+<p>The exchange follows CPG, in the interaction pattern of CDS Hooks:</p>
+
+<ul>
+  <li>The EHR calls PSS at a moment in its workflow, for example when a patient record is opened or when a prescription is made. It calls the <code class="language-plaintext highlighter-rouge">$apply</code> operation on the PlanDefinition of a service, such as <a href="services.html#pss-3-get-recommendations">Get Recommendations</a>.</li>
+  <li>The request is a <code class="language-plaintext highlighter-rouge">Parameters</code> resource with <code class="language-plaintext highlighter-rouge">subject</code>, a reference to the anonymised Patient, and <code class="language-plaintext highlighter-rouge">data</code>, a <a href="StructureDefinition-PSSRequestBundle.html">PSSRequestBundle</a> with the Patient and any other FHIR resources PSS needs.</li>
+  <li>The response is a <a href="StructureDefinition-PSSResponseBundle.html">PSSResponseBundle</a> with a <a href="StructureDefinition-PSSResponseRequestGroup.html">PSSResponseRequestGroup</a>. Its actions hold the advice, with proposals in the form of requests with the intent <code class="language-plaintext highlighter-rouge">option</code>:
+    <ul>
+      <li>a proposal to collect data: a Task and the Questionnaire with the data to collect;</li>
+      <li>a proposal to consider a diagnosis: a Task and the Conditions, with verification status provisional;</li>
+      <li>a proposal to give medication: one or more MedicationRequests;</li>
+      <li>a proposal to perform a procedure or test: one or more ServiceRequests;</li>
+      <li>a message to the user: a CommunicationRequest.</li>
+    </ul>
+  </li>
+  <li>The EHR reports the decision of the user with <a href="OperationDefinition-feedback.html"><code class="language-plaintext highlighter-rouge">$feedback</code></a>, referring to the response by its PSS ID.</li>
+</ul>
+
+<p>See <a href="services.html#pss-and-the-cpg-apply-operation">PSS and the CPG $apply operation</a> for how PSS differs from CPG <code class="language-plaintext highlighter-rouge">$apply</code>.</p>
+
+<h3 id="terms-in-pss-and-in-the-standards">Terms in PSS and in the standards</h3>
+
+<p>PSS uses FHIR resources for the whole exchange. CDS Hooks uses its own JSON objects, but base FHIR defines how a CDS Hooks response maps to a RequestGroup (<a href="https://hl7.org/fhir/R4/clinicalreasoning-cds-on-fhir.html">CDS on FHIR</a>). That mapping lets each PSS term be matched to the terms of both standards:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>PSS</th>
+      <th>CDS Hooks</th>
+      <th>CPG / FHIR Clinical Reasoning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Service (for example PSS-3 Get Recommendations)</td>
+      <td>CDS Service</td>
+      <td>Entry-point PlanDefinition (<code class="language-plaintext highlighter-rouge">workflow-definition</code>), called with <code class="language-plaintext highlighter-rouge">$apply</code></td>
+    </tr>
+    <tr>
+      <td>Guideline (for example PSA screening)</td>
+      <td>The logic behind the cards of a service</td>
+      <td>Recommendation PlanDefinition (<code class="language-plaintext highlighter-rouge">eca-rule</code>)</td>
+    </tr>
+    <tr>
+      <td>Decision rule and its outcome code (for example <code class="language-plaintext highlighter-rouge">A_OFFER_HR</code>)</td>
+      <td>—</td>
+      <td>Applicability condition and action (not published: PSS PlanDefinitions are opaque)</td>
+    </tr>
+    <tr>
+      <td>Moment of the call (record opened, prescription)</td>
+      <td>Hook (<code class="language-plaintext highlighter-rouge">patient-view</code>, <code class="language-plaintext highlighter-rouge">order-select</code>, <code class="language-plaintext highlighter-rouge">order-sign</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">PlanDefinition.action.trigger</code> (named event); <code class="language-plaintext highlighter-rouge">userTaskContext</code> of <code class="language-plaintext highlighter-rouge">$apply</code></td>
+    </tr>
+    <tr>
+      <td>Request data (<a href="StructureDefinition-PSSRequestBundle.html">PSSRequestBundle</a>)</td>
+      <td><code class="language-plaintext highlighter-rouge">context</code> and <code class="language-plaintext highlighter-rouge">prefetch</code></td>
+      <td><code class="language-plaintext highlighter-rouge">data</code> of <code class="language-plaintext highlighter-rouge">$apply</code>, with <code class="language-plaintext highlighter-rouge">subject</code></td>
+    </tr>
+    <tr>
+      <td>PSS ID (<code class="language-plaintext highlighter-rouge">RequestGroup.identifier</code> and <code class="language-plaintext highlighter-rouge">groupIdentifier</code>, assigned by PSS)</td>
+      <td><code class="language-plaintext highlighter-rouge">hookInstance</code> (assigned by the EHR, one for each call)</td>
+      <td><code class="language-plaintext highlighter-rouge">RequestGroup.identifier</code></td>
+    </tr>
+    <tr>
+      <td>Response (<a href="StructureDefinition-PSSResponseBundle.html">PSSResponseBundle</a> with RequestGroup)</td>
+      <td>Response with <code class="language-plaintext highlighter-rouge">cards</code></td>
+      <td>RequestGroup (RequestOrchestration in R5), with an optional GuidanceResponse</td>
+    </tr>
+    <tr>
+      <td>Advice of one guideline: a <code class="language-plaintext highlighter-rouge">RequestGroup.action</code>, with the outcome code in <code class="language-plaintext highlighter-rouge">code</code></td>
+      <td><strong>Card</strong> (<code class="language-plaintext highlighter-rouge">summary</code>, <code class="language-plaintext highlighter-rouge">detail</code>, <code class="language-plaintext highlighter-rouge">indicator</code>, <code class="language-plaintext highlighter-rouge">source</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">action.title</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">priority</code>, <code class="language-plaintext highlighter-rouge">relatedArtifact</code></td>
+    </tr>
+    <tr>
+      <td>Proposed request (ServiceRequest or MedicationRequest, intent <code class="language-plaintext highlighter-rouge">option</code>)</td>
+      <td><strong>Suggestion</strong>, with an action that creates a resource</td>
+      <td><code class="language-plaintext highlighter-rouge">action.action</code>, with a <code class="language-plaintext highlighter-rouge">resource</code></td>
+    </tr>
+    <tr>
+      <td>Message to the user (for example "not indicated")</td>
+      <td>Card with indicator <code class="language-plaintext highlighter-rouge">info</code> and no suggestions</td>
+      <td>Action with a CommunicationRequest</td>
+    </tr>
+    <tr>
+      <td>Evidence source</td>
+      <td><code class="language-plaintext highlighter-rouge">card.source</code>, <code class="language-plaintext highlighter-rouge">links</code></td>
+      <td><code class="language-plaintext highlighter-rouge">relatedArtifact</code>; the <code class="language-plaintext highlighter-rouge">cpg-rationale</code> extension</td>
+    </tr>
+    <tr>
+      <td>Question for missing data (<a href="services.html#pss-2-get-data-to-collect">Get Data to Collect</a>: Task and Questionnaire)</td>
+      <td>Usually a link to a SMART app</td>
+      <td><code class="language-plaintext highlighter-rouge">$questionnaire</code> (CPG 3.0.0 ballot); <code class="language-plaintext highlighter-rouge">cpg-questionnairetask</code></td>
+    </tr>
+    <tr>
+      <td>Feedback: accepted, rejected, or something else chosen</td>
+      <td><code class="language-plaintext highlighter-rouge">feedback</code> with outcome <code class="language-plaintext highlighter-rouge">accepted</code> or <code class="language-plaintext highlighter-rouge">overridden</code>, and <code class="language-plaintext highlighter-rouge">overrideReason</code></td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Feedback refers to the PSS ID (<code class="language-plaintext highlighter-rouge">Task.groupIdentifier</code>) and the request (<code class="language-plaintext highlighter-rouge">Task.focus</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">card</code> uuid and <code class="language-plaintext highlighter-rouge">acceptedSuggestions</code> ids</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Advice not acted on</td>
+      <td><em>Ignored</em>: no feedback is sent</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Statistics (consent to be included in statistics)</td>
+      <td>Analytics from feedback</td>
+      <td>Computable metric (<code class="language-plaintext highlighter-rouge">cpg-computablemetric</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="what-pss-adds">What PSS adds</h3>
+
+<p>Some parts of PSS have no counterpart in these standards:</p>
+
+<ul>
+  <li><strong>The PSS ID and stored results.</strong> CPG <code class="language-plaintext highlighter-rouge">$apply</code> results are transient, and a CDS Hooks response has no identifier of its own. PSS stores each response under its PSS ID, so that it can be consulted later and receive feedback.</li>
+  <li><strong>Feedback.</strong> CPG has no feedback operation. PSS feedback follows the model of CDS Hooks feedback, as FHIR resources (a Task). It adds a way to report an alternative the prescriber chose instead of the proposals.</li>
+  <li><strong>Feedback required.</strong> In CDS Hooks, feedback is optional and advice the user does not act on produces none. PSS requires feedback for each exchange. Whether this also applies to advice the user did not ask for, such as screening, is open (<a href="https://github.com/hl7-be/pss/issues/158">#158</a>).</li>
+</ul>
+
+<p>These points are open in the alignment:</p>
+
+<ul>
+  <li>how PSS knows what a call is for, for example with the <code class="language-plaintext highlighter-rouge">userTaskContext</code> of <code class="language-plaintext highlighter-rouge">$apply</code> (<a href="https://github.com/hl7-be/pss/issues/154">#154</a>);</li>
+  <li>how PSS asks for missing data: Get Data to Collect or the CPG <code class="language-plaintext highlighter-rouge">$questionnaire</code> operation (<a href="https://github.com/hl7-be/pss/issues/162">#162</a>).</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div style="background-color:var(--footer-nav-bg-color)">
+        <table style="width:100%">
+          <tbody>
+            <tr>
+              <td style="text-align:var(--ig-left);">&#xA0;
+
+                <a href="functional-overview.html">&lt; prev</a>
+
+              </td>
+              <td style="text-align:center">
+                <a href="#top">top</a>
+              </td>
+              <td style="text-align:var(--ig-right);">&#xA0;
+
+                <a href="screening.html">next &gt;</a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2021+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.ehealth.fgov.be/standards/fhir/">eHealth Platform</a>.  
+          Package hl7.fhir.be.pss#1.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-09 06:59:00 +0000">
+    2026-12-09
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

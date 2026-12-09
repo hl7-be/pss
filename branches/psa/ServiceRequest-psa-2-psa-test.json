@@ -1,0 +1,31 @@
+{
+  "resourceType" : "ServiceRequest",
+  "id" : "psa-2-psa-test",
+  "meta" : {
+    "profile" : ["https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ServiceRequest psa-2-psa-test</b></p><a name=\"psa-2-psa-test\"> </a><a name=\"hcpsa-2-psa-test\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-PSSResponseServiceRequest.html\">PSS Response Service Request</a></p></div><p><b>instantiatesCanonical</b>: <a href=\"PlanDefinition-GetPSAScreeningRecommendation.html\">Get PSA Screening Recommendation</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Option</p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 2857-1}\">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href=\"Bundle-psa-2-request.html#urn-uuid-d263c8fb-8c81-5848-ba32-a2ec253863ba\"> Male, DoB Unknown</a></p><p><b>occurrence</b>: Once per 2 years</p></div>"
+  },
+  "instantiatesCanonical" : ["https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSAScreeningRecommendation"],
+  "status" : "active",
+  "intent" : "option",
+  "code" : {
+    "coding" : [{
+      "system" : "http://loinc.org",
+      "code" : "2857-1",
+      "display" : "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    }]
+  },
+  "subject" : {
+    "reference" : "urn:uuid:d263c8fb-8c81-5848-ba32-a2ec253863ba"
+  },
+  "occurrenceTiming" : {
+    "repeat" : {
+      "frequency" : 1,
+      "period" : 2,
+      "periodUnit" : "a"
+    }
+  }
+}

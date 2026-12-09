@@ -1,0 +1,96 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "PSSScreeningCodes"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem PSSScreeningCodes</b></p><a name=\"PSSScreeningCodes\"> </a><a name=\"hcPSSScreeningCodes\"> </a><p>This case-sensitive code system <code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">psa-risk-factors<a name=\"PSSScreeningCodes-psa-risk-factors\"> </a></td><td>Prostate cancer risk factors (GP assessment)</td><td>Observation code: the risk factors for prostate cancer the GP has recorded for the patient. The value is one of the risk factor codes, or no_pca_risk_factors.</td></tr><tr><td style=\"white-space:nowrap\">brca2_carrier<a name=\"PSSScreeningCodes-brca2_carrier\"> </a></td><td>BRCA2 carrier</td><td>The patient carries a BRCA2 mutation.</td></tr><tr><td style=\"white-space:nowrap\">fdr_pca_dx_lt60<a name=\"PSSScreeningCodes-fdr_pca_dx_lt60\"> </a></td><td>First-degree relative with prostate cancer diagnosed before 60</td><td>A first-degree relative was diagnosed with prostate cancer before the age of 60.</td></tr><tr><td style=\"white-space:nowrap\">other_pca_risk_factors<a name=\"PSSScreeningCodes-other_pca_risk_factors\"> </a></td><td>Other prostate cancer risk factors</td><td>Other risk factors for prostate cancer, as judged by the GP.</td></tr><tr><td style=\"white-space:nowrap\">no_pca_risk_factors<a name=\"PSSScreeningCodes-no_pca_risk_factors\"> </a></td><td>No prostate cancer risk factors</td><td>The GP has assessed the risk factors and recorded none of the above.</td></tr></table></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"] ;
+  fhir:CodeSystem.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.16.11" ]
+  ] ;
+  fhir:CodeSystem.version [ fhir:value "1.1.0"] ;
+  fhir:CodeSystem.name [ fhir:value "PSSScreeningCodes"] ;
+  fhir:CodeSystem.title [ fhir:value "PSS Screening Codes"] ;
+  fhir:CodeSystem.status [ fhir:value "draft"] ;
+  fhir:CodeSystem.experimental [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-09T06:59:50+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:CodeSystem.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index 1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [ fhir:value "Codes for screening data that the EHR sends to PSS and that have no code in a standard terminology yet: the GP's assessment of risk factors. Draft seed codes, not verified."] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "5"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.concept [
+     fhir:index 0 ;
+     fhir:CodeSystem.concept.code [ fhir:value "psa-risk-factors" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Prostate cancer risk factors (GP assessment)" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "Observation code: the risk factors for prostate cancer the GP has recorded for the patient. The value is one of the risk factor codes, or no_pca_risk_factors." ]
+  ], [
+     fhir:index 1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "brca2_carrier" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "BRCA2 carrier" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "The patient carries a BRCA2 mutation." ]
+  ], [
+     fhir:index 2 ;
+     fhir:CodeSystem.concept.code [ fhir:value "fdr_pca_dx_lt60" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "First-degree relative with prostate cancer diagnosed before 60" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "A first-degree relative was diagnosed with prostate cancer before the age of 60." ]
+  ], [
+     fhir:index 3 ;
+     fhir:CodeSystem.concept.code [ fhir:value "other_pca_risk_factors" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Other prostate cancer risk factors" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "Other risk factors for prostate cancer, as judged by the GP." ]
+  ], [
+     fhir:index 4 ;
+     fhir:CodeSystem.concept.code [ fhir:value "no_pca_risk_factors" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "No prostate cancer risk factors" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "The GP has assessed the risk factors and recorded none of the above." ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

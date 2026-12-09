@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Observation xmlns="http://hl7.org/fhir">
+  <id value="psa-5-risk-factors"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Observation psa-5-risk-factors</b></p><a name="psa-5-risk-factors"> </a><a name="hcpsa-5-risk-factors"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span></p><p><b>code</b>: <span title="Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes psa-risk-factors}">Prostate cancer risk factors (GP assessment)</span></p><p><b>subject</b>: <a href="Bundle-psa-5-request.html#urn-uuid-7a0f25f3-64f6-5289-a066-993a39505186"> Male, DoB Unknown</a></p><p><b>effective</b>: 2026-12-01</p><p><b>value</b>: <span title="Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes brca2_carrier}">BRCA2 carrier</span></p></div>
+  </text>
+  <status value="final"/>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+      <code value="survey"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+      <code value="psa-risk-factors"/>
+    </coding>
+  </code>
+  <subject>
+    <reference value="urn:uuid:7a0f25f3-64f6-5289-a066-993a39505186"/>
+  </subject>
+  <effectiveDateTime value="2026-12-01"/>
+  <valueCodeableConcept>
+    <coding>
+      <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes"/>
+      <code value="brca2_carrier"/>
+    </coding>
+  </valueCodeableConcept>
+</Observation>

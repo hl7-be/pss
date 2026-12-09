@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="psa-1-response"/>
+  <meta>
+    <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseBundle"/>
+  </meta>
+  <language value="en"/>
+  <identifier>
+    <value value="psa-1-response"/>
+  </identifier>
+  <type value="collection"/>
+  <timestamp value="2026-12-01T09:00:01+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:d5550e6e-b5c3-5d5b-904d-9ed14add8f9d"/>
+    <resource>
+      <RequestGroup>
+        <id value="psa-1-response-group"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseRequestGroup"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="RequestGroup_psa-1-response-group"> </a><p class="res-header-id"><b>Generated Narrative: RequestGroup psa-1-response-group</b></p><a name="psa-1-response-group"> </a><a name="hcpsa-1-response-group"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseRequestGroup.html">PSS Response Request Group</a></p></div><p><b>identifier</b>: psa-1-pss-id</p><p><b>instantiatesCanonical</b>: <a href="PlanDefinition-GetRecommendations.html">PlanDefinition[https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations|1.1.0]</a>, <a href="PlanDefinition-GetScreeningRecommendations.html">Get Screening Recommendations</a>, <a href="PlanDefinition-GetPSARecommendations.html">Get PSA Screening Recommendations</a></p><p><b>groupIdentifier</b>: psa-1-pss-id</p><p><b>status</b>: Active</p><p><b>intent</b>: Proposal</p><p><b>subject</b>: <a href="Bundle-psa-1-request.html#urn-uuid-75dea8ef-d167-53f0-860b-fa5e17f7f2e2"> Male, DoB Unknown</a></p><p><b>authoredOn</b>: 2026-12-01 09:00:01+0100</p><blockquote><p><b>action</b></p><p><b>title</b>: PSA screening</p><p><b>description</b>: Consider PSA after shared decision-making</p><p><b>code</b>: <span title="Codes:{https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes A_OFFER_GEN}">Consider PSA after shared decision-making</span></p><blockquote><p><b>action</b></p><blockquote><p><b>id</b></p>psa-1-sdm-action</blockquote><p><b>textEquivalent</b>: Discuss the benefits and harms of PSA screening with the patient</p><p><b>resource</b>: <a href="Bundle-psa-1-response.html#urn-uuid-5ea3e2e1-fef8-5c08-8257-78673db28594">CommunicationRequest: status = active</a></p></blockquote><blockquote><p><b>action</b></p><p><b>textEquivalent</b>: PSA test, if the patient chooses to be screened</p><h3>RelatedActions</h3><table class="grid"><tr><td style="display: none">-</td><td><b>ActionId</b></td><td><b>Relationship</b></td></tr><tr><td style="display: none">*</td><td>psa-1-sdm-action</td><td>After End</td></tr></table><p><b>resource</b>: <a href="Bundle-psa-1-response.html#urn-uuid-0939cd05-4f3e-5595-907f-17c6a596f0f7">ServiceRequest Prostate specific Ag [Mass/volume] in Serum or Plasma</a></p></blockquote></blockquote></div>
+        </text>
+        <identifier>
+          <value value="psa-1-pss-id"/>
+        </identifier>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetRecommendations"/>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetScreeningRecommendations"/>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations"/>
+        <groupIdentifier>
+          <value value="psa-1-pss-id"/>
+        </groupIdentifier>
+        <status value="active"/>
+        <intent value="proposal"/>
+        <subject>
+          <reference value="urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"/>
+        </subject>
+        <authoredOn value="2026-12-01T09:00:01+01:00"/>
+        <action>
+          <title value="PSA screening"/>
+          <description value="Consider PSA after shared decision-making"/>
+          <code>
+            <coding>
+              <system value="https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes"/>
+              <code value="A_OFFER_GEN"/>
+              <display value="Consider PSA after shared decision-making"/>
+            </coding>
+          </code>
+          <action id="psa-1-sdm-action">
+            <textEquivalent value="Discuss the benefits and harms of PSA screening with the patient"/>
+            <resource>
+              <reference value="urn:uuid:5ea3e2e1-fef8-5c08-8257-78673db28594"/>
+            </resource>
+          </action>
+          <action>
+            <textEquivalent value="PSA test, if the patient chooses to be screened"/>
+            <relatedAction>
+              <actionId value="psa-1-sdm-action"/>
+              <relationship value="after-end"/>
+            </relatedAction>
+            <resource>
+              <reference value="urn:uuid:0939cd05-4f3e-5595-907f-17c6a596f0f7"/>
+            </resource>
+          </action>
+        </action>
+      </RequestGroup>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"/>
+    <resource>
+      <Patient>
+        <id value="psa-1-patient"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSPatient"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Patient_psa-1-patient"> </a><p class="res-header-id"><b>Generated Narrative: Patient psa-1-patient</b></p><a name="psa-1-patient"> </a><a name="hcpsa-1-patient"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSPatient.html">PSS anonymised Patient</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;"> Male, DoB Unknown</p><hr/><table class="grid"><tr><td style="background-color: #f3f5da" title="Record is active">Active:</td><td>true</td><td style="background-color: #f3f5da" title="Known status of Patient">Deceased:</td><td colspan="3">false</td></tr><tr><td style="background-color: #f3f5da" title="The approximate, relevant age of the patient at the time of the search."><a href="StructureDefinition-PSSRelevantAge.html">PSS Relevant Patient Age</a></td><td colspan="3">55 years<span style="background: LightGoldenRodYellow"> (Details: UCUM  codea = 'a')</span></td></tr></table></div>
+        </text>
+        <extension url="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRelevantAge">
+          <valueAge>
+            <value value="55"/>
+            <unit value="years"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="a"/>
+          </valueAge>
+        </extension>
+        <active value="true"/>
+        <name>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="masked"/>
+          </extension>
+        </name>
+        <gender value="male"/>
+        <deceasedBoolean value="false"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:5ea3e2e1-fef8-5c08-8257-78673db28594"/>
+    <resource>
+      <CommunicationRequest>
+        <id value="psa-1-sdm"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseCommunicationRequest"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="CommunicationRequest_psa-1-sdm"> </a><p class="res-header-id"><b>Generated Narrative: CommunicationRequest psa-1-sdm</b></p><a name="psa-1-sdm"> </a><a name="hcpsa-1-sdm"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseCommunicationRequest.html">PSS Response Communication Request</a></p></div><p><b>status</b>: Active</p><p><b>subject</b>: <a href="Bundle-psa-1-request.html#urn-uuid-75dea8ef-d167-53f0-860b-fa5e17f7f2e2"> Male, DoB Unknown</a></p><h3>Payloads</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Content[x]</b></td></tr><tr><td style="display: none">*</td><td>Average risk, aged 55 to 69: discuss the benefits and harms of PSA screening with the patient. Consider a PSA test if the patient chooses to be screened.</td></tr></table></div>
+        </text>
+        <status value="active"/>
+        <subject>
+          <reference value="urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"/>
+        </subject>
+        <payload>
+          <contentString value="Average risk, aged 55 to 69: discuss the benefits and harms of PSA screening with the patient. Consider a PSA test if the patient chooses to be screened."/>
+        </payload>
+      </CommunicationRequest>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:0939cd05-4f3e-5595-907f-17c6a596f0f7"/>
+    <resource>
+      <ServiceRequest>
+        <id value="psa-1-psa-test"/>
+        <meta>
+          <profile value="https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSResponseServiceRequest"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="ServiceRequest_psa-1-psa-test"> </a><p class="res-header-id"><b>Generated Narrative: ServiceRequest psa-1-psa-test</b></p><a name="psa-1-psa-test"> </a><a name="hcpsa-1-psa-test"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-PSSResponseServiceRequest.html">PSS Response Service Request</a></p></div><p><b>instantiatesCanonical</b>: <a href="PlanDefinition-GetPSARecommendations.html">Get PSA Screening Recommendations</a></p><p><b>status</b>: Active</p><p><b>intent</b>: Option</p><p><b>code</b>: <span title="Codes:{http://loinc.org 2857-1}">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href="Bundle-psa-1-request.html#urn-uuid-75dea8ef-d167-53f0-860b-fa5e17f7f2e2"> Male, DoB Unknown</a></p></div>
+        </text>
+        <instantiatesCanonical value="https://www.ehealth.fgov.be/standards/fhir/pss/PlanDefinition/GetPSARecommendations"/>
+        <status value="active"/>
+        <intent value="option"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="2857-1"/>
+            <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:75dea8ef-d167-53f0-860b-fa5e17f7f2e2"/>
+        </subject>
+      </ServiceRequest>
+    </resource>
+  </entry>
+</Bundle>

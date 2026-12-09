@@ -1,0 +1,854 @@
+PrescriptionSearchSupport : Validation Results
+=========================================
+
+err = 3, warn = 10, info = 122, broken links = 7
+IG Publisher Version: 3.0.9
+Generated Tue Dec 08 15:43:04 UTC 2026. FHIR version 4.0.1 for hl7.fhir.be.pss#1.1.0 (canonical = https://www.ehealth.fgov.be/standards/fhir/pss)
+ Build Errors : 10 / 4 / 0
+ /work/fsh-generated/resources/AllergyIntolerance-30551ce1-5a28-4356-b684-2e639094ad02 : 0 / 0 / 1
+ /work/fsh-generated/resources/Bundle-alternative-request-bundle : 0 / 0 / 5
+ /work/fsh-generated/resources/Bundle-any-service-no-consent-response-response : 0 / 3 / 8
+ /work/fsh-generated/resources/Bundle-getdatatocollect-a-data : 0 / 0 / 12
+ /work/fsh-generated/resources/Bundle-getdatatocollect-a-response : 0 / 7 / 15
+ /work/fsh-generated/resources/Bundle-getrecommendations-a-data : 0 / 2 / 15
+ /work/fsh-generated/resources/Bundle-getrecommendations-a-response : 0 / 5 / 16
+ /work/fsh-generated/resources/Bundle-getrecommendations-data3 : 0 / 2 / 9
+ /work/fsh-generated/resources/Bundle-getrecommendations-r-response : 0 / 4 / 11
+ /work/fsh-generated/resources/Bundle-no-response-response : 0 / 0 / 6
+ /work/fsh-generated/resources/Bundle-psa-1-request : 0 / 1 / 8
+ /work/fsh-generated/resources/Bundle-psa-1-response : 0 / 0 / 10
+ /work/fsh-generated/resources/Bundle-psa-2-request : 0 / 2 / 10
+ /work/fsh-generated/resources/Bundle-psa-2-response : 0 / 0 / 8
+ /work/fsh-generated/resources/Bundle-psa-3-request : 0 / 1 / 8
+ /work/fsh-generated/resources/Bundle-psa-3-response : 0 / 0 / 8
+ /work/fsh-generated/resources/Bundle-psa-4-request : 0 / 2 / 10
+ /work/fsh-generated/resources/Bundle-psa-4-response : 0 / 0 / 8
+ /work/fsh-generated/resources/Bundle-psa-5-request : 0 / 2 / 10
+ /work/fsh-generated/resources/Bundle-psa-5-response : 0 / 0 / 8
+ /work/fsh-generated/resources/Bundle-psa-6-request : 0 / 1 / 10
+ /work/fsh-generated/resources/Bundle-psa-6-response : 0 / 0 / 5
+ /work/fsh-generated/resources/Bundle-psa-7-request : 0 / 1 / 8
+ /work/fsh-generated/resources/Bundle-psa-7-response : 0 / 0 / 5
+ /work/fsh-generated/resources/Bundle-psa-8-request : 0 / 1 / 8
+ /work/fsh-generated/resources/Bundle-psa-8-response : 0 / 0 / 5
+ /work/fsh-generated/resources/Bundle-radiology-feedback : 0 / 0 / 9
+ /work/fsh-generated/resources/Bundle-radiology-getdiagnoses : 0 / 2 / 8
+ /work/fsh-generated/resources/Bundle-radiology-getdiagnoses-response : 0 / 5 / 19
+ /work/fsh-generated/resources/CapabilityStatement-PSSProviderCapabilityStatement : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSBundleTags : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSFeedbackCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSPSAScreeningOutcomes : 0 / 2 / 4
+ /work/fsh-generated/resources/CodeSystem-PSSQSIConditions : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSQSIProcedures : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSRatingTypes : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSScreeningCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSaFeedbackReasons : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-PSSrFeedbackReasons : 0 / 0 / 1
+ /work/fsh-generated/resources/CodeSystem-pss-exception-codes : 0 / 0 / 1
+ /work/fsh-generated/resources/CommunicationRequest-1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2 : 0 / 0 / 4
+ /work/fsh-generated/resources/CommunicationRequest-30551ce1-5a28-4356-b684-1e639094dd22 : 0 / 0 / 1
+ /work/fsh-generated/resources/CommunicationRequest-psa-1-sdm : 0 / 0 / 1
+ /work/fsh-generated/resources/CommunicationRequest-psa-3-advice : 0 / 0 / 1
+ /work/fsh-generated/resources/CommunicationRequest-psa-4-advice : 0 / 0 / 1
+ /work/fsh-generated/resources/CommunicationRequest-psa-5-advice : 0 / 0 / 1
+ /work/fsh-generated/resources/Condition-287e8fe2-3e83-44bd-92e7-962bc90b6d67 : 0 / 1 / 1
+ /work/fsh-generated/resources/Condition-30551ce1-5a28-4356-b684-2e639094ad01 : 0 / 0 / 1
+ /work/fsh-generated/resources/Condition-30551ce1-5a28-4356-b684-4e639094ad11 : 0 / 1 / 1
+ /work/fsh-generated/resources/Condition-5f3aafb8-643c-4ed5-ad54-199939e7b2d1 : 0 / 1 / 1
+ /work/fsh-generated/resources/Condition-72d3ced6-5133-4042-931e-04284c9f4283 : 0 / 1 / 1
+ /work/fsh-generated/resources/Condition-b90ca57a-1ae5-4ff6-8dce-48488660ea65 : 0 / 1 / 1
+ /work/fsh-generated/resources/Condition-psa-6-prostate-cancer : 0 / 0 / 1
+ /work/fsh-generated/resources/Condition-pss-30551ce1-5a28-4356-b684-4e639094ad11 : 0 / 1 / 1
+ /work/fsh-generated/resources/ImplementationGuide-hl7.fhir.be.pss : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ac23 : 0 / 1 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad24 : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad25 : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad26 : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad29 : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-2e639094ad12 : 0 / 0 / 1
+ /work/fsh-generated/resources/MedicationRequest-alternative-request : 0 / 0 / 1
+ /work/fsh-generated/resources/Observation-ataxia : 0 / 1 / 1
+ /work/fsh-generated/resources/Observation-psa-1-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-2-psa-result : 0 / 1 / 1
+ /work/fsh-generated/resources/Observation-psa-2-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-3-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-4-psa-result : 0 / 1 / 1
+ /work/fsh-generated/resources/Observation-psa-4-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-5-psa-result : 0 / 1 / 1
+ /work/fsh-generated/resources/Observation-psa-5-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-6-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-7-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/Observation-psa-8-risk-factors : 0 / 1 / 3
+ /work/fsh-generated/resources/OperationDefinition-feedback : 0 / 0 / 1
+ /work/fsh-generated/resources/Parameters-psa-1-apply : 0 / 3 / 10
+ /work/fsh-generated/resources/Parameters-psa-2-apply : 0 / 5 / 12
+ /work/fsh-generated/resources/Parameters-psa-3-apply : 0 / 3 / 10
+ /work/fsh-generated/resources/Parameters-psa-4-apply : 0 / 5 / 12
+ /work/fsh-generated/resources/Parameters-psa-5-apply : 0 / 5 / 12
+ /work/fsh-generated/resources/Parameters-psa-6-apply : 0 / 4 / 12
+ /work/fsh-generated/resources/Parameters-psa-7-apply : 0 / 3 / 10
+ /work/fsh-generated/resources/Parameters-psa-8-apply : 0 / 3 / 10
+ /work/fsh-generated/resources/Patient-30551ce1-5a28-4356-b684-2e639094ad48 : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-30551ce1-5a28-4356-b684-3e639094ad48 : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-1-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-2-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-3-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-4-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-5-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-6-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-7-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/Patient-psa-8-patient : 0 / 0 / 1
+ /work/fsh-generated/resources/PlanDefinition-GetDataToCollect : 0 / 0 / 1
+ /work/fsh-generated/resources/PlanDefinition-GetDiagnoses : 0 / 0 / 1
+ /work/fsh-generated/resources/PlanDefinition-GetPSAScreeningRecommendation : 0 / 0 / 2
+ /work/fsh-generated/resources/PlanDefinition-GetRecommendations : 0 / 0 / 1
+ /work/fsh-generated/resources/Questionnaire-26491cef-c5c7-4c5f-b10b-839e938f6b3e : 0 / 2 / 1
+ /work/fsh-generated/resources/Questionnaire-30551ce1-5a28-4356-b684-2e639094ad4c : 0 / 7 / 9
+ /work/fsh-generated/resources/QuestionnaireResponse-30551ce1-5a28-4356-b684-2e639094ac02 : 0 / 2 / 1
+ /work/fsh-generated/resources/QuestionnaireResponse-qr-consent-example : 0 / 2 / 1
+ /work/fsh-generated/resources/RequestGroup-26491cef-c5c7-4c5f-b10b-839e938f6b3c : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-30551ce1-5a28-4356-b684-3e639094ad08 : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-getdatatocollect-a-response-group : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-getrecommendations-a-response-group : 0 / 4 / 1
+ /work/fsh-generated/resources/RequestGroup-getrecommendations-r-response-1 : 0 / 1 / 1
+ /work/fsh-generated/resources/RequestGroup-no-response-group : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-psa-1-response-group : 0 / 0 / 2
+ /work/fsh-generated/resources/RequestGroup-psa-2-response-group : 0 / 0 / 2
+ /work/fsh-generated/resources/RequestGroup-psa-3-response-group : 0 / 0 / 2
+ /work/fsh-generated/resources/RequestGroup-psa-4-response-group : 0 / 0 / 2
+ /work/fsh-generated/resources/RequestGroup-psa-5-response-group : 0 / 0 / 2
+ /work/fsh-generated/resources/RequestGroup-psa-6-response-group : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-psa-7-response-group : 0 / 0 / 1
+ /work/fsh-generated/resources/RequestGroup-psa-8-response-group : 0 / 0 / 1
+ /work/fsh-generated/resources/SearchParameter-requestgroup-action : 0 / 0 / 1
+ /work/fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639044ad77 : 0 / 1 / 1
+ /work/fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639094ad22 : 0 / 1 / 1
+ /work/fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639094ad23 : 0 / 1 / 1
+ /work/fsh-generated/resources/ServiceRequest-ct-head-wo-iv-contrast : 0 / 1 / 1
+ /work/fsh-generated/resources/ServiceRequest-psa-1-psa-test : 0 / 0 / 1
+ /work/fsh-generated/resources/ServiceRequest-psa-2-psa-test : 0 / 0 / 1
+ /work/fsh-generated/resources/ServiceRequest-pss-ct-head-wo-iv-contrast : 0 / 1 / 1
+ /work/fsh-generated/resources/StructureDefinition-AnswerOptionAdditionalCode : 0 / 1 / 1
+ /work/fsh-generated/resources/StructureDefinition-CodeValueSet : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-FeedbackTask : 0 / 0 / 2
+ /work/fsh-generated/resources/StructureDefinition-PSSConsentModel : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSDataAcquisitionForm : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSFeedbackBundle : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSFeedbackModel : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSMedicationRequest : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSPatient : 0 / 0 / 3
+ /work/fsh-generated/resources/StructureDefinition-PSSQuestionnaireTask : 0 / 0 / 2
+ /work/fsh-generated/resources/StructureDefinition-PSSRelevantAge : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSRequest : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSRequestBundle : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSResponse : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSResponseBundle : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSResponseCommunicationRequest : 0 / 0 / 3
+ /work/fsh-generated/resources/StructureDefinition-PSSResponseMedicationRequest : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSResponseRequestGroup : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSResponseServiceRequest : 0 / 0 / 1
+ /work/fsh-generated/resources/StructureDefinition-PSSStructuredRating : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-1cdd5aab-1d4d-4965-bbe1-c851698d07f0 : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-26491cef-c5c7-4c5f-b10b-839e938f6b3d : 0 / 1 / 1
+ /work/fsh-generated/resources/Task-30551ce1-5a28-4356-b684-11ef43a67755 : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-30551ce1-5a28-4356-b684-3e639094ad11 : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-54aad964-ad8a-4985-8ff1-3b09d707ee1e : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-alternative-request-task : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-cfdfee5b-1db1-43fe-af72-4ea54b4e1a16 : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-db2698ba-cd0b-4c08-b57c-868ab5b95af6 : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-green : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-green-a : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-green-r : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-orange-a : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-orange-r : 0 / 0 / 1
+ /work/fsh-generated/resources/Task-task-accepted-other-r : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-BacterialCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-CandidaCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-ChlamydiaCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-CompromisedImmuneSystemCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-GonokokCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-MycoplasmaCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-OncologyPatientCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-OtherCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSFeedbackCodesVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSFeedbackReasonsVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSPSARiskFactorsVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSPSAScreeningOutcomesVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSPSATestVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSProstateTumourVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PSSRatingTypesVS : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-PregnancyCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-TrichomonasCodes : 0 / 0 / 1
+ /work/fsh-generated/resources/ValueSet-pss-exception-valueset : 0 / 1 / 1
+</table>
+
+== n/a ==
+ERROR: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/work): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the ci-build will refuse to build an IG that has these
+WARNING: ImplementationGuide.url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
+ERROR: There are multiple resources with the same title [PSS Feedback Codes].  This is not allowed because it produces duplicate entries in the table of contents.
+ERROR: There are multiple resources with the same title [PSS PSA Screening Outcomes].  This is not allowed because it produces duplicate entries in the table of contents.
+WARNING: /work/output/en/antimicrobiology.html: The html source has duplicate element ids: ent0002,ent0003,ent0004,ent0006,lnk5,lnk7,lnk8. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/p/a at Line 163, column 47: The link 'full-ig.zip' for "here" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 171, column 7: The link 'definitions.xml.zip' for "XML" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 176, column 7: The link 'definitions.json.zip' for "JSON" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 181, column 7: The link 'definitions.ttl.zip' for "Turtle" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 189, column 7: The link 'examples.xml.zip' for "XML" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 194, column 7: The link 'examples.json.zip' for "JSON" cannot be resolved
+ERROR: en/downloads.html#/html/body/div/div/div/div/div/div/table/tbody/tr/td/a at Line 199, column 7: The link 'examples.ttl.zip' for "Turtle" cannot be resolved
+WARNING: /work/output/en/radiology.html: The html source has duplicate element ids: ent0002,ent0003,ent0004,ent0006,lnk5,lnk7,lnk8. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+WARNING: 5: The HTML fragment 'expansion-params.xhtml' is not included anywhere in the produced implementation guide
+
+
+== fsh-generated/resources/AllergyIntolerance-30551ce1-5a28-4356-b684-2e639094ad02.json ==
+
+
+== fsh-generated/resources/Bundle-alternative-request-bundle.json ==
+INFORMATION: Bundle/alternative-request-bundle: Bundle.entry[0].resource/*MedicationRequest/alternative-request*/.subject: The URL 'Patient/30551ce1-5a28-4356-b684-2e639094ad48' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+
+
+== fsh-generated/resources/Bundle-any-service-no-consent-response-response.json ==
+WARNING: Bundle/any-service-no-consent-response-response: Bundle.entry[1].resource/*Task/26491cef-c5c7-4c5f-b10b-839e938f6b3d*/.input[0].value.ofType(canonical): There are multiple different potential matches for the url 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '1.1.0', found versions: 1.1.0 (from hl7.fhir.be.pss#1.1.0), 2025 (from hl7.fhir.be.pss#1.1.0). Suggested fix: change the canonical reference from 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire' to 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire|1.1.0'
+
+
+== fsh-generated/resources/Bundle-getdatatocollect-a-data.json ==
+INFORMATION: Bundle/getdatatocollect-a-data: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-data: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-data: Bundle.entry[3]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Bundle-getdatatocollect-a-response.json ==
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[0].answerOption[0].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[0].answerOption[1].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[0].answerOption[2].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[2].answerOption[0].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[2].answerOption[1].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[2].answerOption[2].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getdatatocollect-a-response: Bundle.entry[2].resource/*Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c*/.item[2].answerOption[3].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Bundle-getrecommendations-a-data.json ==
+INFORMATION: Bundle/getrecommendations-a-data: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getrecommendations-a-data: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getrecommendations-a-data: Bundle.entry[3]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getrecommendations-a-data: Bundle.entry[4]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Bundle-getrecommendations-a-response.json ==
+INFORMATION: Bundle/getrecommendations-a-response: Bundle.entry[0].resource/*RequestGroup/getrecommendations-a-response-group*/.action[0].action[2].action[1].resource: The URL 'MedicationRequest/30551ce1-5a28-4356-b684-1e639094ad25' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+
+
+== fsh-generated/resources/Bundle-getrecommendations-data3.json ==
+INFORMATION: Bundle/getrecommendations-data3: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/getrecommendations-data3: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Bundle-getrecommendations-r-response.json ==
+
+
+== fsh-generated/resources/Bundle-no-response-response.json ==
+
+
+== fsh-generated/resources/Bundle-psa-1-request.json ==
+INFORMATION: Bundle/psa-1-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-1-request: Bundle.entry[1].resource/*Observation/psa-1-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-1-request: Bundle.entry[1].resource/*Observation/psa-1-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-1-response.json ==
+INFORMATION: Bundle/psa-1-response: Bundle.entry[0].resource/*RequestGroup/psa-1-response-group*/.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-2-request.json ==
+INFORMATION: Bundle/psa-2-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-2-request: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-2-request: Bundle.entry[2].resource/*Observation/psa-2-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-2-request: Bundle.entry[2].resource/*Observation/psa-2-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-2-response.json ==
+INFORMATION: Bundle/psa-2-response: Bundle.entry[0].resource/*RequestGroup/psa-2-response-group*/.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-3-request.json ==
+INFORMATION: Bundle/psa-3-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-3-request: Bundle.entry[1].resource/*Observation/psa-3-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-3-request: Bundle.entry[1].resource/*Observation/psa-3-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-3-response.json ==
+INFORMATION: Bundle/psa-3-response: Bundle.entry[0].resource/*RequestGroup/psa-3-response-group*/.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-4-request.json ==
+INFORMATION: Bundle/psa-4-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-4-request: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-4-request: Bundle.entry[2].resource/*Observation/psa-4-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-4-request: Bundle.entry[2].resource/*Observation/psa-4-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-4-response.json ==
+INFORMATION: Bundle/psa-4-response: Bundle.entry[0].resource/*RequestGroup/psa-4-response-group*/.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-5-request.json ==
+INFORMATION: Bundle/psa-5-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-5-request: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-5-request: Bundle.entry[2].resource/*Observation/psa-5-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-5-request: Bundle.entry[2].resource/*Observation/psa-5-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-5-response.json ==
+INFORMATION: Bundle/psa-5-response: Bundle.entry[0].resource/*RequestGroup/psa-5-response-group*/.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-6-request.json ==
+INFORMATION: Bundle/psa-6-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-6-request: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-6-request: Bundle.entry[2].resource/*Observation/psa-6-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-6-request: Bundle.entry[2].resource/*Observation/psa-6-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-6-response.json ==
+
+
+== fsh-generated/resources/Bundle-psa-7-request.json ==
+INFORMATION: Bundle/psa-7-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-7-request: Bundle.entry[1].resource/*Observation/psa-7-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-7-request: Bundle.entry[1].resource/*Observation/psa-7-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-7-response.json ==
+
+
+== fsh-generated/resources/Bundle-psa-8-request.json ==
+INFORMATION: Bundle/psa-8-request: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/psa-8-request: Bundle.entry[1].resource/*Observation/psa-8-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Bundle/psa-8-request: Bundle.entry[1].resource/*Observation/psa-8-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Bundle-psa-8-response.json ==
+
+
+== fsh-generated/resources/Bundle-radiology-feedback.json ==
+INFORMATION: Bundle/radiology-feedback: Bundle.entry[0].resource/*Task/task-accepted-green-r*/.focus: The URL 'ServiceRequest/30551ce1-5a28-4356-b684-1e639094ad23' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+INFORMATION: Bundle/radiology-feedback: Bundle.entry[1].resource/*Task/task-accepted-orange-r*/.focus: The URL 'ServiceRequest/30551ce1-5a28-4356-b684-1e639094ad23' cannot be resolved unless the fullURL is a RESTFul base URL, or a baseURL has been provided and the Bundle is a batch or transaction
+
+
+== fsh-generated/resources/Bundle-radiology-getdiagnoses.json ==
+INFORMATION: Bundle/radiology-getdiagnoses: Bundle.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Bundle/radiology-getdiagnoses: Bundle.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Bundle-radiology-getdiagnoses-response.json ==
+
+
+== fsh-generated/resources/CapabilityStatement-PSSProviderCapabilityStatement.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSBundleTags.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSFeedbackCodes.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSPSAScreeningOutcomes.json ==
+INFORMATION: CodeSystem/PSSPSAScreeningOutcomes: CodeSystem.property[0]: The type of property 'code' is 'code', but no ValueSet information was found, so the codes will be validated as internal codes
+INFORMATION: CodeSystem/PSSPSAScreeningOutcomes: CodeSystem.property[0]: This property has only a code ('outcomeType') and not a URI, so it has no clearly defined meaning in the terminology ecosystem
+INFORMATION: CodeSystem/PSSPSAScreeningOutcomes: CodeSystem.property[1]: This property has only a code ('decisionPath') and not a URI, so it has no clearly defined meaning in the terminology ecosystem
+WARNING: CodeSystem/PSSPSAScreeningOutcomes: CodeSystem.concept[1].property[0]: The code 'SUPPRESS' is not a valid code in this code system
+WARNING: CodeSystem/PSSPSAScreeningOutcomes: CodeSystem.concept[2].property[0]: The code 'ACTION' is not a valid code in this code system
+
+
+== fsh-generated/resources/CodeSystem-PSSQSIConditions.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSQSIProcedures.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSRatingTypes.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSScreeningCodes.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSaFeedbackReasons.json ==
+
+
+== fsh-generated/resources/CodeSystem-PSSrFeedbackReasons.json ==
+
+
+== fsh-generated/resources/CodeSystem-pss-exception-codes.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-1e6c8c0a-9f7f-4f65-bc16-3a7a5e7b29c2.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-30551ce1-5a28-4356-b684-1e639094dd22.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-psa-1-sdm.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-psa-3-advice.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-psa-4-advice.json ==
+
+
+== fsh-generated/resources/CommunicationRequest-psa-5-advice.json ==
+
+
+== fsh-generated/resources/Condition-287e8fe2-3e83-44bd-92e7-962bc90b6d67.json ==
+
+
+== fsh-generated/resources/Condition-30551ce1-5a28-4356-b684-2e639094ad01.json ==
+
+
+== fsh-generated/resources/Condition-30551ce1-5a28-4356-b684-4e639094ad11.json ==
+
+
+== fsh-generated/resources/Condition-5f3aafb8-643c-4ed5-ad54-199939e7b2d1.json ==
+
+
+== fsh-generated/resources/Condition-72d3ced6-5133-4042-931e-04284c9f4283.json ==
+
+
+== fsh-generated/resources/Condition-b90ca57a-1ae5-4ff6-8dce-48488660ea65.json ==
+
+
+== fsh-generated/resources/Condition-psa-6-prostate-cancer.json ==
+
+
+== fsh-generated/resources/Condition-pss-30551ce1-5a28-4356-b684-4e639094ad11.json ==
+
+
+== fsh-generated/resources/ImplementationGuide-hl7.fhir.be.pss.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ac23.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad24.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad25.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad26.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-1e639094ad29.json ==
+
+
+== fsh-generated/resources/MedicationRequest-30551ce1-5a28-4356-b684-2e639094ad12.json ==
+
+
+== fsh-generated/resources/MedicationRequest-alternative-request.json ==
+
+
+== fsh-generated/resources/Observation-ataxia.json ==
+
+
+== fsh-generated/resources/Observation-psa-1-risk-factors.json ==
+INFORMATION: Observation/psa-1-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-1-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-2-psa-result.json ==
+
+
+== fsh-generated/resources/Observation-psa-2-risk-factors.json ==
+INFORMATION: Observation/psa-2-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-2-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-3-risk-factors.json ==
+INFORMATION: Observation/psa-3-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-3-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-4-psa-result.json ==
+
+
+== fsh-generated/resources/Observation-psa-4-risk-factors.json ==
+INFORMATION: Observation/psa-4-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-4-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-5-psa-result.json ==
+
+
+== fsh-generated/resources/Observation-psa-5-risk-factors.json ==
+INFORMATION: Observation/psa-5-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-5-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-6-risk-factors.json ==
+INFORMATION: Observation/psa-6-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-6-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-7-risk-factors.json ==
+INFORMATION: Observation/psa-7-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-7-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/Observation-psa-8-risk-factors.json ==
+INFORMATION: Observation/psa-8-risk-factors: Observation.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Observation/psa-8-risk-factors: Observation.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/OperationDefinition-feedback.json ==
+
+
+== fsh-generated/resources/Parameters-psa-1-apply.json ==
+INFORMATION: Parameters/psa-1-apply: Parameters.parameter[1].resource/*Bundle/psa-1-request*/.entry[1].resource/*Observation/psa-1-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-1-apply: Parameters.parameter[1].resource/*Bundle/psa-1-request*/.entry[1].resource/*Observation/psa-1-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-1-apply: Parameters.parameter[1].resource/*Bundle/psa-1-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-2-apply.json ==
+INFORMATION: Parameters/psa-2-apply: Parameters.parameter[1].resource/*Bundle/psa-2-request*/.entry[2].resource/*Observation/psa-2-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-2-apply: Parameters.parameter[1].resource/*Bundle/psa-2-request*/.entry[2].resource/*Observation/psa-2-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-2-apply: Parameters.parameter[1].resource/*Bundle/psa-2-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Parameters/psa-2-apply: Parameters.parameter[1].resource/*Bundle/psa-2-request*/.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-3-apply.json ==
+INFORMATION: Parameters/psa-3-apply: Parameters.parameter[1].resource/*Bundle/psa-3-request*/.entry[1].resource/*Observation/psa-3-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-3-apply: Parameters.parameter[1].resource/*Bundle/psa-3-request*/.entry[1].resource/*Observation/psa-3-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-3-apply: Parameters.parameter[1].resource/*Bundle/psa-3-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-4-apply.json ==
+INFORMATION: Parameters/psa-4-apply: Parameters.parameter[1].resource/*Bundle/psa-4-request*/.entry[2].resource/*Observation/psa-4-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-4-apply: Parameters.parameter[1].resource/*Bundle/psa-4-request*/.entry[2].resource/*Observation/psa-4-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-4-apply: Parameters.parameter[1].resource/*Bundle/psa-4-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Parameters/psa-4-apply: Parameters.parameter[1].resource/*Bundle/psa-4-request*/.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-5-apply.json ==
+INFORMATION: Parameters/psa-5-apply: Parameters.parameter[1].resource/*Bundle/psa-5-request*/.entry[2].resource/*Observation/psa-5-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-5-apply: Parameters.parameter[1].resource/*Bundle/psa-5-request*/.entry[2].resource/*Observation/psa-5-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-5-apply: Parameters.parameter[1].resource/*Bundle/psa-5-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Parameters/psa-5-apply: Parameters.parameter[1].resource/*Bundle/psa-5-request*/.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-6-apply.json ==
+INFORMATION: Parameters/psa-6-apply: Parameters.parameter[1].resource/*Bundle/psa-6-request*/.entry[2].resource/*Observation/psa-6-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-6-apply: Parameters.parameter[1].resource/*Bundle/psa-6-request*/.entry[2].resource/*Observation/psa-6-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-6-apply: Parameters.parameter[1].resource/*Bundle/psa-6-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Parameters/psa-6-apply: Parameters.parameter[1].resource/*Bundle/psa-6-request*/.entry[2]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-7-apply.json ==
+INFORMATION: Parameters/psa-7-apply: Parameters.parameter[1].resource/*Bundle/psa-7-request*/.entry[1].resource/*Observation/psa-7-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-7-apply: Parameters.parameter[1].resource/*Bundle/psa-7-request*/.entry[1].resource/*Observation/psa-7-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-7-apply: Parameters.parameter[1].resource/*Bundle/psa-7-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Parameters-psa-8-apply.json ==
+INFORMATION: Parameters/psa-8-apply: Parameters.parameter[1].resource/*Bundle/psa-8-request*/.entry[1].resource/*Observation/psa-8-risk-factors*/.code: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-8-apply: Parameters.parameter[1].resource/*Bundle/psa-8-request*/.entry[1].resource/*Observation/psa-8-risk-factors*/.value.ofType(CodeableConcept): Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+INFORMATION: Parameters/psa-8-apply: Parameters.parameter[1].resource/*Bundle/psa-8-request*/.entry[1]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSRequestBundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/Patient-30551ce1-5a28-4356-b684-2e639094ad48.json ==
+
+
+== fsh-generated/resources/Patient-30551ce1-5a28-4356-b684-3e639094ad48.json ==
+
+
+== fsh-generated/resources/Patient-psa-1-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-2-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-3-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-4-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-5-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-6-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-7-patient.json ==
+
+
+== fsh-generated/resources/Patient-psa-8-patient.json ==
+
+
+== fsh-generated/resources/PlanDefinition-GetDataToCollect.json ==
+
+
+== fsh-generated/resources/PlanDefinition-GetDiagnoses.json ==
+
+
+== fsh-generated/resources/PlanDefinition-GetPSAScreeningRecommendation.json ==
+INFORMATION: PlanDefinition/GetPSAScreeningRecommendation: PlanDefinition.action[0].input[3].codeFilter[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes|1.1.0
+
+
+== fsh-generated/resources/PlanDefinition-GetRecommendations.json ==
+
+
+== fsh-generated/resources/Questionnaire-26491cef-c5c7-4c5f-b10b-839e938f6b3e.json ==
+
+
+== fsh-generated/resources/Questionnaire-30551ce1-5a28-4356-b684-2e639094ad4c.json ==
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#BE for language(s) 'nl-BE'. The display is 'Belgium' which is a valid display for the default language
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[0].answerOption[0].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[0].answerOption[1].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[0].answerOption[2].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[2].answerOption[0].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[2].answerOption[1].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[2].answerOption[2].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+INFORMATION: Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c: Questionnaire.item[2].answerOption[3].extension[0]: This element does not match any known slice defined in the profile https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+
+== fsh-generated/resources/QuestionnaireResponse-30551ce1-5a28-4356-b684-2e639094ac02.json ==
+
+
+== fsh-generated/resources/QuestionnaireResponse-qr-consent-example.json ==
+WARNING: QuestionnaireResponse/qr-consent-example: QuestionnaireResponse.questionnaire: There are multiple different potential matches for the url 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '1.1.0', found versions: 1.1.0 (from hl7.fhir.be.pss#1.1.0), 2025 (from hl7.fhir.be.pss#1.1.0). Suggested fix: change the canonical reference from 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire' to 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire|1.1.0'
+
+
+== fsh-generated/resources/RequestGroup-26491cef-c5c7-4c5f-b10b-839e938f6b3c.json ==
+
+
+== fsh-generated/resources/RequestGroup-30551ce1-5a28-4356-b684-3e639094ad08.json ==
+
+
+== fsh-generated/resources/RequestGroup-getdatatocollect-a-response-group.json ==
+
+
+== fsh-generated/resources/RequestGroup-getrecommendations-a-response-group.json ==
+
+
+== fsh-generated/resources/RequestGroup-getrecommendations-r-response-1.json ==
+
+
+== fsh-generated/resources/RequestGroup-no-response-group.json ==
+
+
+== fsh-generated/resources/RequestGroup-psa-1-response-group.json ==
+INFORMATION: RequestGroup/psa-1-response-group: RequestGroup.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/RequestGroup-psa-2-response-group.json ==
+INFORMATION: RequestGroup/psa-2-response-group: RequestGroup.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/RequestGroup-psa-3-response-group.json ==
+INFORMATION: RequestGroup/psa-3-response-group: RequestGroup.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/RequestGroup-psa-4-response-group.json ==
+INFORMATION: RequestGroup/psa-4-response-group: RequestGroup.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/RequestGroup-psa-5-response-group.json ==
+INFORMATION: RequestGroup/psa-5-response-group: RequestGroup.action[0].code[0]: Reference to experimental CodeSystem https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSPSAScreeningOutcomes|1.1.0
+
+
+== fsh-generated/resources/RequestGroup-psa-6-response-group.json ==
+
+
+== fsh-generated/resources/RequestGroup-psa-7-response-group.json ==
+
+
+== fsh-generated/resources/RequestGroup-psa-8-response-group.json ==
+
+
+== fsh-generated/resources/SearchParameter-requestgroup-action.json ==
+
+
+== fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639044ad77.json ==
+
+
+== fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639094ad22.json ==
+
+
+== fsh-generated/resources/ServiceRequest-30551ce1-5a28-4356-b684-1e639094ad23.json ==
+
+
+== fsh-generated/resources/ServiceRequest-ct-head-wo-iv-contrast.json ==
+
+
+== fsh-generated/resources/ServiceRequest-psa-1-psa-test.json ==
+
+
+== fsh-generated/resources/ServiceRequest-psa-2-psa-test.json ==
+
+
+== fsh-generated/resources/ServiceRequest-pss-ct-head-wo-iv-contrast.json ==
+
+
+== fsh-generated/resources/StructureDefinition-AnswerOptionAdditionalCode.json ==
+
+
+== fsh-generated/resources/StructureDefinition-CodeValueSet.json ==
+
+
+== fsh-generated/resources/StructureDefinition-FeedbackTask.json ==
+INFORMATION: StructureDefinition/FeedbackTask: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
+
+
+== fsh-generated/resources/StructureDefinition-PSSConsentModel.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSDataAcquisitionForm.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSFeedbackBundle.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSFeedbackModel.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSMedicationRequest.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSPatient.json ==
+INFORMATION: StructureDefinition.snapshot.element[23].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/data-absent-reason to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.1.0 (hl7.fhir.uv.extensions.r4#5.1.0), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.differential.element[4].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/data-absent-reason to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.1.0 (hl7.fhir.uv.extensions.r4#5.1.0), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+
+
+== fsh-generated/resources/StructureDefinition-PSSQuestionnaireTask.json ==
+INFORMATION: StructureDefinition.snapshot.element[12].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/request-doNotPerform to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.1.0 (hl7.fhir.uv.extensions.r4#5.1.0), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+
+
+== fsh-generated/resources/StructureDefinition-PSSRelevantAge.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSRequest.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSRequestBundle.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponse.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponseBundle.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponseCommunicationRequest.json ==
+INFORMATION: StructureDefinition.snapshot.element[8].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/workflow-instantiatesCanonical to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition/PSSResponseCommunicationRequest: CommunicationRequest.extension: The extension http://hl7.org/fhir/StructureDefinition/workflow-instantiatesCanonical|5.4.1 is deprecated with the note: 'Replaced by [[[http://hl7.org/fhir/StructureDefinition/workflow-generatedFrom]]], [[[http://hl7.org/fhir/StructureDefinition/workflow-compliesWith]]] or [[[http://hl7.org/fhir/StructureDefinition/workflow-adheresTo]]]'
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponseMedicationRequest.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponseRequestGroup.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSResponseServiceRequest.json ==
+
+
+== fsh-generated/resources/StructureDefinition-PSSStructuredRating.json ==
+
+
+== fsh-generated/resources/Task-1cdd5aab-1d4d-4965-bbe1-c851698d07f0.json ==
+
+
+== fsh-generated/resources/Task-26491cef-c5c7-4c5f-b10b-839e938f6b3d.json ==
+WARNING: Task/26491cef-c5c7-4c5f-b10b-839e938f6b3d: Task.input[0].value.ofType(canonical): There are multiple different potential matches for the url 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '1.1.0', found versions: 1.1.0 (from hl7.fhir.be.pss#1.1.0), 2025 (from hl7.fhir.be.pss#1.1.0). Suggested fix: change the canonical reference from 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire' to 'http://openhie.org/fhir/Questionnaire/hiv-case-report-questionnaire|1.1.0'
+
+
+== fsh-generated/resources/Task-30551ce1-5a28-4356-b684-11ef43a67755.json ==
+
+
+== fsh-generated/resources/Task-30551ce1-5a28-4356-b684-3e639094ad11.json ==
+
+
+== fsh-generated/resources/Task-54aad964-ad8a-4985-8ff1-3b09d707ee1e.json ==
+
+
+== fsh-generated/resources/Task-alternative-request-task.json ==
+
+
+== fsh-generated/resources/Task-cfdfee5b-1db1-43fe-af72-4ea54b4e1a16.json ==
+
+
+== fsh-generated/resources/Task-db2698ba-cd0b-4c08-b57c-868ab5b95af6.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-green.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-green-a.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-green-r.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-orange-a.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-orange-r.json ==
+
+
+== fsh-generated/resources/Task-task-accepted-other-r.json ==
+
+
+== fsh-generated/resources/ValueSet-BacterialCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-CandidaCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-ChlamydiaCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-CompromisedImmuneSystemCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-GonokokCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-MycoplasmaCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-OncologyPatientCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-OtherCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSFeedbackCodesVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSFeedbackReasonsVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSPSARiskFactorsVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSPSAScreeningOutcomesVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSPSATestVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSProstateTumourVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PSSRatingTypesVS.json ==
+
+
+== fsh-generated/resources/ValueSet-PregnancyCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-TrichomonasCodes.json ==
+
+
+== fsh-generated/resources/ValueSet-pss-exception-valueset.json ==
+WARNING: ValueSet/pss-exception-valueset: ValueSet: Published value sets SHOULD conform to the ShareableValueSet profile, which says that the element ValueSet.experimental is mandatory, but it is not present
+
+

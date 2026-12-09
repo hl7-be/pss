@@ -1,0 +1,76 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "PSSScreeningCodes",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem PSSScreeningCodes</b></p><a name=\"PSSScreeningCodes\"> </a><a name=\"hcPSSScreeningCodes\"> </a><p>This case-sensitive code system <code>https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">psa-risk-factors<a name=\"PSSScreeningCodes-psa-risk-factors\"> </a></td><td>Prostate cancer risk factors (GP assessment)</td><td>Observation code: the risk factors for prostate cancer the GP has recorded for the patient. The value is one of the risk factor codes, or no_pca_risk_factors.</td></tr><tr><td style=\"white-space:nowrap\">brca2_carrier<a name=\"PSSScreeningCodes-brca2_carrier\"> </a></td><td>BRCA2 carrier</td><td>The patient carries a BRCA2 mutation.</td></tr><tr><td style=\"white-space:nowrap\">fdr_pca_dx_lt60<a name=\"PSSScreeningCodes-fdr_pca_dx_lt60\"> </a></td><td>First-degree relative with prostate cancer diagnosed before 60</td><td>A first-degree relative was diagnosed with prostate cancer before the age of 60.</td></tr><tr><td style=\"white-space:nowrap\">other_pca_risk_factors<a name=\"PSSScreeningCodes-other_pca_risk_factors\"> </a></td><td>Other prostate cancer risk factors</td><td>Other risk factors for prostate cancer, as judged by the GP.</td></tr><tr><td style=\"white-space:nowrap\">no_pca_risk_factors<a name=\"PSSScreeningCodes-no_pca_risk_factors\"> </a></td><td>No prostate cancer risk factors</td><td>The GP has assessed the risk factors and recorded none of the above.</td></tr></table></div>"
+  },
+  "url" : "https://www.ehealth.fgov.be/standards/fhir/pss/CodeSystem/PSSScreeningCodes",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.51.22.2.16.11"
+  }],
+  "version" : "1.1.0",
+  "name" : "PSSScreeningCodes",
+  "title" : "PSS Screening Codes",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-08T15:40:54+00:00",
+  "publisher" : "eHealth Platform",
+  "contact" : [{
+    "name" : "eHealth Platform",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.ehealth.fgov.be/standards/fhir/"
+    },
+    {
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net"
+    }]
+  },
+  {
+    "name" : "Message Structure eHealth",
+    "telecom" : [{
+      "system" : "email",
+      "value" : "support@be-ehealth-standards.atlassian.net",
+      "use" : "work"
+    }]
+  }],
+  "description" : "Codes for screening data that the EHR sends to PSS and that have no code in a standard terminology yet: the GP's assessment of risk factors. Draft seed codes, not verified.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "BE",
+      "display" : "Belgium"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 5,
+  "concept" : [{
+    "code" : "psa-risk-factors",
+    "display" : "Prostate cancer risk factors (GP assessment)",
+    "definition" : "Observation code: the risk factors for prostate cancer the GP has recorded for the patient. The value is one of the risk factor codes, or no_pca_risk_factors."
+  },
+  {
+    "code" : "brca2_carrier",
+    "display" : "BRCA2 carrier",
+    "definition" : "The patient carries a BRCA2 mutation."
+  },
+  {
+    "code" : "fdr_pca_dx_lt60",
+    "display" : "First-degree relative with prostate cancer diagnosed before 60",
+    "definition" : "A first-degree relative was diagnosed with prostate cancer before the age of 60."
+  },
+  {
+    "code" : "other_pca_risk_factors",
+    "display" : "Other prostate cancer risk factors",
+    "definition" : "Other risk factors for prostate cancer, as judged by the GP."
+  },
+  {
+    "code" : "no_pca_risk_factors",
+    "display" : "No prostate cancer risk factors",
+    "definition" : "The GP has assessed the risk factors and recorded none of the above."
+  }]
+}

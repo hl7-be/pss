@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Observation xmlns="http://hl7.org/fhir">
+  <id value="psa-4-psa-result"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Observation psa-4-psa-result</b></p><a name="psa-4-psa-result"> </a><a name="hcpsa-4-psa-result"> </a><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category laboratory}">Laboratory</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 2857-1}">Prostate specific Ag [Mass/volume] in Serum or Plasma</span></p><p><b>subject</b>: <a href="Bundle-psa-4-request.html#urn-uuid-572baaa5-8840-5117-8c69-74a4c61db348"> Male, DoB Unknown</a></p><p><b>effective</b>: 2025-06-10</p><p><b>value</b>: 1.1 ng/mL<span style="background: LightGoldenRodYellow"> (Details: UCUM  codeng/mL = 'ng/mL')</span></p></div>
+  </text>
+  <status value="final"/>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+      <code value="laboratory"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <system value="http://loinc.org"/>
+      <code value="2857-1"/>
+      <display value="Prostate specific Ag [Mass/volume] in Serum or Plasma"/>
+    </coding>
+  </code>
+  <subject>
+    <reference value="urn:uuid:572baaa5-8840-5117-8c69-74a4c61db348"/>
+  </subject>
+  <effectiveDateTime value="2025-06-10"/>
+  <valueQuantity>
+    <value value="1.1"/>
+    <unit value="ng/mL"/>
+    <system value="http://unitsofmeasure.org"/>
+    <code value="ng/mL"/>
+  </valueQuantity>
+</Observation>

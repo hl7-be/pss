@@ -1,0 +1,229 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c> a fhir:Questionnaire ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "30551ce1-5a28-4356-b684-2e639094ad4c"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm" ;
+       fhir:index -1 ;
+       fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/PSSDataAcquisitionForm>
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ]
+  ] ;
+  fhir:Questionnaire.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c"] ;
+  fhir:Questionnaire.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.16.840.1.113883.2.51.22.2.35.1" ]
+  ] ;
+  fhir:Questionnaire.version [ fhir:value "1.1.0"] ;
+  fhir:Questionnaire.status [ fhir:value "active"] ;
+  fhir:Questionnaire.date [ fhir:value "2026-12-08T15:40:54+00:00"^^xsd:dateTime] ;
+  fhir:Questionnaire.publisher [ fhir:value "eHealth Platform"] ;
+  fhir:Questionnaire.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "eHealth Platform" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Message Structure eHealth" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "email" ] ;
+       fhir:ContactPoint.value [ fhir:value "support@be-ehealth-standards.atlassian.net" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:Questionnaire.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "BE" ] ;
+       fhir:Coding.display [ fhir:value "Belgium" ]
+     ]
+  ] ;
+  fhir:Questionnaire.item [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "sp_excMand_knownPathogen_vag" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Oorzakelijke kiem vulvo-vaginitis" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.required [ fhir:value "true"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.repeats [ fhir:value "false"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.answerOption [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CandidaCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CandidaCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_candida_vag" ] ;
+         fhir:Coding.display [ fhir:value "Candida vaginitis" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/TrichomonasCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/TrichomonasCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_trichomonas_vag" ] ;
+         fhir:Coding.display [ fhir:value "Trichomonas vaginalis" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/BacterialCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/BacterialCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_bacterial_vag" ] ;
+         fhir:Coding.display [ fhir:value "Bacteriële vaginose" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+       fhir:Extension.valueCanonical [
+         fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PregnancyCodes" ;
+         fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/PregnancyCodes>
+       ]
+     ] ;
+     fhir:Questionnaire.item.linkId [ fhir:value "pv_pregnant" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Zwangerschap" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "boolean" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "sp_exc_causalPathogen_ure" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Oorzakelijke kiem Urethritis" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "choice" ] ;
+     fhir:Questionnaire.item.repeats [ fhir:value "false"^^xsd:boolean ] ;
+     fhir:Questionnaire.item.answerOption [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/ChlamydiaCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/ChlamydiaCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_causalPatChlamydia_ure" ] ;
+         fhir:Coding.display [ fhir:value "Chlamydia" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/GonokokCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/GonokokCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_causalPatGonokok_ure" ] ;
+         fhir:Coding.display [ fhir:value "Gonokok" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/MycoplasmaCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/MycoplasmaCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_causalPatMycoplasma_ure" ] ;
+         fhir:Coding.display [ fhir:value "Mycoplasma genitalium" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OtherCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OtherCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.answerOption.valueCoding [
+         fhir:Coding.code [ fhir:value "pv_causalPatOther_ure" ] ;
+         fhir:Coding.display [ fhir:value "Andere" ]
+       ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:Questionnaire.item.linkId [ fhir:value "sp_riskPatient_ast" ] ;
+     fhir:Questionnaire.item.text [ fhir:value "Risicopatiënt" ] ;
+     fhir:Questionnaire.item.type [ fhir:value "boolean" ] ;
+     fhir:Questionnaire.item.item [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CompromisedImmuneSystemCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/CompromisedImmuneSystemCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "pv_compromisedImmuneSystem" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Gecompromitteerd immuunsysteem" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "boolean" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/StructureDefinition/CodeValueSet" ] ;
+         fhir:Extension.valueCanonical [
+           fhir:value "https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OncologyPatientCodes" ;
+           fhir:link <https://www.ehealth.fgov.be/standards/fhir/pss/ValueSet/OncologyPatientCodes>
+         ]
+       ] ;
+       fhir:Questionnaire.item.linkId [ fhir:value "pv_oncologyPatient" ] ;
+       fhir:Questionnaire.item.text [ fhir:value "Oncologische patiënt" ] ;
+       fhir:Questionnaire.item.type [ fhir:value "boolean" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://www.ehealth.fgov.be/standards/fhir/pss/Questionnaire/30551ce1-5a28-4356-b684-2e639094ad4c.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+
